@@ -12,3 +12,6 @@ vite.config.*.timestamp-*
 /scripts/foto-mentah
 /scripts/foto-mentah/**
 /.vitest
+
+.vercel
+.env*

@@ -48,7 +48,8 @@
 	data-flip-id="kat-{id}"
 	class="relative overflow-hidden rounded-md border-[1.5px] bg-sf {terpilih ? 'border-pri-btn' : 'border-ln'}"
 >
-	<!-- svelte-ignore a11y_no_noninteractive_tabindex -- wadah gulir harus bisa difokus keyboard (axe scrollable-region-focusable) -->
+	<!-- Wadah gulir harus bisa difokus keyboard (axe: scrollable-region-focusable). -->
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 	<div
 		bind:this={geser}
 		onscroll={gulir}

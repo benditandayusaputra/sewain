@@ -4,6 +4,7 @@
 		query: '?raw',
 		import: 'default'
 	}) as Record<string, () => Promise<string>>;
+	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- cache modul, bukan state tampilan
 	const cache = new Map<string, Promise<[string, string]>>();
 	function ambil(jenis: string) {
 		if (!cache.has(jenis)) {

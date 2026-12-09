@@ -240,7 +240,8 @@
 		<section aria-labelledby="judul-tidak" class="flex flex-col gap-2" use:fadeMasuk>
 			<h2 id="judul-tidak" class="label-seksi m-0 font-normal">Tidak bisa di tanggal itu · {tidak.length}</h2>
 			<!-- Wadah gulir bisa difokus supaya baris ini bisa digeser dengan panah keyboard. -->
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -- wadah gulir harus bisa difokus keyboard (axe scrollable-region-focusable) -->
+			<!-- Wadah gulir harus bisa difokus keyboard (axe: scrollable-region-focusable). -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
 			<div
 				role="region"
 				tabindex="0"
