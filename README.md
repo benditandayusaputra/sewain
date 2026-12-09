@@ -1,81 +1,145 @@
-# [Judul Aplikasi Web]
+# Sewain: meja sewa untuk toko rental kamera
 
 > AXIS 2026 | Frontend Development Competition | GALAKSI 2026
 
-**Kategori:** [A / B / C]
+**Kategori:** A · Business & Enterprise Digitalization
 
 **Tim:** [Nama Tim]
 
 **Perguruan Tinggi:** [Nama Perguruan Tinggi]
 
-**Status proyek:** [Dalam pengembangan / Siap dinilai]
+**Status proyek:** Siap dinilai
+
+![Meja sewa desktop dan Hari ini di HP](docs/tangkapan/sampul.png)
 
 ## 1. Ringkasan Proyek
 
-[Jelaskan masalah nyata yang diselesaikan, target pengguna, solusi, dan manfaat aplikasi secara ringkas dalam 1–2 paragraf.]
+Toko rental kamera kecil masih mencatat sewa di buku nota dan chat WhatsApp. Akibatnya barang kembali kurang komponen tanpa ketahuan, satu unit terpesan dobel, paket bundling bentrok dengan unit yang sedang keluar, KTP jaminan tercecer, dan pemilik tidak tahu unit mana yang sudah balik modal.
+
+**Sewain** adalah meja sewa digital untuk petugas dan pemilik toko. Petugas melihat apa yang harus diurus hari ini, memilih unit dari katalog foto berdasarkan tanggal, menyerahkan barang dengan cek kelengkapan per komponen, lalu menerima barang kembali dengan foto kondisi berdampingan dan denda yang terhitung sendiri. Pemilik melihat jadwal semua unit di kalender rak dan balik modal per unit. Semua berjalan di browser tanpa server, jadi bisa langsung dipakai toko kecil.
 
 ## 2. Kategori Studi Kasus
 
-Pilih **satu** kategori yang sesuai:
+**Kategori terpilih:** A. Business & Enterprise Digitalization.
 
-- **A. Business & Enterprise Digitalization:** digitalisasi proses bisnis, produk, transaksi, dan persediaan.
-- **B. Organizational Management & Governance:** pengajuan layanan, persetujuan, dan pemantauan administrasi organisasi.
-- **C. Collaborative Digital Enterprise Platform:** manajemen proyek, kolaborasi, pembagian tugas, dan ringkasan aktivitas.
-
-**Kategori terpilih:** [Tulis kategori dan alasan kesesuaiannya dengan masalah yang diangkat]
+| Syarat kategori | Di Sewain |
+| --- | --- |
+| Katalog produk | Barang per **unit** (bukan per model), lengkap dengan komponen, foto, tarif, harga beli, dan paket bundling |
+| Transaksi | Tiket sewa: DP, pelunasan, denda telat, ganti komponen, kerusakan, nota lewat WhatsApp |
+| Pergerakan persediaan | Status setiap unit (di rak, dipesan, di luar, telat, servis). Setiap serah terima dan pengembalian tercatat beserta kondisi komponennya |
+| Mengurangi kesalahan pencatatan | Cek ketersediaan otomatis per unit, paket sadar unit, checklist komponen wajib saat keluar dan kembali |
 
 ## 3. Fitur Utama
 
 | No. | Fitur | Peran pengguna | Keterangan |
 | --- | --- | --- | --- |
-| 1 | Navigasi ke fitur utama | [Peran] | [Deskripsi] |
-| 2 | Pencarian atau penyaringan data | [Peran] | [Deskripsi] |
-| 3 | [Fitur inti kategori] | [Peran] | [Deskripsi] |
-| 4 | [Fitur tambahan] | [Peran] | [Deskripsi] |
+| 1 | Navigasi ke fitur utama | Petugas, pemilik | Navigasi bawah 4 menu di HP, sidebar dengan grup Meja, Rak, Uang & orang di desktop. Tautan "Lewati ke konten", bisa diciutkan |
+| 2 | Pencarian dan penyaringan | Petugas, pemilik | Pencarian global barang, penyewa, dan nomor tiket (pintasan `/`), filter rak, filter status tiket, pilih rentang tanggal |
+| 3 | Hari ini / Meja sewa | Petugas | Kalimat ringkasan ("3 barang kembali hari ini, 1 belum datang"), tiket belum kembali, kembali nanti, keluar hari ini, Chat WA |
+| 4 | Katalog barang dan ketersediaan | Petugas | Kartu foto dengan slider, pilih banyak unit, alasan saat tidak tersedia, paket otomatis nonaktif kalau isinya bentrok atau dipilih terpisah, bar total |
+| 5 | Buat tiket | Petugas | Penyewa lama atau baru, jaminan KTP/KTM/SIM, jam ambil dan janji balik, DP, ringkasan biaya, cek bentrok dengan jam sebenarnya |
+| 6 | Serahkan barang | Petugas | Checklist komponen (wajib dicentang atau diberi catatan), foto kondisi keluar (kamera HP, dikompres ke WebP), lunas atau bayar nanti |
+| 7 | Terima barang | Petugas | Foto keluar dan kembali berdampingan, catat rusak, komponen kurang jadi tagihan ganti, denda telat otomatis, nota, cap LUNAS, jaminan dikembalikan |
+| 8 | Kalender rak | Pemilik | 10 hari per unit, empat jenis bar (di luar, dipesan, belum kembali, tertahan paket), navigasi minggu, panah keyboard |
+| 9 | Barang & komponen | Pemilik | Tambah atau ubah unit, komponen dengan harga ganti, foto, paket bundling, status servis atau nonaktif |
+| 10 | Balik modal | Pemilik | Persen balik modal per unit, total pendapatan, urutan tertinggi atau terendah, sewa paket dibagi ke unit isinya |
+| 11 | Denda & jaminan, Pelanggan | Pemilik | Jaminan yang masih ditahan, tiket belum lunas, denda terkumpul, riwayat dan catatan pelanggan |
+| 12 | Akun dan tema | Semua | Masuk, daftar toko 2 langkah, "Coba dengan data contoh", reset data contoh, tema Sistem / Terang / Gelap |
 
 ## 4. Teknologi yang Digunakan
 
-- Teknologi frontend: [HTML, CSS, JavaScript, dan framework bila digunakan].
-- Sumber data: [Data simulasi atau API].
-- Hosting: [Nama layanan].
+- Teknologi frontend: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind CSS v4 dengan token desain sendiri, `adapter-static` (SPA), GSAP 3 + Flip untuk animasi (dibungkus di `src/lib/motion/`, dimuat saat browser senggang), Lucide untuk ikon, Plus Jakarta Sans dan Geist Mono (self-host).
+- Sumber data: data simulasi di `localStorage` per toko, dengan versi skema dan migrasi. Data contoh dibuat relatif terhadap hari ini dengan jam demo 18.55, jadi skenario telat selalu sama kapan pun dibuka.
+- Pengujian: Vitest (aturan bisnis, format, penyimpanan, data contoh, lapisan animasi), Playwright (alur juri di HP dan desktop), axe-core (aksesibilitas semua rute di dua tema).
+- Hosting: Vercel (situs statis, preview otomatis per push).
 
 ## 5. Alur Pengguna
 
-[Jelaskan tugas pengguna, langkah interaksi, dan hasil yang terlihat.]
+Alur yang didemokan (semuanya bisa dengan keyboard saja, di HP maupun desktop):
+
+1. **Masuk.** Tekan "Coba dengan data contoh", langsung masuk ke toko demo Rana Kamera.
+2. **Hari ini.** Muncul "3 barang kembali hari ini, 1 belum datang." Tiket Dimas (Sony A6400 #2) ditandai telat 2 jam 10 menit.
+3. **Terima barang Dimas.** Bandingkan foto keluar dan kembali, centang komponen. Baterai NP-FW50 hanya kembali 1 dari 2 (tekan "Kurang"). Aplikasi menghitung telat 2 jam × Rp 15.000 = Rp 30.000 dan ganti baterai Rp 75.000. Tombol "Selesai, tagih 105.000". Nota tercap LUNAS, KTP Dimas dikembalikan, CAM-02 kembali ke rak.
+4. **Sewa baru.** Buka Barang, tanggal 10 sampai 12 Des. Unit yang bentrok pindah ke "Tidak bisa di tanggal itu" beserta alasannya. Pilih Fujifilm X-T30 #2 dan Rode Wireless GO. Paket Vlog otomatis nonaktif karena Rode sudah dipilih terpisah. Total Rp 300.000.
+5. **Buat tiket.** Isi penyewa, jaminan KTM, janji balik, DP. Nomor WA yang salah ditolak dengan pesan cara memperbaikinya.
+6. **Serahkan.** Checklist komponen dan foto kondisi keluar, lalu tiket berpindah ke "di luar".
+7. **Desktop.** Kalender rak memperlihatkan perubahan tadi: CAM-02 kembali kosong, CAM-04 dan AUD-01 terisi 10 sampai 12 Des. Buka Balik modal untuk melihat persentase per unit.
 
 ## 6. Menjalankan Karya
 
-[Tuliskan berkas yang dibuka atau perintah instalasi dan perintah menjalankan proyek. Sertakan versi runtime jika diperlukan.]
+Butuh Node.js 20.19 atau lebih baru dan pnpm.
+
+```bash
+pnpm install
+pnpm dev          # http://localhost:5173
+pnpm check        # svelte-check dan tipe
+pnpm test         # Vitest
+pnpm test:e2e     # Playwright (membangun dan menjalankan preview sendiri)
+pnpm build        # situs statis di folder build/
+pnpm foto         # proses ulang foto contoh dari scripts/foto-mentah/ (sharp)
+```
+
+Data tersimpan di `localStorage` browser. Untuk kembali ke keadaan awal, buka Pengaturan lalu **Reset data contoh**, atau masuk lagi lewat "Coba dengan data contoh".
+
+Catatan keamanan: akun dan kata sandi hanya simulasi di browser untuk keperluan demo. Kata sandi disimpan sebagai hash SHA-256 lewat Web Crypto, bukan sistem autentikasi sungguhan.
 
 ## 7. Pengujian Fungsional
 
+Hasil dari `pnpm test` (67 unit test) dan `pnpm test:e2e` (20 tes Playwright, viewport HP 390 px dan desktop 1440 px, reduced motion).
+
 | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
 | --- | --- | --- | --- |
-| Buka menu utama | Halaman tujuan tampil | [Isi] | [Lulus/Belum] |
-| Coba fitur utama | Hasil sesuai tugas pengguna | [Isi] | [Lulus/Belum] |
-| Navigasi papan ketik | Fokus dapat diikuti | [Isi] | [Lulus/Belum] |
-| Tampilan mobile | Antarmuka responsif | [Isi] | [Lulus/Belum] |
+| Buka menu utama | Halaman tujuan tampil, menu aktif ditandai | Navigasi bawah dan sidebar membuka semua rute, label aktif berpindah | Lulus |
+| Masuk dengan data contoh | Masuk ke Rana Kamera, ringkasan "3 barang kembali hari ini, 1 belum datang." | Sesuai, Dimas lewat 2 jam 10 menit | Lulus |
+| Terima barang Dimas | Tagih Rp 105.000 (telat Rp 30.000 + baterai Rp 75.000), LUNAS, KTP dikembalikan | Sesuai, CAM-02 kembali ke rak | Lulus |
+| Katalog 10 sampai 12 Des | X-T30 #2 + Rode = Rp 300.000, Paket Vlog nonaktif dengan alasan | Sesuai | Lulus |
+| Buat tiket dengan WA salah | Pesan "Awali dengan 08 atau +62, minimal 10 angka.", fokus ke field | Sesuai, setelah diperbaiki tersimpan sebagai SW-1218 | Lulus |
+| Serahkan tanpa checklist | Pesan meminta centang atau catatan; setelah lengkap status jadi di luar | Sesuai | Lulus |
+| Kalender setelah alur | CAM-02 kosong, CAM-04 dan AUD-01 terisi penyewa baru | Sesuai | Lulus |
+| Rute butuh login | Diarahkan ke Masuk lalu kembali ke rute asal; kata sandi salah ditolak | Sesuai | Lulus |
+| Daftar toko 2 langkah | Ringkasan galat saat kosong, toko baru terbuka setelah langkah 2 | Sesuai | Lulus |
+| Navigasi papan ketik | Fokus dapat diikuti, "Lewati ke konten" di tab pertama | Alur masuk sampai Terima barang selesai dengan keyboard | Lulus |
+| Aksesibilitas (axe) | Tanpa pelanggaran serius di semua rute | 22 rute × 2 tema × 2 viewport bersih | Lulus |
+| Tampilan mobile | Antarmuka responsif 360 sampai 1440 px | Dicek di 360, 390, 768, 1024, 1440 dalam dua tema | Lulus |
+| Tema | Pilihan tersimpan, tidak berkedip saat dimuat ulang | Sesuai | Lulus |
+| Penyimpanan penuh | Pesan jelas, data lama tetap terbaca | Sesuai | Lulus |
+| Toko tanpa barang, rute tidak ada | State kosong dan halaman 404 dengan jalan keluar | Sesuai | Lulus |
+| Aturan bisnis | Denda (toleransi 15 menit, lebih dari 12 jam = 1 hari), paket bentrok, batas `[mulai, selesai)`, balik modal | 67 unit test | Lulus |
+| Performa | Lighthouse mobile ≥ 90, CLS < 0,05 | Performance 95, Accessibility 100, Best Practices 100, CLS 0 (halaman Masuk, produksi) | Lulus |
 
 ## 8. Tautan Karya
 
-- **Website yang sudah di-deploy:** [https://...]
-- **Repository source code:** [https://github.com/...]
-- **Video demo (maksimal 3 menit):** [https://...]
-- **Dokumen ringkasan PDF (3 sampai 5 halaman):** [Tautan atau nama file]
+- **Website yang sudah di-deploy:** <https://sewain-nine.vercel.app>
+- **Repository source code:** <https://github.com/benditandayusaputra/sewain>
+- **Video demo (maksimal 3 menit):** [tautan YouTube unlisted atau Google Drive] (rekaman dibuat ulang dengan `node scripts/video.mjs`)
+- **Dokumen ringkasan PDF (3 sampai 5 halaman):** [docs/ringkasan-sewain.pdf](docs/ringkasan-sewain.pdf)
 
 Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
 
 ## 9. Akun Demonstrasi untuk Juri
 
-Jika aplikasi memerlukan login, sediakan akun demonstrasi. **Kirimkan kredensial melalui kanal pengumpulan resmi atau jalur privat panitia, bukan di README publik.**
+Juri bisa langsung menekan **"Coba dengan data contoh"** di halaman Masuk tanpa akun. Kredensial akun demo dikirim lewat kanal pengumpulan resmi, bukan di README ini.
 
 ## 10. Tim Pengembang
 
-Tuliskan nama anggota bila seluruhnya menyetujui publikasi informasi tersebut. Jangan mencantumkan NIM, nomor telepon, atau data identitas pribadi pada repository publik jika tidak diperlukan.
+[Isi nama anggota bila seluruhnya setuju dipublikasikan.]
 
 ## 11. Lisensi dan Atribusi
 
-[Jelaskan lisensi karya dan atribusi untuk library, ikon, aset, serta sumber pihak ketiga yang digunakan.]
+Kode sumber: [pilih lisensi, misalnya MIT]. Logo, ilustrasi, dan desain antarmuka adalah karya tim.
+
+| Pustaka / aset | Lisensi |
+| --- | --- |
+| SvelteKit, Svelte, Vite | MIT |
+| Tailwind CSS | MIT |
+| Lucide (`@lucide/svelte`) | ISC |
+| GSAP 3 + Flip + CustomEase | Standard "No Charge" GSAP License (gratis, tetapi bukan lisensi OSI; semua pemanggilan dibatasi di `src/lib/motion/` supaya mudah diganti Motion yang MIT) |
+| Plus Jakarta Sans, Geist Mono (Fontsource) | SIL Open Font License 1.1 |
+| sharp (skrip foto, tidak ikut ke browser) | Apache-2.0 |
+| Vitest, Playwright, axe-core (pengujian) | MIT, Apache-2.0, MPL-2.0 |
+| Foto contoh (35 foto) | Unsplash License, CC0, CC BY, dan CC BY-SA dari Wikimedia Commons. Nama fotografer, lisensi, dan tautan setiap foto ada di [static/foto/KREDIT.md](static/foto/KREDIT.md) dan halaman Tentang di aplikasi |
+
+Beberapa foto adalah produk sejenis, bukan model yang persis sama (misalnya RØDE Wireless GO II untuk Rode Wireless GO); keterangannya tercatat di `design/foto-manifest.json`. Dokumen perancangan ada di [docs/PRD.md](docs/PRD.md), [docs/DESIGN.md](docs/DESIGN.md), dan [docs/MOTION.md](docs/MOTION.md).
 
 ---
 

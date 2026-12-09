@@ -106,8 +106,14 @@ export function penyimpananMemori(): PenyimpananLike {
 export function penyimpananBrowser(): PenyimpananLike {
 	try {
 		const s = globalThis.localStorage;
-		s.setItem('sewain:uji', '1');
-		s.removeItem('sewain:uji');
+		s.getItem('sewain:uji');
+		try {
+			s.setItem('sewain:uji', '1');
+			s.removeItem('sewain:uji');
+		} catch (e) {
+			// Kuota penuh: data lama tetap bisa dibaca. Penulisan berikutnya akan memunculkan pesan.
+			if (!isPenuh(e)) throw e;
+		}
 		return s;
 	} catch {
 		return penyimpananMemori();

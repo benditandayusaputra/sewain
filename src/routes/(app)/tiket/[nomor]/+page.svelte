@@ -156,7 +156,7 @@
 						<li class="flex min-h-10 items-center gap-3 border-t border-ln text-sm last:border-b">
 							<span class="flex-1">
 								{k.nama}{#if g.unit && unitTiket(t, d).length > 1}<span class="text-xs text-mu">
-										· {g.unit.kode}
+										{` · ${g.unit.kode}`}
 									</span>{/if}
 							</span>
 							<span class="font-mono text-xs text-mu">×{k.jumlah}</span>

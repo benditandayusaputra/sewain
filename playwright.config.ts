@@ -7,14 +7,17 @@ export default defineConfig({
 	fullyParallel: false,
 	workers: 1,
 	reporter: [['list'], ['json', { outputFile: 'test-results/hasil.json' }]],
-	webServer: {
-		command: 'pnpm build && pnpm preview --port 4173 --strictPort',
-		port: 4173,
-		reuseExistingServer: true,
-		timeout: 180_000
-	},
+	// BASE_URL diisi untuk menguji situs yang sudah di-deploy (tanpa server lokal).
+	webServer: process.env.BASE_URL
+		? undefined
+		: {
+				command: 'pnpm build && pnpm preview --port 4173 --strictPort',
+				port: 4173,
+				reuseExistingServer: true,
+				timeout: 180_000
+			},
 	use: {
-		baseURL: 'http://localhost:4173',
+		baseURL: process.env.BASE_URL ?? 'http://localhost:4173',
 		reducedMotion: 'reduce',
 		locale: 'id-ID',
 		timezoneId: 'Asia/Jakarta',

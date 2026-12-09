@@ -167,6 +167,7 @@ test('tema gelap tersimpan dan tidak berkedip setelah muat ulang', async ({ page
 test('penyimpanan penuh tampil sebagai pesan, bukan diam', async ({ page }) => {
 	await masukContoh(page);
 	await page.goto('/pelanggan/c-dimas');
+	await expect(page.getByLabel('Catatan')).toBeVisible();
 	await page.evaluate(() => {
 		Storage.prototype.setItem = () => {
 			throw new DOMException('penuh', 'QuotaExceededError');

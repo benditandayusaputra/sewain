@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GalatSimpan, buatRepo, migrasi, penyimpananMemori } from './repo';
+import { GalatSimpan, buatRepo, migrasi, penyimpananBrowser, penyimpananMemori } from './repo';
 import { VERSI_SKEMA, buatDataContoh } from './seed';
 
 describe('repositori localStorage', () => {
@@ -40,5 +40,23 @@ describe('repositori localStorage', () => {
 		const s = penyimpananMemori();
 		s.setItem('sewain:toko:x', '{rusak');
 		expect(buatRepo(s).muatToko('x')).toBeNull();
+	});
+	it('kuota penuh saat aplikasi dibuka tetap memakai data lama (tidak keluar sendiri)', () => {
+		const asli = penyimpananMemori();
+		asli.setItem('sewain:sesi', 'a-demo');
+		const penuh = {
+			...asli,
+			setItem() {
+				throw new DOMException('penuh', 'QuotaExceededError');
+			}
+		};
+		const lama = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+		Object.defineProperty(globalThis, 'localStorage', { value: penuh, configurable: true });
+		try {
+			expect(penyimpananBrowser().getItem('sewain:sesi')).toBe('a-demo');
+		} finally {
+			if (lama) Object.defineProperty(globalThis, 'localStorage', lama);
+			else delete (globalThis as { localStorage?: unknown }).localStorage;
+		}
 	});
 });

@@ -38,7 +38,7 @@ for (const w of lebar.split(',').map(Number)) {
 			await page.goto(`${base}${r}`);
 			await page.waitForTimeout(900);
 			const nama = `${r.replace(/[/?=&]+/g, '_').replace(/^_/, '') || 'root'}-${w}-${t}.png`;
-			await page.screenshot({ path: `${keluar}/${nama}`, fullPage: true });
+			await page.screenshot({ path: `${keluar}/${nama}`, fullPage: process.env.FULL !== '0' });
 			console.log('ok', nama);
 		}
 		await ctx.close();
