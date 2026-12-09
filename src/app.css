@@ -1,0 +1,206 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource/geist-mono/400.css';
+@import '@fontsource/geist-mono/500.css';
+@import '@fontsource/geist-mono/600.css';
+@import '../design/tokens.css';
+
+/* Fontsource mendaftarkan nama "Plus Jakarta Sans Variable". */
+:root {
+	--font-sans:
+		'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Hanya token: palet bawaan Tailwind dihapus supaya tidak ada warna di luar token. */
+@theme inline {
+	--color-*: initial;
+	--color-bg: var(--bg);
+	--color-sf: var(--sf);
+	--color-board: var(--board);
+	--color-slot: var(--slot);
+	--color-slot-2: var(--slot-2);
+	--color-ln: var(--ln);
+	--color-ln-2: var(--ln-2);
+	--color-ln-soft: var(--ln-soft);
+	--color-perf: var(--perf);
+	--color-perf-board: var(--perf-board);
+	--color-string: var(--string);
+	--color-rail: var(--rail);
+	--color-tx: var(--tx);
+	--color-tx-2: var(--tx-2);
+	--color-mu: var(--mu);
+	--color-pri: var(--pri);
+	--color-pri-btn: var(--pri-btn);
+	--color-on-pri: var(--on-pri);
+	--color-pri-ink: var(--pri-ink);
+	--color-link: var(--link);
+	--color-stamp: var(--stamp);
+	--color-nav-tag: var(--nav-tag);
+	--color-today: var(--today);
+	--color-late: var(--late);
+	--color-on-late: var(--on-late);
+	--color-late-ink: var(--late-ink);
+	--color-late-line: var(--late-line);
+	--color-late-soft: var(--late-soft);
+	--color-rent: var(--rent);
+	--color-on-rent: var(--on-rent);
+	--color-book: var(--book);
+	--color-ok: var(--ok);
+	--color-err: var(--err);
+	--color-err-ink: var(--err-ink);
+	--color-chip-on: var(--chip-on);
+	--color-chip-on-tx: var(--chip-on-tx);
+	--color-tip-bg: var(--tip-bg);
+	--color-tip-tx: var(--tip-tx);
+
+	--radius-xs: var(--r-xs);
+	--radius-sm: var(--r-sm);
+	--radius-md: var(--r-md);
+	--radius-lg: var(--r-lg);
+	--radius-xl: var(--r-xl);
+	--radius-tag: var(--r-tag);
+
+	--font-sans: var(--font-sans);
+	--font-mono: var(--font-mono);
+	--background-image-hatch: var(--hatch);
+}
+
+@layer base {
+	html {
+		background: var(--bg);
+		color: var(--tx);
+		font-family: var(--font-sans);
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		min-height: 100dvh;
+		font-size: 15px;
+		font-weight: 500;
+		-webkit-font-smoothing: antialiased;
+	}
+	:focus-visible {
+		outline: 2px solid var(--pri);
+		outline-offset: 2px;
+	}
+	button,
+	[role='button'] {
+		cursor: pointer;
+	}
+	button:disabled {
+		cursor: not-allowed;
+	}
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+}
+
+/* Pola visual yang dipakai berulang (motif tiket, label, stempel). */
+@layer components {
+	.label-seksi {
+		font-family: var(--font-mono);
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--mu);
+	}
+	/* Wadah halaman: anak langsungnya adalah seksi yang dianimasikan A1. */
+	.halaman {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+		padding: 16px 20px 0;
+		max-width: 720px;
+		margin: 0 auto;
+	}
+	@media (min-width: 1024px) {
+		.halaman {
+			max-width: none;
+			padding: 22px 32px 32px;
+		}
+	}
+	.sr-only-focusable:not(:focus) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		white-space: nowrap;
+	}
+	/* Garis sobekan tiket dengan dua lubang setengah lingkaran. */
+	.sobekan {
+		position: relative;
+		height: 0;
+		border-top: 1.5px dashed var(--sobek, var(--ln));
+		margin: 0 14px;
+	}
+	.sobekan::before,
+	.sobekan::after {
+		content: '';
+		position: absolute;
+		top: -10px;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: var(--lubang, var(--bg));
+		border: 1px solid var(--sobek, var(--ln));
+		box-sizing: border-box;
+	}
+	.sobekan::before {
+		left: -24px;
+		clip-path: inset(0 0 0 50%);
+	}
+	.sobekan::after {
+		right: -24px;
+		clip-path: inset(0 50% 0 0);
+	}
+	.tema-gelap-saja {
+		display: none;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme='light']) .tema-terang-saja {
+			display: none;
+		}
+		:root:not([data-theme='light']) .tema-gelap-saja {
+			display: contents;
+		}
+	}
+	:root[data-theme='dark'] .tema-terang-saja {
+		display: none;
+	}
+	:root[data-theme='dark'] .tema-gelap-saja {
+		display: contents;
+	}
+}
+
+/* MOTION.md bagian 5 */
+.skeleton {
+	background: var(--slot);
+	border-radius: inherit;
+	position: relative;
+	overflow: hidden;
+}
+.skeleton::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	transform: translateX(-100%);
+	background: linear-gradient(90deg, transparent, var(--slot-2), transparent);
+	animation: kilau 1.4s linear infinite;
+}
+@keyframes kilau {
+	to {
+		transform: translateX(100%);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.skeleton::after {
+		animation: none;
+	}
+	html {
+		scroll-behavior: auto;
+	}
+}

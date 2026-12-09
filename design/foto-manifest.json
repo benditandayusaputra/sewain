@@ -1,0 +1,627 @@
+{
+  "versi": 1,
+  "keterangan": "Daftar foto contoh yang dibutuhkan Sewain. Isi kolom sumber, url_halaman, fotografer, dan lisensi untuk setiap foto setelah diunduh.",
+  "sumber_boleh": [
+    {
+      "nama": "Unsplash",
+      "lisensi": "Unsplash License",
+      "atribusi": "tidak wajib, tetap dicatat"
+    },
+    {
+      "nama": "Pexels",
+      "lisensi": "Pexels License",
+      "atribusi": "tidak wajib, tetap dicatat"
+    },
+    {
+      "nama": "Pixabay",
+      "lisensi": "Pixabay Content License",
+      "atribusi": "tidak wajib, tetap dicatat"
+    },
+    {
+      "nama": "Wikimedia Commons",
+      "lisensi": "CC0, CC BY, atau CC BY-SA",
+      "atribusi": "WAJIB, tulis nama dan lisensi di halaman Tentang dan README"
+    }
+  ],
+  "sumber_dilarang": [
+    "foto press atau situs resmi produsen",
+    "foto marketplace (Tokopedia, Shopee, dan lainnya)",
+    "hasil Google Images tanpa lisensi jelas",
+    "foto dengan wajah orang yang jelas",
+    "foto yang dibuat AI"
+  ],
+  "format_keluaran": {
+    "tipe": "webp",
+    "sisi_terpanjang_px": 1200,
+    "kualitas": 78,
+    "ukuran_maks_kb": 120,
+    "rasio_kartu": "4:5 (crop tengah, untuk katalog)"
+  },
+  "foto": [
+    {
+      "file": "static/foto/unit/cam-01-1.webp",
+      "kode": "CAM-01",
+      "nama": "Sony A6400 #1",
+      "slot": "utama",
+      "cari": [
+        "sony a6400",
+        "sony camera"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:2022-02-17_Sony_alpha_6400_IMG20220217210008.jpg",
+      "fotografer": "Eckhard Henkel",
+      "lisensi": "CC BY-SA 3.0 de",
+      "mentah": "cam-01-1.jpg"
+    },
+    {
+      "file": "static/foto/unit/cam-01-2.webp",
+      "kode": "CAM-01",
+      "nama": "Sony A6400 #1",
+      "slot": "detail",
+      "cari": [
+        "sony a6400",
+        "sony camera"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Sony_ILCE-6400_27_Feb_2019c.jpg",
+      "fotografer": "昼落ち",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "cam-01-2.jpg"
+    },
+    {
+      "file": "static/foto/unit/cam-01-3.webp",
+      "kode": "CAM-01",
+      "nama": "Sony A6400 #1",
+      "slot": "kelengkapan",
+      "cari": [
+        "sony a6400",
+        "sony camera"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/black-nikon-dslr-camera-beside-black-and-silver-click-pen-JXjdaT9xYpw",
+      "fotografer": "Rafael Leão",
+      "lisensi": "Unsplash License",
+      "mentah": "cam-01-3.jpg",
+      "catatan": "Pengganti: flatlay Sony Alpha 7 seri full-frame (bukan A6400) dengan lensa, dua baterai, strap, dan alat pembersih. Belum ada flatlay A6400 berlisensi bebas."
+    },
+    {
+      "file": "static/foto/unit/cam-02-1.webp",
+      "kode": "CAM-02",
+      "nama": "Sony A6400 #2",
+      "slot": "utama",
+      "cari": [
+        "sony a6400 camera",
+        "sony camera"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:HK_goods_Sony_Camera_A6400_black_body_July_2021_SS2_01.jpg",
+      "fotografer": "LRAIEMCOW Har",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "cam-02-1.jpg",
+      "catatan": "Satu seri foto dengan cam-02-2 dan foto kondisi sw-1207, jadi tampak seperti unit yang sama."
+    },
+    {
+      "file": "static/foto/unit/cam-02-2.webp",
+      "kode": "CAM-02",
+      "nama": "Sony A6400 #2",
+      "slot": "detail",
+      "cari": [
+        "sony a6400 camera",
+        "sony camera"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:HK_goods_Sony_Camera_A6400_black_body_July_2021_SS2_04.jpg",
+      "fotografer": "LRAIEMCOW Har",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "cam-02-2.jpg"
+    },
+    {
+      "file": "static/foto/unit/cam-02-3.webp",
+      "kode": "CAM-02",
+      "nama": "Sony A6400 #2",
+      "slot": "kelengkapan",
+      "cari": [
+        "sony a6400 camera",
+        "sony camera"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:SONY%E3%81%AE%CE%B16400.jpg",
+      "fotografer": "いっしー1",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "cam-02-3b.jpg",
+      "catatan": "Sony A6400 versi warna silver dengan lensa FE G dan strap kulit di meja kayu. Unit di foto lain berwarna hitam."
+    },
+    {
+      "file": "static/foto/unit/cam-03-1.webp",
+      "kode": "CAM-03",
+      "nama": "Fujifilm X-T30 #1",
+      "slot": "utama",
+      "cari": [
+        "fujifilm x-t30",
+        "fujifilm camera"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Fujifilm_X-T30_III_25_oct_2025b.jpg",
+      "fotografer": "昼落ち",
+      "lisensi": "CC0",
+      "mentah": "cam-03-1.jpg",
+      "catatan": "Fujifilm X-T30 III (generasi terbaru seri X-T30, bentuk bodi sama). Foto X-T30 asli di Commons tertutup stiker toko."
+    },
+    {
+      "file": "static/foto/unit/cam-03-2.webp",
+      "kode": "CAM-03",
+      "nama": "Fujifilm X-T30 #1",
+      "slot": "detail",
+      "cari": [
+        "fujifilm x-t30",
+        "fujifilm camera"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Fujifilm_X-T30_III_25_oct_2025e.jpg",
+      "fotografer": "昼落ち",
+      "lisensi": "CC0",
+      "mentah": "cam-03-2.jpg",
+      "catatan": "Fujifilm X-T30 III, tampak belakang dengan layar."
+    },
+    {
+      "file": "static/foto/unit/cam-03-3.webp",
+      "kode": "CAM-03",
+      "nama": "Fujifilm X-T30 #1",
+      "slot": "kelengkapan",
+      "cari": [
+        "fujifilm x-t30",
+        "fujifilm camera"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/hand-holding-black-digital-camera-LdCMYf6d-yU",
+      "fotografer": "Shivang Sharma",
+      "lisensi": "Unsplash License",
+      "mentah": "cam-03-3.jpg",
+      "catatan": "Kamera Fujifilm seri X-T dengan lensa kit dan strap tangan Fujifilm, dipegang tanpa wajah."
+    },
+    {
+      "file": "static/foto/unit/cam-04-1.webp",
+      "kode": "CAM-04",
+      "nama": "Fujifilm X-T30 #2",
+      "slot": "utama",
+      "cari": [
+        "fujifilm xt30 camera",
+        "fujifilm camera"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/a-camera-on-a-surface-TSyxlamh67k",
+      "fotografer": "Dima Solomin",
+      "lisensi": "Unsplash License",
+      "mentah": "cam-04-1.jpg",
+      "catatan": "Fujifilm X-T30 warna silver dengan lensa 13mm f1.4. Berbeda dari unit CAM-03 yang hitam."
+    },
+    {
+      "file": "static/foto/unit/cam-04-2.webp",
+      "kode": "CAM-04",
+      "nama": "Fujifilm X-T30 #2",
+      "slot": "detail",
+      "cari": [
+        "fujifilm xt30 camera",
+        "fujifilm camera"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Fujifilm_X-T30_III_25_oct_2025d.jpg",
+      "fotografer": "昼落ち",
+      "lisensi": "CC0",
+      "mentah": "cam-04-2b.jpg",
+      "catatan": "Fujifilm X-T30 III, bodi tanpa lensa tampak depan."
+    },
+    {
+      "file": "static/foto/unit/cam-04-3.webp",
+      "kode": "CAM-04",
+      "nama": "Fujifilm X-T30 #2",
+      "slot": "kelengkapan",
+      "cari": [
+        "fujifilm xt30 camera",
+        "fujifilm camera"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/a-person-in-a-blue-shirt-holds-a-camera-B3pyVFcvSXY",
+      "fotografer": "Evan Marvell",
+      "lisensi": "Unsplash License",
+      "mentah": "cam-04-3.jpg",
+      "catatan": "Fujifilm X-T30 silver dengan strap, dipegang di depan badan tanpa wajah."
+    },
+    {
+      "file": "static/foto/unit/lns-01-1.webp",
+      "kode": "LNS-01",
+      "nama": "Sigma 30mm f1.4",
+      "slot": "utama",
+      "cari": [
+        "sigma 30mm f1.4 lens",
+        "sigma 30mm f1.4 lens product"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Sigma_30mm_F1.4_C.jpg",
+      "fotografer": "privaterbok",
+      "lisensi": "CC BY 2.0",
+      "mentah": "lns-01-1.jpg"
+    },
+    {
+      "file": "static/foto/unit/lns-01-2.webp",
+      "kode": "LNS-01",
+      "nama": "Sigma 30mm f1.4",
+      "slot": "detail",
+      "cari": [
+        "sigma 30mm f1.4 lens",
+        "sigma 30mm f1.4 lens product"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Sigma_30mm_F1.4_DC_DN_Contemporary.jpg",
+      "fotografer": "Henry Söderlund",
+      "lisensi": "CC BY 2.0",
+      "mentah": "lns-01-2.jpg"
+    },
+    {
+      "file": "static/foto/unit/lns-01-3.webp",
+      "kode": "LNS-01",
+      "nama": "Sigma 30mm f1.4",
+      "slot": "kelengkapan",
+      "cari": [
+        "sigma 30mm f1.4 lens",
+        "sigma 30mm f1.4 lens product"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Sigma_30mm_F1.4_DC_DN_Contemporary_with_lens_cap_on_Sony_Alpha_6000.jpg",
+      "fotografer": "privaterbok",
+      "lisensi": "CC BY 2.0",
+      "mentah": "lns-01-3.jpg",
+      "catatan": "Lensa terpasang di Sony A6000 dengan lens hood."
+    },
+    {
+      "file": "static/foto/unit/lns-02-1.webp",
+      "kode": "LNS-02",
+      "nama": "Lensa 50mm f1.8",
+      "slot": "utama",
+      "cari": [
+        "50mm f1.8 lens",
+        "50mm f1.8 lens product"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Canon_EF_50mm_18_II.JPG",
+      "fotografer": "Nebrot",
+      "lisensi": "CC BY-SA 3.0",
+      "mentah": "lns-02-1.jpg",
+      "catatan": "Canon EF 50mm f1.8 II."
+    },
+    {
+      "file": "static/foto/unit/lns-02-2.webp",
+      "kode": "LNS-02",
+      "nama": "Lensa 50mm f1.8",
+      "slot": "detail",
+      "cari": [
+        "50mm f1.8 lens",
+        "50mm f1.8 lens product"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Canon_EF_50mm_II_lens_front_and_rear_side-by-side.JPG",
+      "fotografer": "TonyTheTiger",
+      "lisensi": "CC BY-SA 3.0",
+      "mentah": "lns-02-2.jpg",
+      "catatan": "Canon EF 50mm f1.8 II, tampak depan dan belakang."
+    },
+    {
+      "file": "static/foto/unit/lns-02-3.webp",
+      "kode": "LNS-02",
+      "nama": "Lensa 50mm f1.8",
+      "slot": "kelengkapan",
+      "cari": [
+        "50mm f1.8 lens",
+        "50mm f1.8 lens product"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Canon_EOS_600D_with_Canon_EF_50mm_F1.8.jpg",
+      "fotografer": "Slimac55",
+      "lisensi": "CC BY-SA 3.0",
+      "mentah": "lns-02-3.jpg",
+      "catatan": "Canon EF 50mm f1.8 II terpasang di Canon EOS 600D (Kiss X5)."
+    },
+    {
+      "file": "static/foto/unit/gmb-01-1.webp",
+      "kode": "GMB-01",
+      "nama": "DJI Osmo Pocket 3",
+      "slot": "utama",
+      "cari": [
+        "dji osmo pocket",
+        "dji osmo pocket product"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/a-camera-attached-to-a-tripod-attached-to-a-pole-PB_BvMzHcQ0",
+      "fotografer": "Alin Gavriliuc",
+      "lisensi": "Unsplash License",
+      "mentah": "gmb-01-1.jpg"
+    },
+    {
+      "file": "static/foto/unit/gmb-01-2.webp",
+      "kode": "GMB-01",
+      "nama": "DJI Osmo Pocket 3",
+      "slot": "detail",
+      "cari": [
+        "dji osmo pocket",
+        "dji osmo pocket product"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/a-camera-is-sitting-on-top-of-a-table-3nf8I6juiEE",
+      "fotografer": "Duc Van",
+      "lisensi": "Unsplash License",
+      "mentah": "gmb-01-2.jpg"
+    },
+    {
+      "file": "static/foto/unit/gmb-01-3.webp",
+      "kode": "GMB-01",
+      "nama": "DJI Osmo Pocket 3",
+      "slot": "kelengkapan",
+      "cari": [
+        "dji osmo pocket",
+        "dji osmo pocket product"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:DJI_Osmo_Pocket_3_at_Cultural_%26_Creative_Blvd._20260403_134227.jpg",
+      "fotografer": "Solomon203",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "gmb-01-3b.jpg",
+      "catatan": "DJI Osmo Pocket 3 di atas kepala tripod. Orang di latar belakang kabur dan jauh."
+    },
+    {
+      "file": "static/foto/unit/aud-01-1.webp",
+      "kode": "AUD-01",
+      "nama": "Rode Wireless GO",
+      "slot": "utama",
+      "cari": [
+        "rode wireless go microphone",
+        "rode wireless go microphone product"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Rode_Wireless_Go_II_microphones.jpg",
+      "fotografer": "-stk",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "aud-01-1.jpg",
+      "catatan": "Pengganti: RØDE Wireless GO II (generasi kedua, bentuk sama dengan Wireless GO)."
+    },
+    {
+      "file": "static/foto/unit/aud-01-2.webp",
+      "kode": "AUD-01",
+      "nama": "Rode Wireless GO",
+      "slot": "detail",
+      "cari": [
+        "rode wireless go microphone",
+        "rode wireless go microphone product"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Rode_Wireless_Go_II_microphone.jpg",
+      "fotografer": "-stk",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "aud-01-2.jpg",
+      "catatan": "Pengganti: RØDE Wireless GO II (generasi kedua)."
+    },
+    {
+      "file": "static/foto/unit/aud-01-3.webp",
+      "kode": "AUD-01",
+      "nama": "Rode Wireless GO",
+      "slot": "kelengkapan",
+      "cari": [
+        "rode wireless go microphone",
+        "rode wireless go microphone product"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Rode_Wireless_Go_II_Set_2.jpg",
+      "fotografer": "-stk",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "aud-01-3.jpg",
+      "catatan": "Pengganti: set RØDE Wireless GO II (dua pemancar dan satu penerima)."
+    },
+    {
+      "file": "static/foto/unit/pkt-01-1.webp",
+      "kode": "PKT-01",
+      "nama": "Paket Vlog",
+      "slot": "utama",
+      "cari": [
+        "vlogging kit camera tripod microphone",
+        "vlogging kit camera tripod microphone product"
+      ],
+      "ketentuan": "produk utuh tampak depan atau 3/4, latar polos atau meja, tanpa wajah orang",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/black-nikon-dslr-camera-on-black-tripod-9vxtzFgMNXc",
+      "fotografer": "Aram Sabah",
+      "lisensi": "Unsplash License",
+      "mentah": "pkt-01-1.jpg",
+      "catatan": "Kamera Sony dengan mikrofon RØDE VideoMic dan tripod mini."
+    },
+    {
+      "file": "static/foto/unit/pkt-01-2.webp",
+      "kode": "PKT-01",
+      "nama": "Paket Vlog",
+      "slot": "detail",
+      "cari": [
+        "vlogging kit camera tripod microphone",
+        "vlogging kit camera tripod microphone product"
+      ],
+      "ketentuan": "sudut lain: samping, atas, atau layar belakang",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/black-dslr-camera-on-white-wooden-fence-qLsHC1h48Oc",
+      "fotografer": "Aram Sabah",
+      "lisensi": "Unsplash License",
+      "mentah": "pkt-01-2.jpg",
+      "catatan": "Kit yang sama dari sudut lain (fotografer sama)."
+    },
+    {
+      "file": "static/foto/unit/pkt-01-3.webp",
+      "kode": "PKT-01",
+      "nama": "Paket Vlog",
+      "slot": "kelengkapan",
+      "cari": [
+        "vlogging kit camera tripod microphone",
+        "vlogging kit camera tripod microphone product"
+      ],
+      "ketentuan": "flatlay barang dengan aksesori (baterai, charger, strap, tas) atau barang sedang dipakai tanpa wajah jelas",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/black-microphone-on-black-microphone-stand-VUuY_9tf260",
+      "fotografer": "Yucel M",
+      "lisensi": "Unsplash License",
+      "mentah": "pkt-01-3.jpg",
+      "catatan": "Mikrofon RØDE VideoMicro di tripod fleksibel, bagian dari paket."
+    },
+    {
+      "file": "static/foto/kondisi/sw-1207-keluar.webp",
+      "kode": "CAM-02",
+      "nama": "Sony A6400 #2",
+      "slot": "kondisi keluar",
+      "cari": [
+        "sony a6400 top view",
+        "mirrorless camera on table top view"
+      ],
+      "ketentuan": "Foto kamera dari atas atau depan dengan pencahayaan rata, seperti difoto petugas di meja. Dipakai juga sebagai dasar foto kembali",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:HK_goods_Sony_Camera_A6400_black_body_July_2021_SS2_02.jpg",
+      "fotografer": "LRAIEMCOW Har",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "sw-1207-keluar.jpg",
+      "catatan": "Seri foto yang sama dengan CAM-02 (Sony A6400 hitam), tampak atas depan di meja."
+    },
+    {
+      "file": "static/foto/kondisi/sw-1207-kembali.webp",
+      "kode": "CAM-02",
+      "nama": "Sony A6400 #2",
+      "slot": "kondisi kembali",
+      "cari": [
+        "sony a6400 top view"
+      ],
+      "ketentuan": "Foto yang sama atau mirip dengan foto keluar, sudut serupa, supaya perbandingan berdampingan masuk akal",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:HK_goods_Sony_Camera_A6400_black_body_July_2021_SS2_03.jpg",
+      "fotografer": "LRAIEMCOW Har",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "sw-1207-kembali.jpg",
+      "catatan": "Foto seri yang sama dengan foto keluar (kamera dan meja sama), sudut sedikit lebih tegak."
+    },
+    {
+      "file": "static/foto/komponen/baterai-np-fw50.webp",
+      "kode": null,
+      "nama": "baterai np fw50",
+      "slot": "thumbnail komponen (opsional, P1)",
+      "cari": [
+        "sony np-fw50 battery",
+        "camera battery"
+      ],
+      "ketentuan": "Latar polos, objek tunggal, boleh di-crop persegi",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:A_Sony_NP-FW50_Lithium-Ion_Rechargeable_Battery.jpg",
+      "fotografer": "Tosdos0012",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "baterai-np-fw50.jpg"
+    },
+    {
+      "file": "static/foto/komponen/charger-baterai.webp",
+      "kode": null,
+      "nama": "charger baterai",
+      "slot": "thumbnail komponen (opsional, P1)",
+      "cari": [
+        "camera battery charger",
+        "battery charger"
+      ],
+      "ketentuan": "Latar polos, objek tunggal, boleh di-crop persegi",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Battery_charger_for_Sony_a7_iii_camera.jpg",
+      "fotografer": "Amitabha Gupta",
+      "lisensi": "CC BY 4.0",
+      "mentah": "charger-baterai.jpg",
+      "catatan": "Pengganti: charger Sony BC-QZ1 (untuk baterai NP-FZ100), bentuknya mewakili charger baterai kamera."
+    },
+    {
+      "file": "static/foto/komponen/kartu-sd-64gb.webp",
+      "kode": null,
+      "nama": "kartu sd 64gb",
+      "slot": "thumbnail komponen (opsional, P1)",
+      "cari": [
+        "sandisk sd card",
+        "sd card"
+      ],
+      "ketentuan": "Latar polos, objek tunggal, boleh di-crop persegi",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:2014_Karta_pami%C4%99ci_Sandisk_SDHC.jpg",
+      "fotografer": "Jacek Halicki",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "kartu-sd-64gb.jpg",
+      "catatan": "Pengganti: SanDisk Ultra SDHC 16GB (belum ada foto 64GB berlisensi bebas yang bersih)."
+    },
+    {
+      "file": "static/foto/komponen/strap-kamera.webp",
+      "kode": null,
+      "nama": "strap kamera",
+      "slot": "thumbnail komponen (opsional, P1)",
+      "cari": [
+        "camera strap",
+        "camera neck strap"
+      ],
+      "ketentuan": "Latar polos, objek tunggal, boleh di-crop persegi",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Kameragurt_Anschlussvarianten_in_Stoff_und_Leder_mit_Ring%C3%B6se.jpg",
+      "fotografer": "Forcomfort",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "strap-kamera-b.jpg",
+      "catatan": "Strap kamera Olympus (nilon dan kulit)."
+    },
+    {
+      "file": "static/foto/komponen/tas-kamera.webp",
+      "kode": null,
+      "nama": "tas kamera",
+      "slot": "thumbnail komponen (opsional, P1)",
+      "cari": [
+        "camera bag",
+        "lowepro camera bag"
+      ],
+      "ketentuan": "Latar polos, objek tunggal, boleh di-crop persegi",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Nikon_Camera_Bag_4_2019-03-07.jpg",
+      "fotografer": "FASTILY",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "tas-kamera.jpg",
+      "catatan": "Tas kamera Nikon di lantai kayu."
+    },
+    {
+      "file": "static/foto/komponen/tripod-mini.webp",
+      "kode": null,
+      "nama": "tripod mini",
+      "slot": "thumbnail komponen (opsional, P1)",
+      "cari": [
+        "mini tripod",
+        "tabletop tripod"
+      ],
+      "ketentuan": "Latar polos, objek tunggal, boleh di-crop persegi",
+      "sumber": "Wikimedia Commons",
+      "url_halaman": "https://commons.wikimedia.org/wiki/File:Mini_statyw_Moman.jpg",
+      "fotografer": "Jakub T. Jankiewicz",
+      "lisensi": "CC BY-SA 4.0",
+      "mentah": "tripod-mini.jpg"
+    }
+  ]
+}

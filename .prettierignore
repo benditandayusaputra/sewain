@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+pnpm-workspace.yaml
+build
+.svelte-kit
+static
+design
+logo
+docs
+README.md
+CLAUDE.md

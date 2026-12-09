@@ -1,0 +1,107 @@
+/*
+  Sewain design tokens
+  Sumber: kanvas Claude Design "Sewain - Desain Final".
+  Tema default ikut sistem. Paksa tema dengan <html data-theme="light|dark">.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* Permukaan */
+  --bg: #F6F5F2;          /* latar halaman */
+  --sf: #FFFFFF;          /* kartu, tiket, field */
+  --board: #ECE7DC;       /* sidebar desktop, panel brand */
+  --slot: #ECE9E2;        /* placeholder foto */
+  --slot-2: #E1DCD1;
+
+  /* Garis */
+  --ln: #E2DFD8;          /* border utama */
+  --ln-2: #CFCAC0;        /* border field, chip idle */
+  --ln-soft: #ECE9E3;     /* garis grid kalender */
+  --perf: #DDD8CE;        /* garis sobekan tiket (HP) */
+  --perf-board: #C9C2B3;  /* garis sobekan di board */
+  --string: #B5AE9F;      /* tali label gantung */
+  --rail: #8C8577;
+
+  /* Teks */
+  --tx: #1B1A18;
+  --tx-2: #3B3934;
+  --mu: #5E5B55;          /* teks sekunder, lolos AA di --bg */
+
+  /* Aksen oranye: hanya untuk aksi utama dan penanda "hari ini" */
+  --pri: #EA580C;         /* ikon, garis, titik, bar progres */
+  --pri-btn: #C2410C;     /* latar tombol utama (kontras AA dengan putih) */
+  --on-pri: #FFFFFF;
+  --pri-ink: #9A3412;     /* teks oranye di atas putih */
+  --link: #C2410C;
+  --stamp: #C2410C;       /* stempel miring */
+  --nav-tag: #FFE9D8;     /* label aktif navigasi bawah */
+  --today: rgba(234, 88, 12, 0.06);
+
+  /* Status */
+  --late: #B91C1C;        /* telat / belum kembali: merah, bukan oranye */
+  --on-late: #FFFFFF;
+  --late-ink: #A11B1B;
+  --late-line: #EBB4B4;
+  --late-soft: #FDE4E4;
+  --rent: #3A3833;        /* bar "di luar" (sedang disewa) */
+  --on-rent: #FFFFFF;
+  --book: #8C8980;        /* garis putus "dipesan" */
+  --hatch: repeating-linear-gradient(135deg, #9E9B92 0 4px, #E4E1DA 4px 8px); /* paket tertahan */
+  --ok: #15803D;          /* lengkap, lunas */
+  --err: #B91C1C;         /* border field error */
+  --err-ink: #A11B1B;     /* teks pesan error */
+
+  /* Chip / tag aktif */
+  --chip-on: #1B1A18;
+  --chip-on-tx: #FFFFFF;
+
+  /* Tooltip */
+  --tip-bg: #1B1A18;
+  --tip-tx: #FFFFFF;
+
+  /* Tipografi */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Sudut */
+  --r-xs: 3px;            /* stempel, kode unit */
+  --r-sm: 6px;            /* tombol kecil, bar kalender */
+  --r-md: 8px;            /* tombol, field */
+  --r-lg: 10px;           /* kartu, tiket */
+  --r-xl: 12px;           /* panel ilustrasi */
+  --r-tag: 3px 10px 10px 3px; /* chip berbentuk label gantung */
+
+  /* Ukuran sentuh */
+  --tap: 44px;
+  --field-h: 48px;
+  --btn-h: 52px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E0F11; --sf: #17191C; --board: #16181B; --slot: #1F2226; --slot-2: #2A2D32;
+    --ln: #2B2E33; --ln-2: #3A3D43; --ln-soft: #202327; --perf: #33363B; --perf-board: #3A3D43; --string: #4A4E55; --rail: #6B6E73;
+    --tx: #EDECE9; --tx-2: #C9CACC; --mu: #A3A5A8;
+    --pri: #FF8A3D; --pri-btn: #FF8A3D; --on-pri: #1F0E03; --pri-ink: #FFB27F; --link: #FFB27F; --stamp: #FF8A3D; --nav-tag: #3A2617; --today: rgba(255, 138, 61, 0.07);
+    --late: #F97066; --on-late: #1A0706; --late-ink: #FCA19B; --late-line: #5C2A2A; --late-soft: #2A1517;
+    --rent: #B8BABD; --on-rent: #0E0F11; --book: #6B6E73; --hatch: repeating-linear-gradient(135deg, #5A5E65 0 4px, #24272B 4px 8px);
+    --ok: #4ADE80; --err: #F97066; --err-ink: #FCA19B;
+    --chip-on: #EDECE9; --chip-on-tx: #0E0F11;
+    --tip-bg: #EDECE9; --tip-tx: #0E0F11;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E0F11; --sf: #17191C; --board: #16181B; --slot: #1F2226; --slot-2: #2A2D32;
+  --ln: #2B2E33; --ln-2: #3A3D43; --ln-soft: #202327; --perf: #33363B; --perf-board: #3A3D43; --string: #4A4E55; --rail: #6B6E73;
+  --tx: #EDECE9; --tx-2: #C9CACC; --mu: #A3A5A8;
+  --pri: #FF8A3D; --pri-btn: #FF8A3D; --on-pri: #1F0E03; --pri-ink: #FFB27F; --link: #FFB27F; --stamp: #FF8A3D; --nav-tag: #3A2617; --today: rgba(255, 138, 61, 0.07);
+  --late: #F97066; --on-late: #1A0706; --late-ink: #FCA19B; --late-line: #5C2A2A; --late-soft: #2A1517;
+  --rent: #B8BABD; --on-rent: #0E0F11; --book: #6B6E73; --hatch: repeating-linear-gradient(135deg, #5A5E65 0 4px, #24272B 4px 8px);
+  --ok: #4ADE80; --err: #F97066; --err-ink: #FCA19B;
+  --chip-on: #EDECE9; --chip-on-tx: #0E0F11;
+  --tip-bg: #EDECE9; --tip-tx: #0E0F11;
+}

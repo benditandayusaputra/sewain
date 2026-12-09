@@ -1,0 +1,115 @@
+// Repositori localStorage per toko, dengan versi skema dan migrasi.
+import type { Akun, DataToko } from '$lib/domain/types';
+import { VERSI_SKEMA } from './seed';
+
+export type PenyimpananLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+export const KUNCI = {
+	akun: 'sewain:akun',
+	sesi: 'sewain:sesi',
+	tema: 'sewain:tema',
+	toko: (id: string) => `sewain:toko:${id}`
+};
+
+export class GalatSimpan extends Error {
+	constructor(
+		message: string,
+		readonly penuh = false
+	) {
+		super(message);
+		this.name = 'GalatSimpan';
+	}
+}
+
+const isPenuh = (e: unknown) =>
+	e instanceof DOMException &&
+	(e.name === 'QuotaExceededError' ||
+		e.name === 'NS_ERROR_DOM_QUOTA_REACHED' ||
+		e.code === 22 ||
+		e.code === 1014);
+
+type DataMentah = Partial<DataToko> & { versi?: number };
+
+/** Migrasi berurutan dari versi lama ke VERSI_SKEMA. Indeks = versi asal. */
+const MIGRASI: Record<number, (d: DataMentah) => DataMentah> = {
+	// v0: data sebelum ada versi dan servis.
+	0: (d) => ({ ...d, servis: d.servis ?? [], versi: 1 })
+};
+
+export function migrasi(mentah: DataMentah): DataToko {
+	let d = { ...mentah, versi: mentah.versi ?? 0 };
+	if (d.versi > VERSI_SKEMA)
+		throw new GalatSimpan('Data dibuat oleh versi Sewain yang lebih baru. Muat ulang halaman.');
+	while (d.versi < VERSI_SKEMA) {
+		const langkah = MIGRASI[d.versi];
+		if (!langkah) throw new GalatSimpan(`Tidak ada migrasi dari versi ${d.versi}.`);
+		d = { ...langkah(d), versi: d.versi + 1 };
+	}
+	return d as DataToko;
+}
+
+export function buatRepo(s: PenyimpananLike) {
+	const baca = <T>(kunci: string): T | null => {
+		try {
+			const v = s.getItem(kunci);
+			return v ? (JSON.parse(v) as T) : null;
+		} catch {
+			return null;
+		}
+	};
+	const tulis = (kunci: string, nilai: unknown) => {
+		try {
+			s.setItem(kunci, JSON.stringify(nilai));
+		} catch (e) {
+			if (isPenuh(e))
+				throw new GalatSimpan(
+					'Penyimpanan browser penuh. Hapus beberapa foto kondisi lama atau reset data contoh, lalu coba lagi.',
+					true
+				);
+			throw new GalatSimpan(
+				'Data gagal disimpan. Pastikan browser mengizinkan penyimpanan situs, lalu coba lagi.'
+			);
+		}
+	};
+	return {
+		muatToko(id: string): DataToko | null {
+			const d = baca<DataMentah>(KUNCI.toko(id));
+			return d ? migrasi(d) : null;
+		},
+		simpanToko(d: DataToko) {
+			tulis(KUNCI.toko(d.toko.id), d);
+		},
+		hapusToko(id: string) {
+			s.removeItem(KUNCI.toko(id));
+		},
+		daftarAkun(): Akun[] {
+			return baca<Akun[]>(KUNCI.akun) ?? [];
+		},
+		simpanAkun(akun: Akun[]) {
+			tulis(KUNCI.akun, akun);
+		}
+	};
+}
+
+export type Repo = ReturnType<typeof buatRepo>;
+
+/** Penyimpanan cadangan di memori kalau localStorage tidak tersedia (mode privat ketat). */
+export function penyimpananMemori(): PenyimpananLike {
+	const m = new Map<string, string>();
+	return {
+		getItem: (k) => m.get(k) ?? null,
+		setItem: (k, v) => void m.set(k, v),
+		removeItem: (k) => void m.delete(k)
+	};
+}
+
+export function penyimpananBrowser(): PenyimpananLike {
+	try {
+		const s = globalThis.localStorage;
+		s.setItem('sewain:uji', '1');
+		s.removeItem('sewain:uji');
+		return s;
+	} catch {
+		return penyimpananMemori();
+	}
+}
