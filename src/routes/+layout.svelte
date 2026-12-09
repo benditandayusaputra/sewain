@@ -1,14 +1,14 @@
 <script lang="ts">
 	import '../app.css';
 	import { onMount } from 'svelte';
-	import { muatGerak } from '$lib/motion';
+	import { muatSaatSenggang } from '$lib/motion';
 	import { sesi } from '$lib/stores/sesi.svelte';
 	import Toaster from '$lib/ui/Toaster.svelte';
 
 	let { children } = $props();
 	sesi.pulihkan();
-	// GSAP dimuat setelah halaman tampil, di chunk terpisah.
-	onMount(() => void muatGerak());
+	// GSAP dimuat saat browser senggang, di chunk terpisah (tidak menghalangi render pertama).
+	onMount(muatSaatSenggang);
 </script>
 
 {#if sesi.siap}{@render children()}{/if}

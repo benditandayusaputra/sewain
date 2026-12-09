@@ -127,7 +127,7 @@
 		<p class="m-0 text-xs text-mu">
 			* Foto produk sejenis, bukan model yang persis sama. Daftar lengkap juga ada di <a
 				href="/foto/KREDIT.md"
-				class="text-link"
+				class="text-link underline"
 			>
 				foto/KREDIT.md
 			</a>.

@@ -239,24 +239,31 @@
 	{#if tidak.length && !muat.aktif}
 		<section aria-labelledby="judul-tidak" class="flex flex-col gap-2" use:fadeMasuk>
 			<h2 id="judul-tidak" class="label-seksi m-0 font-normal">Tidak bisa di tanggal itu · {tidak.length}</h2>
-			<ul
-				class="m-0 -mr-5 flex [scrollbar-width:none] list-none gap-2 overflow-x-auto p-0 pr-5 lg:mr-0 lg:flex-wrap"
+			<!-- Wadah gulir bisa difokus supaya baris ini bisa digeser dengan panah keyboard. -->
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -- wadah gulir harus bisa difokus keyboard (axe scrollable-region-focusable) -->
+			<div
+				role="region"
+				tabindex="0"
+				aria-label="Geser ke samping untuk melihat semua"
+				class="-mr-5 [scrollbar-width:none] overflow-x-auto pr-5 lg:mr-0"
 			>
-				{#each tidak as e (e.x.id)}
-					{@const a = teksAlasan(e.alasan!, d, rentang.mulai)}
-					<li data-flip-id="kat-{e.x.id}" class="flex w-[116px] shrink-0 flex-col gap-1 lg:w-[140px]">
-						<Foto
-							src={e.x.foto[0]}
-							alt=""
-							redup
-							class="h-[66px] w-full rounded-sm lg:h-[80px]"
-							sizes="140px"
-						/>
-						<span class="truncate text-xs font-semibold">{e.x.nama}</span>
-						<span class="text-[11px] {a.merah ? 'font-semibold text-late-ink' : 'text-mu'}">{a.teks}</span>
-					</li>
-				{/each}
-			</ul>
+				<ul class="m-0 flex list-none gap-2 p-0 lg:flex-wrap">
+					{#each tidak as e (e.x.id)}
+						{@const a = teksAlasan(e.alasan!, d, rentang.mulai)}
+						<li data-flip-id="kat-{e.x.id}" class="flex w-[116px] shrink-0 flex-col gap-1 lg:w-[140px]">
+							<Foto
+								src={e.x.foto[0]}
+								alt=""
+								redup
+								class="h-[66px] w-full rounded-sm lg:h-[80px]"
+								sizes="140px"
+							/>
+							<span class="truncate text-xs font-semibold">{e.x.nama}</span>
+							<span class="text-[11px] {a.merah ? 'font-semibold text-late-ink' : 'text-mu'}">{a.teks}</span>
+						</li>
+					{/each}
+				</ul>
+			</div>
 		</section>
 	{/if}
 

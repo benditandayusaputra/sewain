@@ -25,6 +25,14 @@ export function muatGerak(): Promise<Mesin> {
 	return janji;
 }
 
+/** Muat GSAP saat browser senggang, setelah konten pertama tampil. */
+export function muatSaatSenggang() {
+	const ric = (globalThis as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => void })
+		.requestIdleCallback;
+	if (ric) ric(() => void muatGerak(), { timeout: 2500 });
+	else setTimeout(() => void muatGerak(), 1200);
+}
+
 /** Mesin yang sudah dimuat, atau null kalau belum (animasi dilewati, konten tetap tampil). */
 export const mesin = () => siap;
 
@@ -38,7 +46,8 @@ export const kurangGerak = () => typeof matchMedia === 'function' && matchMedia(
 export function jalankan(
 	scope: Element,
 	normal: (g: Mesin) => void,
-	kurang: (g: Mesin) => void = (g) => g.gsap.set(scope, { clearProps: 'opacity,transform' })
+	kurang: (g: Mesin) => void = (g) => g.gsap.set(scope, { clearProps: 'opacity,transform' }),
+	opsi: { tunggu?: boolean } = {}
 ): () => void {
 	let mm: ReturnType<Gsap['matchMedia']> | null = null;
 	let batal = false;
@@ -54,8 +63,11 @@ export function jalankan(
 			scope
 		);
 	};
+	// GSAP dimuat saat browser senggang. Kalau belum siap, animasi masuk dilewati (konten langsung
+	// tampil, tanpa kedip); hanya animasi dekoratif yang boleh menunggu (opsi.tunggu).
 	if (siap) mulai(siap);
-	else muatGerak().then(mulai, () => {});
+	else if (opsi.tunggu) muatGerak().then(mulai, () => {});
+	else void muatGerak();
 	return () => {
 		batal = true;
 		mm?.revert();

@@ -10,20 +10,25 @@
 		class: kelas = ''
 	}: {
 		children: Snippet;
-		warna?: 'stamp' | 'ok';
+		warna?: 'stamp' | 'ok' | 'tinta';
 		putar?: number;
 		ukuran?: number;
 		el?: HTMLElement;
 		class?: string;
 	} = $props();
+	// "tinta" untuk stempel di atas --board: --stamp di sana kurang kontras (AA) di tema terang.
+	const GAYA = {
+		stamp: 'border-stamp text-stamp',
+		ok: 'border-ok text-ok',
+		tinta: 'border-pri-ink text-pri-ink'
+	};
 </script>
 
 <span
 	bind:this={el}
-	class="inline-block rounded-xs border-[1.5px] px-1.5 py-0.5 font-mono font-semibold tracking-[0.1em] whitespace-nowrap uppercase {warna ===
-	'ok'
-		? 'border-ok text-ok'
-		: 'border-stamp text-stamp'} {kelas}"
+	class="inline-block rounded-xs border-[1.5px] px-1.5 py-0.5 font-mono font-semibold tracking-[0.1em] whitespace-nowrap uppercase {GAYA[
+		warna
+	]} {kelas}"
 	style="font-size: {ukuran}px; transform: rotate({putar}deg)"
 >
 	{@render children()}

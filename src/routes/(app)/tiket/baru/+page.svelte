@@ -64,7 +64,7 @@
 	let metode = $state<MetodeBayar>('tunai');
 
 	let galat = $state<Galat>({});
-	let ringkasan = $state(false);
+	let ringkasan = $state<Galat | null>(null);
 	let proses = $state(false);
 
 	const pelangganCocok = $derived.by(() => {
@@ -184,7 +184,7 @@
 		for (const id of URUTAN) g[id] = cek[id]();
 		galat = g;
 		if (Object.values(g).some(Boolean)) {
-			ringkasan = true;
+			ringkasan = { ...galat };
 			return fokusGalatPertama(g, URUTAN);
 		}
 		proses = true;
@@ -245,7 +245,7 @@
 			{#snippet aksi()}<Button ukuran="sedang" href="/barang">Buka Barang</Button>{/snippet}
 		</EmptyState>
 	{:else}
-		{#if ringkasan}<RingkasanGalat {galat} label={LABEL} />{/if}
+		{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
 		<section aria-label="Barang" class="flex flex-col gap-2">
 			<h2 class="label-seksi m-0 font-normal">

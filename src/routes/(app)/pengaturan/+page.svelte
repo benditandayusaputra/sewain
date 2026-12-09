@@ -23,7 +23,7 @@
 	let denda = $state(String(t.dendaPerJam));
 	let toleransi = $state(String(t.toleransiMenit));
 	let galat = $state<Galat>({});
-	let ringkasan = $state(false);
+	let ringkasan = $state<Galat | null>(null);
 	let konfirmasiReset = $state(false);
 	let konfirmasiKeluar = $state(false);
 
@@ -50,10 +50,10 @@
 			toleransi: toleransi === '' || keAngka(toleransi) > 120 ? 'Isi toleransi 0 sampai 120 menit.' : null
 		};
 		if (Object.values(galat).some(Boolean)) {
-			ringkasan = true;
+			ringkasan = { ...galat };
 			return fokusGalatPertama(galat, Object.keys(LABEL));
 		}
-		ringkasan = false;
+		ringkasan = null;
 		const ok = toko.ubah((x) => {
 			Object.assign(x.toko, {
 				nama: nama.trim(),
@@ -86,7 +86,7 @@
 	<KepalaDesktop />
 	<h1 class="m-0 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">Pengaturan</h1>
 
-	{#if ringkasan}<RingkasanGalat {galat} label={LABEL} />{/if}
+	{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
 	<form novalidate onsubmit={simpan} class="flex flex-col gap-3">
 		<h2 class="label-seksi m-0 font-normal">Profil toko</h2>

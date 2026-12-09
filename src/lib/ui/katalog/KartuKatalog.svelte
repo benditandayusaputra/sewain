@@ -48,13 +48,15 @@
 	data-flip-id="kat-{id}"
 	class="relative overflow-hidden rounded-md border-[1.5px] bg-sf {terpilih ? 'border-pri-btn' : 'border-ln'}"
 >
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex -- wadah gulir harus bisa difokus keyboard (axe scrollable-region-focusable) -->
 	<div
 		bind:this={geser}
 		onscroll={gulir}
 		class="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto motion-reduce:scroll-auto {nonaktif
 			? 'opacity-45'
 			: ''}"
-		role="group"
+		role="region"
+		tabindex="0"
 		aria-label="Foto {nama}, geser untuk melihat {foto.length} foto"
 	>
 		{#each foto.length ? foto : [null] as src, i (i)}

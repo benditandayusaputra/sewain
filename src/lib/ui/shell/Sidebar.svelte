@@ -98,7 +98,7 @@
 				<Logo ukuran={32} teks={20} sembunyikanTeks={ciut} />
 			</a>
 			{#if !ciut && toko.data}
-				<Stempel putar={-4} ukuran={10} class="self-start border-2 opacity-90">
+				<Stempel warna="tinta" putar={-4} ukuran={10} class="self-start border-2">
 					Buka · {toko.data.toko.jamBuka}-{toko.data.toko.jamTutup}
 				</Stempel>
 			{/if}

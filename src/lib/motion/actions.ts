@@ -368,7 +368,8 @@ export const ilustrasi: Action<HTMLElement, { label?: string; centang?: string; 
 				);
 			});
 		},
-		() => {}
+		() => {},
+		{ tunggu: true }
 	);
 	return { destroy: revert };
 };

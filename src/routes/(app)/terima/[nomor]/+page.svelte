@@ -415,7 +415,7 @@
 		{/if}
 
 		<div
-			class="sticky bottom-[84px] z-10 -mx-4 flex flex-col gap-1.5 bg-bg px-4 pt-2.5 pb-3.5 lg:static lg:mx-0 lg:px-0"
+			class="sticky bottom-0 z-10 -mx-4 flex flex-col gap-1.5 bg-bg px-4 pt-2.5 pb-3.5 lg:static lg:mx-0 lg:px-0"
 		>
 			<div class="flex gap-2">
 				<a

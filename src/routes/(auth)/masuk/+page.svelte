@@ -21,7 +21,7 @@
 	let sandi = $state('');
 	let ingat = $state(true);
 	let galat = $state<Galat>({ login: null, sandi: null });
-	let ringkasan = $state(false);
+	let ringkasan = $state<Galat | null>(null);
 	let proses = $state(false);
 	let lupa = $state(false);
 
@@ -36,7 +36,7 @@
 		e.preventDefault();
 		galat = validasi();
 		if (galat.login || galat.sandi) {
-			ringkasan = true;
+			ringkasan = { ...galat };
 			return fokusGalatPertama(galat, ['login', 'sandi']);
 		}
 		proses = true;
@@ -53,7 +53,7 @@
 						sandi: null
 					}
 				: { login: null, sandi: 'Kata sandi salah. Periksa huruf besar dan kecil, lalu coba lagi.' };
-		ringkasan = true;
+		ringkasan = { ...galat };
 		fokusGalatPertama(galat, ['login', 'sandi']);
 	}
 
@@ -87,7 +87,7 @@
 		<p class="m-0 mt-1.5 hidden text-sm text-mu lg:block">Untuk pemilik dan petugas toko.</p>
 	</div>
 
-	{#if ringkasan}<RingkasanGalat {galat} label={LABEL} />{/if}
+	{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
 	<form
 		novalidate

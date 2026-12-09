@@ -41,7 +41,7 @@
 	let tarifUnit = $state('');
 
 	let galat = $state<Galat>({});
-	let ringkasan = $state(false);
+	let ringkasan = $state<Galat | null>(null);
 	let proses = $state(false);
 
 	const KATEGORI: { k: KategoriToko; label: string }[] = [
@@ -108,10 +108,10 @@
 	async function lanjut(e: SubmitEvent) {
 		e.preventDefault();
 		if (!validasi(FIELD_1)) {
-			ringkasan = true;
+			ringkasan = { ...galat };
 			return fokusGalatPertama(galat, FIELD_1);
 		}
-		ringkasan = false;
+		ringkasan = null;
 		galat = {};
 		langkah = 2;
 		await tick();
@@ -121,7 +121,7 @@
 	async function selesai(e: SubmitEvent) {
 		e.preventDefault();
 		if (!validasi(FIELD_2)) {
-			ringkasan = true;
+			ringkasan = { ...galat };
 			return fokusGalatPertama(galat, FIELD_2);
 		}
 		proses = true;
@@ -221,7 +221,7 @@
 		</div>
 	</div>
 
-	{#if ringkasan}<RingkasanGalat {galat} label={LABEL} />{/if}
+	{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
 	{#if langkah === 1}
 		<form novalidate onsubmit={lanjut} class="flex flex-col gap-2.5 lg:gap-3">
@@ -384,7 +384,7 @@
 				{/if}
 			</fieldset>
 			<div class="flex gap-2">
-				<Button varian="sekunder" onclick={() => ((langkah = 1), (ringkasan = false), (galat = {}))}>
+				<Button varian="sekunder" onclick={() => ((langkah = 1), (ringkasan = null), (galat = {}))}>
 					Kembali
 				</Button>
 				<Button type="submit" penuh class="flex-1" disabled={proses}>

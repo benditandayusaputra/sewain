@@ -50,5 +50,6 @@
 		"@fontsource/geist-mono": "^5.3.1",
 		"@lucide/svelte": "^1.89.0",
 		"gsap": "^3.15.1"
-	}
+	},
+	"packageManager": "pnpm@12.21.0"
 }

@@ -2,6 +2,7 @@
 	import type { Snippet } from 'svelte';
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import Ikon from './Ikon.svelte';
+	import { saatBlur } from './fokusGalat';
 
 	type Props = {
 		id: string;
@@ -34,9 +35,16 @@
 		tinggi = 48,
 		el = $bindable(),
 		class: kelas = '',
+		onblur,
 		...rest
 	}: Props = $props();
 
+	// Setelah pernah error, tinggi baris pesan dipertahankan supaya tombol di bawahnya tidak bergeser
+	// saat error hilang ketika blur (klik pertama tidak "meleset").
+	let pernahGalat = $state(false);
+	$effect(() => {
+		if (error) pernahGalat = true;
+	});
 	const idPesan = $derived(error ? `${id}-err` : bantuan || bawah ? `${id}-help` : undefined);
 </script>
 
@@ -56,6 +64,7 @@
 				? 'font-mono'
 				: ''} {error ? 'border-err' : 'border-ln-2'} {akhiran ? 'pr-13' : ''}"
 			style="height: {tinggi}px"
+			onblur={(e) => saatBlur(() => onblur?.(e as never))}
 			{...rest}
 		/>
 		{@render akhiran?.()}
@@ -66,6 +75,8 @@
 		</span>
 	{:else if bawah}
 		<div id="{id}-help">{@render bawah()}</div>
+	{:else if pernahGalat && !bantuan}
+		<span aria-hidden="true" class="h-[18px]"></span>
 	{:else if bantuan}
 		<span id="{id}-help" class="text-xs text-mu">{bantuan}</span>
 	{/if}

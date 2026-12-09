@@ -51,7 +51,7 @@
 	let foto = $state<string[]>(awal?.foto ?? []);
 	let prosesFoto = $state(false);
 	let galat = $state<Galat>({});
-	let ringkasan = $state(false);
+	let ringkasan = $state<Galat | null>(null);
 
 	// Kode otomatis mengikuti rak untuk unit baru.
 	$effect(() => {
@@ -124,7 +124,7 @@
 		galat = validasi();
 		const urutan = ['nama', 'kode', 'tarif', 'hargaBeli', 'status', 'anggota', 'komponen'];
 		if (Object.values(galat).some(Boolean)) {
-			ringkasan = true;
+			ringkasan = { ...galat };
 			return fokusGalatPertama(galat, urutan);
 		}
 		const kompBersih: Komponen[] = komponen.map((k) => ({
@@ -174,7 +174,7 @@
 	}
 </script>
 
-{#if ringkasan}<RingkasanGalat {galat} label={LABEL} />{/if}
+{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
 <form novalidate onsubmit={simpan} class="flex flex-col gap-4">
 	<div class="grid gap-3 md:grid-cols-[1fr_140px]">

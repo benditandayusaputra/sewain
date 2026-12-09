@@ -1,0 +1,18 @@
+{
+	"$schema": "https://openapi.vercel.sh/vercel.json",
+	"framework": null,
+	"installCommand": "pnpm install --frozen-lockfile",
+	"buildCommand": "pnpm build",
+	"outputDirectory": "build",
+	"rewrites": [{ "source": "/((?!_app/|foto/|logo/|ilustrasi/).*)", "destination": "/index.html" }],
+	"headers": [
+		{
+			"source": "/_app/immutable/(.*)",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+		},
+		{
+			"source": "/foto/(.*)",
+			"headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+		}
+	]
+}
