@@ -128,8 +128,8 @@
 			</PasswordField>
 			<div class="flex items-center justify-between text-[13px]">
 				<label class="flex min-h-8 items-center gap-2">
-					<Centang bind:checked={ingat} />Ingat saya<span class="hidden lg:inline">
-						&nbsp;di perangkat ini
+					<Centang bind:checked={ingat} /><span>
+						Ingat saya<span class="hidden lg:inline">&nbsp;di perangkat ini</span>
 					</span>
 				</label>
 				<button

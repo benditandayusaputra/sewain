@@ -127,13 +127,14 @@
 
 		<div class="flex flex-wrap gap-2">
 			{#if t.status === 'dipesan'}
-				<Button href="/serahkan/{t.nomor}" class="flex-1">Serahkan barang</Button>
+				<Button href="/serahkan/{t.nomor}" class="flex-1 whitespace-nowrap">Serahkan barang</Button>
 			{:else if t.status === 'di-luar'}
-				<Button href="/terima/{t.nomor}" class="flex-1">Terima barang</Button>
+				<Button href="/terima/{t.nomor}" class="flex-1 whitespace-nowrap">Terima barang</Button>
 			{/if}
 			{#if pel}
 				<Button
 					varian="sekunder"
+					class="flex-1 whitespace-nowrap"
 					href={tautanWa(
 						pel.wa,
 						t.status === 'selesai' ? pesanNota(t, d, pel.nama) : pesanPengingat(t, d, pel.nama)

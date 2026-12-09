@@ -81,7 +81,7 @@
 <aside
 	class="relative sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 overflow-y-auto bg-board pt-5 pb-[18px] lg:flex {ciut
 		? 'w-[72px] px-2.5'
-		: 'w-[260px] pr-[26px] pl-3.5'}"
+		: 'w-[268px] pr-[26px] pl-3.5'}"
 >
 	<span
 		aria-hidden="true"
@@ -150,14 +150,14 @@
 							></span>
 							<span
 								data-flip-id="side-tag"
-								class="relative flex h-9 flex-1 origin-left -rotate-[1.5deg] items-center gap-2.5 bg-sf pr-3 pl-6 text-sm font-bold [clip-path:polygon(13px_0,100%_0,100%_100%,13px_100%,0_50%)]"
+								class="relative flex h-9 flex-1 origin-left -rotate-[1.5deg] items-center gap-2 bg-sf pr-2 pl-6 text-sm font-bold [clip-path:polygon(13px_0,100%_0,100%_100%,13px_100%,0_50%)]"
 							>
 								<span
 									aria-hidden="true"
 									class="absolute top-3.5 left-[9px] size-2 rounded-full bg-board shadow-[inset_0_0_0_2px_var(--pri)]"
 								></span>
 								<span class="text-pri"><Ikon nama={it.ikon} ukuran={18} tebal={1.9} /></span>
-								<span class="flex-1">{it.label}</span>
+								<span class="flex-1 whitespace-nowrap">{it.label}</span>
 								{#if it.jumlah}<span class="font-mono text-[11px] text-pri-ink">{it.jumlah}</span>{/if}
 							</span>
 						</a>

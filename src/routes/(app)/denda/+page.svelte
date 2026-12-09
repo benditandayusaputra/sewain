@@ -41,7 +41,7 @@
 		{#if !ditahan.length}
 			<EmptyState ringkas ikon="denda" judul="Tidak ada jaminan yang ditahan" />
 		{:else}
-			<ul class="m-0 grid list-none gap-2 p-0 md:grid-cols-2" use:stagger>
+			<ul class="m-0 grid list-none grid-cols-1 gap-2 p-0 md:grid-cols-2" use:stagger>
 				{#each ditahan as t (t.id)}
 					{@const telat = isTelat(t, toko.sekarang, d.toko.toleransiMenit)}
 					<li>
@@ -54,7 +54,9 @@
 							<span
 								class="flex size-11 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-stamp font-mono text-xs font-semibold text-stamp"
 							>
-								{t.jaminan.jenis}
+								{#if t.jaminan.jenis === 'lainnya'}<span aria-hidden="true">LAIN</span><span class="sr-only">
+										lainnya
+									</span>{:else}{t.jaminan.jenis}{/if}
 							</span>
 							<span class="flex min-w-0 flex-1 flex-col">
 								<span class="text-sm font-semibold">{t.jaminan.atasNama}</span>

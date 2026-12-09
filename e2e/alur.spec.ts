@@ -1,5 +1,15 @@
 // T31: PRD alur nomor 1 sampai 7, di viewport HP dan desktop.
 import { expect, test, type Page } from '@playwright/test';
+import { pantauSpasi } from './spasi';
+
+// Setiap state yang dilewati alur (dialog, galat, toast, keranjang) ikut dicek spasinya.
+let spasi: Set<string>;
+test.beforeEach(async ({ page }) => {
+	spasi = await pantauSpasi(page);
+});
+test.afterEach(() => {
+	expect([...spasi], 'teks menempel tanpa spasi').toEqual([]);
+});
 
 const hp = (page: Page) => (page.viewportSize()?.width ?? 0) < 1024;
 

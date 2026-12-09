@@ -278,25 +278,25 @@
 			Dicek saat serah terima dan saat kembali. Yang kurang langsung jadi tagihan sebesar harga ganti.
 		</p>
 		{#each komponen as k, i (k.id)}
-			<div class="grid grid-cols-[1fr_64px_110px_44px] items-end gap-2">
+			<div class="grid grid-cols-[minmax(0,1fr)_56px_96px_44px] items-end gap-2">
 				<label class="flex flex-col gap-1 text-xs font-semibold">
 					Nama<input
 						bind:value={k.nama}
-						class="h-11 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 text-sm font-medium"
+						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 text-sm font-medium"
 					/>
 				</label>
 				<label class="flex flex-col gap-1 text-xs font-semibold">
 					Jumlah<input
 						bind:value={k.jumlah}
 						inputmode="numeric"
-						class="h-11 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-sm"
+						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-sm"
 					/>
 				</label>
 				<label class="flex flex-col gap-1 text-xs font-semibold">
 					Harga ganti<input
 						bind:value={k.hargaGanti}
 						inputmode="numeric"
-						class="h-11 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-sm"
+						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-sm"
 					/>
 				</label>
 				<button

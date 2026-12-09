@@ -66,8 +66,11 @@
 							</span>
 						</span>
 						<span class="text-xs text-mu">
-							{x.sewa} kali sewa · <span class="font-mono">{rupiah(x.belanja)}</span>{#if x.telat}
-								· <span class="font-semibold text-late-ink">{x.telat}× telat</span>{/if}
+							{x.sewa} kali sewa · <span class="font-mono">{rupiah(x.belanja)}</span>{#if x.telat}&nbsp;· <span
+									class="font-semibold text-late-ink"
+								>
+									{x.telat}× telat
+								</span>{/if}
 						</span>
 						{#if x.p.catatan}<span class="line-clamp-2 text-xs text-tx-2">{x.p.catatan}</span>{/if}
 					</a>
