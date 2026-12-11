@@ -174,7 +174,7 @@ table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border-top:1px s
 		<tr><th>Gaya</th><td>Tailwind CSS v4 dengan token desain sendiri (tidak ada warna di luar token), font self-host</td></tr>
 		<tr><th>Animasi</th><td>GSAP 3 + Flip di satu lapisan (dimuat saat browser senggang), mati saat reduced motion</td></tr>
 		<tr><th>Data</th><td>localStorage per toko dengan versi skema dan migrasi; data contoh relatif terhadap hari ini</td></tr>
-		<tr><th>Mutu</th><td>67 unit test (Vitest), 20 tes Playwright untuk alur juri di HP dan desktop, axe tanpa pelanggaran serius di 22 rute × 2 tema, Lighthouse mobile 95 / 100 / 100, CLS 0</td></tr>
+		<tr><th>Mutu</th><td>67 unit test (Vitest), 20 tes Playwright untuk alur juri di HP dan desktop, axe tanpa pelanggaran serius di 22 rute × 2 tema, Lighthouse mobile 94 / 100 / 100, CLS 0</td></tr>
 		<tr><th>Hosting</th><td>VPS sendiri (nginx di belakang Caddy), deploy otomatis per push</td></tr>
 	</table>
 </section>

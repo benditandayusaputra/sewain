@@ -105,7 +105,7 @@ Hasil dari `pnpm test` (67 unit test) dan `pnpm test:e2e` (20 tes Playwright, vi
 | Penyimpanan penuh | Pesan jelas, data lama tetap terbaca | Sesuai | Lulus |
 | Toko tanpa barang, rute tidak ada | State kosong dan halaman 404 dengan jalan keluar | Sesuai | Lulus |
 | Aturan bisnis | Denda (toleransi 15 menit, lebih dari 12 jam = 1 hari), paket bentrok, batas `[mulai, selesai)`, balik modal | 67 unit test | Lulus |
-| Performa | Lighthouse mobile ≥ 90, CLS < 0,05 | Performance 95, Accessibility 100, Best Practices 100, CLS 0 (halaman Masuk, produksi) | Lulus |
+| Performa | Lighthouse mobile ≥ 90, CLS < 0,05 | Performance 94, Accessibility 100, Best Practices 100, CLS 0 (halaman Masuk, produksi VPS) | Lulus |
 
 ## 8. Tautan Karya
 
