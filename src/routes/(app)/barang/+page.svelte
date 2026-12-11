@@ -18,6 +18,7 @@
 	import KartuKatalog from '$lib/ui/katalog/KartuKatalog.svelte';
 	import RuangPamer, { type EntriPamer } from '$lib/ui/katalog/RuangPamer.svelte';
 	import Sheet from '$lib/ui/Sheet.svelte';
+	import { radioGrup } from '$lib/ui/radioGrup';
 	import SkeletonKatalog from '$lib/ui/skeleton/SkeletonKatalog.svelte';
 
 	const d = $derived(toko.data!);
@@ -169,6 +170,7 @@
 		</h1>
 		<div
 			role="radiogroup"
+			use:radioGrup
 			aria-label="Tampilan katalog"
 			class="flex rounded-md bg-slot p-0.5 kaca:rounded-full"
 		>

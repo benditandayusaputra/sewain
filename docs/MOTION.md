@@ -107,3 +107,13 @@ Data Sewain ada di `localStorage`, jadi bacaannya instan. Skeleton tetap dipakai
 | `SkeletonNota` | 4 baris mono dan baris total |
 
 Setiap layar P0 punya versi skeleton yang tata letaknya sama dengan layar aslinya.
+
+## 7. Gerak di penampil 3D (v2)
+
+Penampil 3D tidak memakai GSAP; geraknya dihitung di loop render `src/lib/tiga/penampil.ts` dan hanya berjalan saat ada perubahan.
+
+- Muncul: isi adegan naik 0,6 dan membesar dari 92% dalam 650 ms (ease out kubik).
+- Putar otomatis pelan saat tampil, berhenti begitu pengguna menyentuh, menyeret, atau menekan tombol putar.
+- "Isi tas": benda yang dipilih di chip terangkat 1,6 satuan dengan pegas ringan.
+- Kontrol orbit memakai redaman (damping) supaya putaran terasa berat seperti benda sungguhan.
+- `prefers-reduced-motion`: tanpa animasi muncul, tanpa putar otomatis, tanpa redaman, dan angkat benda langsung ke posisi akhir.

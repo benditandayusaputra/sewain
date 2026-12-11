@@ -105,4 +105,4 @@ Rencana dan alasan: `docs/RENCANA-DESAIN-V2.md`.
 - [x] **D08 Halaman rak dan uang.** Barang, Rak, Detail barang, Jadwal, Kalender, Servis, Modal, Denda, Pelanggan, Pengaturan, Tentang, 404.
 - [x] **D09 Katalog 3D.** three.js dinamis, model prosedural tiap jenis barang dan komponen, sakelar Foto/3D di katalog, tab 3D di detail barang, kontrol keyboard, fallback.
 - [x] **D10 Dokumentasi.** DESIGN.md v2, README bagian lisensi (three.js, font baru), halaman Tentang.
-- [ ] **D11 Verifikasi.** check, test, build, e2e + axe lulus; cek visual 390 dan 1440 di empat gaya.
+- [x] **D11 Verifikasi.** check, test, build, e2e + axe lulus; cek visual 390 dan 1440 di empat gaya.

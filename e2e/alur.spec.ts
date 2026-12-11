@@ -151,6 +151,9 @@ test('alur keyboard saja: masuk contoh sampai halaman terima', async ({ page }) 
 	// Tautan "Lewati ke konten" adalah tab pertama.
 	await page.keyboard.press('Tab');
 	await expect(page.getByRole('link', { name: 'Lewati ke konten' })).toBeFocused();
+	// Pakai tautan lewati seperti pengguna keyboard sungguhan, supaya tidak menelusuri seluruh sidebar.
+	await page.keyboard.press('Enter');
+	await expect(page.locator('#konten')).toBeFocused();
 	const terima = page.locator('[data-tiket="SW-1207"]:visible').getByRole('link', { name: /^Terima/ });
 	for (let i = 0; i < 40 && !(await terima.evaluate((el) => el === document.activeElement)); i++)
 		await page.keyboard.press('Tab');

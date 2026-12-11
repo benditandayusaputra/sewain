@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { radioGrup } from '../radioGrup';
 	import Ikon from '../Ikon.svelte';
 	// "Bentuk" = barangnya saja, "Isi tas" = semua komponen dijajarkan di meja.
 	let { mode = $bindable('satu') }: { mode?: 'satu' | 'isi' } = $props();
@@ -8,7 +9,12 @@
 	] as const;
 </script>
 
-<div role="radiogroup" aria-label="Tampilan model" class="flex rounded-md bg-slot p-1 kaca:rounded-full">
+<div
+	role="radiogroup"
+	use:radioGrup
+	aria-label="Tampilan model"
+	class="flex rounded-md bg-slot p-1 kaca:rounded-full"
+>
 	{#each OPSI as o (o.id)}
 		<button
 			type="button"

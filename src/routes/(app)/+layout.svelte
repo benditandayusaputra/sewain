@@ -28,6 +28,13 @@
 {#if sesi.akun && toko.data}
 	<a
 		href="#konten"
+		onclick={(e) => {
+			// Pindahkan fokus, bukan hanya menggulir, supaya Tab berikutnya mulai dari konten.
+			const k = document.getElementById('konten');
+			if (!k) return;
+			e.preventDefault();
+			k.focus();
+		}}
 		class="sr-only-focusable fixed top-2 left-2 z-50 rounded-md bg-pri-btn px-4 py-3 font-bold text-on-pri"
 	>
 		Lewati ke konten

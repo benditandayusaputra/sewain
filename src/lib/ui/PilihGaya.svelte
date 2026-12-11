@@ -1,15 +1,23 @@
 <script lang="ts">
+	import { radioGrup } from './radioGrup';
 	import { DAFTAR_GAYA, tema } from '$lib/stores/tema.svelte';
 	import Ikon from './Ikon.svelte';
 	// D02: pilihan gaya tampilan. "kartu" untuk Pengaturan (pratinjau mini), "ringkas" untuk sidebar dan menu.
-	let { varian = 'ringkas', namaDiDesktopSaja = false }: { varian?: 'ringkas' | 'kartu'; namaDiDesktopSaja?: boolean } =
-		$props();
+	let {
+		varian = 'ringkas',
+		namaDiDesktopSaja = false
+	}: { varian?: 'ringkas' | 'kartu'; namaDiDesktopSaja?: boolean } = $props();
 
 	// Pratinjau memakai token gaya itu sendiri: data-gaya-mini membuat var() di dalamnya ikut gaya itu.
 </script>
 
 {#if varian === 'kartu'}
-	<div role="radiogroup" aria-label="Gaya tampilan" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+	<div
+		role="radiogroup"
+		use:radioGrup
+		aria-label="Gaya tampilan"
+		class="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+	>
 		{#each DAFTAR_GAYA as g (g.id)}
 			{@const aktif = tema.gaya === g.id}
 			<button
@@ -46,7 +54,7 @@
 		{/each}
 	</div>
 {:else}
-	<div role="radiogroup" aria-label="Gaya tampilan" class="flex items-center gap-1.5">
+	<div role="radiogroup" use:radioGrup aria-label="Gaya tampilan" class="flex items-center gap-1.5">
 		{#each DAFTAR_GAYA as g (g.id)}
 			{@const aktif = tema.gaya === g.id}
 			<button
@@ -68,7 +76,9 @@
 					<span class="gaya-mini-latar absolute inset-0"></span>
 					<span class="absolute inset-y-0 right-0 w-1/2 bg-pri-btn"></span>
 				</span>
-				{#if aktif}<span aria-hidden="true" class={namaDiDesktopSaja ? 'hidden lg:inline' : ''}>{g.nama}</span>{/if}
+				{#if aktif}<span aria-hidden="true" class={namaDiDesktopSaja ? 'hidden lg:inline' : ''}>
+						{g.nama}
+					</span>{/if}
 			</button>
 		{/each}
 	</div>

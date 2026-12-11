@@ -129,7 +129,7 @@
   --on-pri: light-dark(#1A1500, #1A1500);
   --pri-ink: light-dark(#854D0E, #FDE68A);
   --link: light-dark(#7C4A0C, #FDE68A);
-  --stamp: light-dark(#A16207, #FACC15);
+  --stamp: light-dark(#8A520A, #FACC15);
   --nav-tag: light-dark(#FEF3C7, #3A3110);
   --today: light-dark(rgba(250, 204, 21, 0.13), rgba(250, 204, 21, 0.07));
   --fokus: light-dark(#111318, #FACC15);
@@ -188,7 +188,7 @@
   --on-pri: light-dark(#FFFFFF, #1F0E03);
   --pri-ink: light-dark(#A53A06, #FFC069);
   --link: light-dark(#A53A06, #FFC069);
-  --stamp: light-dark(#C94A0A, #FF9F0A);
+  --stamp: light-dark(#B23F08, #FF9F0A);
   --nav-tag: light-dark(rgba(255, 149, 0, 0.18), rgba(255, 159, 10, 0.22));
   --today: light-dark(rgba(255, 149, 0, 0.08), rgba(255, 159, 10, 0.08));
   --fokus: light-dark(#C94A0A, #FF9F0A);
