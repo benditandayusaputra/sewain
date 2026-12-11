@@ -89,3 +89,20 @@ Setiap layar di milestone ini wajib punya versi skeleton (T15) dan animasi yang 
   Status: `docs/ringkasan-sewain.pdf` (4 halaman) dibuat oleh `node scripts/luaran.mjs`. Tinggal isi identitas tim di `scripts/identitas.json` lalu jalankan ulang.
 - [ ] **T37 Pemeriksaan akhir (24 Des).** (Perlu dilakukan tim: kirim akun demo `demo@ranakamera.id` lewat kanal resmi.) Semua tautan publik bisa dibuka di jendela incognito, checklist guidebook sudah dicentang, kredit foto lengkap, dan akun demo dikirim lewat kanal resmi.
 - [ ] **T38 Submit** sebelum 25 Des 23.59 WIB.
+
+## M7 · Desain v2 (12 Des)
+
+Rencana dan alasan: `docs/RENCANA-DESAIN-V2.md`.
+
+- [ ] **D01 Fondasi tipografi.** Instrument Sans + Bricolage Grotesque + Geist Mono (self-host), skala tipe sebagai token Tailwind, `tabular-nums` untuk mono, balance/pretty.
+  Terima: tidak ada `text-[Npx]` tersisa di `src/`.
+- [ ] **D02 Sistem tema dua sumbu.** Mode (Sistem/Terang/Gelap) dan gaya (Meja/Studio/Kaca/Kontras), dipasang sebelum render pertama, pemilih di Pengaturan, sidebar, dan halaman masuk.
+- [ ] **D03 Palet dan uji kontras.** Delapan palet, uji Vitest untuk pasangan teks/latar penting.
+- [ ] **D04 Material kaca cair.** Wallpaper, kelas `.kaca`, filter lensa SVG, sidebar dan navigasi bawah melayang, sheet/menu/toast kaca, fallback reduced-transparency.
+- [ ] **D05 Komponen dasar.** Tombol, field, chip, stempel, kartu tiket, sheet, toast, header memakai token baru.
+- [ ] **D06 Halaman auth.** Masuk dan Daftar.
+- [ ] **D07 Halaman meja.** Hari ini, Tiket, Tiket baru, Detail tiket, Serahkan, Terima, Cari.
+- [ ] **D08 Halaman rak dan uang.** Barang, Rak, Detail barang, Jadwal, Kalender, Servis, Modal, Denda, Pelanggan, Pengaturan, Tentang, 404.
+- [ ] **D09 Katalog 3D.** three.js dinamis, model prosedural tiap jenis barang dan komponen, sakelar Foto/3D di katalog, tab 3D di detail barang, kontrol keyboard, fallback.
+- [ ] **D10 Dokumentasi.** DESIGN.md v2, README bagian lisensi (three.js, font baru), halaman Tentang.
+- [ ] **D11 Verifikasi.** check, test, build, e2e + axe lulus; cek visual 390 dan 1440 di empat gaya.
