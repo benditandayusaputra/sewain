@@ -103,7 +103,7 @@ table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border-top:1px s
 		<table><tr><th style="width:32%">Tim</th><td>${identitas.tim}</td></tr>
 		<tr><th>Perguruan tinggi</th><td>${identitas.kampus}</td></tr>
 		<tr><th>Anggota</th><td>${identitas.anggota}</td></tr>
-		<tr><th>Website</th><td class="m">sewain-nine.vercel.app</td></tr>
+		<tr><th>Website</th><td class="m">sewain.benditandayusaputra.io</td></tr>
 		<tr><th>Repository</th><td class="m">github.com/benditandayusaputra/sewain</td></tr></table>
 	</div>
 	<h2>Masalah</h2>
@@ -175,7 +175,7 @@ table{border-collapse:collapse;width:100%;font-size:9.5pt}td,th{border-top:1px s
 		<tr><th>Animasi</th><td>GSAP 3 + Flip di satu lapisan (dimuat saat browser senggang), mati saat reduced motion</td></tr>
 		<tr><th>Data</th><td>localStorage per toko dengan versi skema dan migrasi; data contoh relatif terhadap hari ini</td></tr>
 		<tr><th>Mutu</th><td>67 unit test (Vitest), 20 tes Playwright untuk alur juri di HP dan desktop, axe tanpa pelanggaran serius di 22 rute × 2 tema, Lighthouse mobile 95 / 100 / 100, CLS 0</td></tr>
-		<tr><th>Hosting</th><td>Vercel, preview otomatis per push</td></tr>
+		<tr><th>Hosting</th><td>VPS sendiri (nginx di belakang Caddy), deploy otomatis per push</td></tr>
 	</table>
 </section>
 </body></html>`;

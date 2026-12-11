@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Tes jalan di build statis (sama seperti di Vercel), dengan reduced motion supaya stabil.
+// Tes jalan di build statis (sama seperti di server produksi), dengan reduced motion supaya stabil.
 export default defineConfig({
 	testDir: 'e2e',
 	timeout: 60_000,

@@ -5,7 +5,7 @@ import { chromium } from '@playwright/test';
 import { mkdirSync, renameSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-const BASE = process.argv[2] ?? 'https://sewain-nine.vercel.app';
+const BASE = process.argv[2] ?? 'https://sewain.benditandayusaputra.io';
 const OUT = resolve(process.argv[3] ?? '../luaran');
 mkdirSync(OUT, { recursive: true });
 
@@ -158,7 +158,7 @@ await kartu(
 	'Tidak ada lagi komponen hilang tanpa tagihan, unit dan paket tidak terpesan dobel, denda dan jaminan tercatat rapi, dan pemilik tahu unit mana yang paling menguntungkan. Bisa dipakai dengan keyboard dan pembaca layar.',
 	9000
 );
-await kartu('Coba sekarang', 'sewain-nine.vercel.app · tekan "Coba dengan data contoh"', 4000);
+await kartu('Coba sekarang', 'sewain.benditandayusaputra.io · tekan "Coba dengan data contoh"', 4000);
 
 const video = p.video();
 await ctx.close();

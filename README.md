@@ -51,7 +51,7 @@ Toko rental kamera kecil masih mencatat sewa di buku nota dan chat WhatsApp. Aki
 - Teknologi frontend: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind CSS v4 dengan token desain sendiri, `adapter-static` (SPA), GSAP 3 + Flip untuk animasi (dibungkus di `src/lib/motion/`, dimuat saat browser senggang), Lucide untuk ikon, Plus Jakarta Sans dan Geist Mono (self-host).
 - Sumber data: data simulasi di `localStorage` per toko, dengan versi skema dan migrasi. Data contoh dibuat relatif terhadap hari ini dengan jam demo 18.55, jadi skenario telat selalu sama kapan pun dibuka.
 - Pengujian: Vitest (aturan bisnis, format, penyimpanan, data contoh, lapisan animasi), Playwright (alur juri di HP dan desktop), axe-core (aksesibilitas semua rute di dua tema).
-- Hosting: Vercel (situs statis, preview otomatis per push).
+- Hosting: VPS sendiri (Docker: build pnpm lalu nginx, di belakang Caddy dengan HTTPS), deploy otomatis per push ke `main`.
 
 ## 5. Alur Pengguna
 
@@ -109,7 +109,7 @@ Hasil dari `pnpm test` (67 unit test) dan `pnpm test:e2e` (20 tes Playwright, vi
 
 ## 8. Tautan Karya
 
-- **Website yang sudah di-deploy:** <https://sewain-nine.vercel.app>
+- **Website yang sudah di-deploy:** <https://sewain.benditandayusaputra.io>
 - **Repository source code:** <https://github.com/benditandayusaputra/sewain>
 - **Video demo (maksimal 3 menit):** [tautan YouTube unlisted atau Google Drive] (rekaman dibuat ulang dengan `node scripts/video.mjs`)
 - **Dokumen ringkasan PDF (3 sampai 5 halaman):** [docs/ringkasan-sewain.pdf](docs/ringkasan-sewain.pdf)
