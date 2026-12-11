@@ -45,7 +45,7 @@
 			<Ilustrasi {jenis} label={labelIlustrasi} class="w-full max-w-[560px]" />
 		</div>
 	</aside>
-	<main id="konten" class="flex min-w-0 flex-col px-5 pt-4 pb-5 lg:flex-[1_1_480px] lg:px-12 lg:py-10">
+	<main id="konten" class="flex min-w-0 flex-1 flex-col px-5 pt-4 pb-5 lg:flex-[1_1_480px] lg:px-12 lg:py-10">
 		<header class="flex items-center justify-between lg:justify-end">
 			<span class="lg:hidden"><Logo /></span>
 			<span class="lg:hidden"><TombolTema /></span>

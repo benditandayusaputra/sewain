@@ -50,7 +50,7 @@
 
 <div class="flex flex-col gap-1.5 {kelas}" data-field={id}>
 	<div class="flex items-baseline justify-between gap-2">
-		<label for={id} class="text-[13px] font-semibold">{label}</label>
+		<label for={id} class="text-[13px] leading-[1.3] font-semibold">{label}</label>
 		{@render labelKanan?.()}
 	</div>
 	<div class="relative">
