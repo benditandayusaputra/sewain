@@ -80,7 +80,7 @@
 </script>
 
 <aside
-	class="material-panel kilau sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 overflow-y-auto pt-5 pb-[18px] lg:flex kaca:top-(--lekuk) kaca:m-(--lekuk) kaca:mr-0 kaca:h-[calc(100dvh-2*var(--lekuk))] kaca:rounded-panel kaca:pr-3.5! {ciut
+	class="material-panel kilau sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 overflow-x-hidden overflow-y-auto [scrollbar-width:thin] pt-5 pb-[18px] lg:flex kaca:top-(--lekuk) kaca:m-(--lekuk) kaca:mr-0 kaca:h-[calc(100dvh-2*var(--lekuk))] kaca:rounded-panel kaca:pr-3.5! {ciut
 		? 'w-[72px] px-2.5'
 		: 'w-[268px] pr-[26px] pl-3.5'}"
 >
@@ -172,7 +172,7 @@
 								class="absolute top-[13px] left-[15px] size-3 rounded-full border-2 border-string bg-board kaca:hidden"
 							></span>
 							<Ikon nama={it.ikon} ukuran={18} />
-							<span class="flex-1">{it.label}</span>
+							<span class="flex-1 truncate">{it.label}</span>
 							{#if it.jumlah}<span class="font-mono text-seksi text-pri-ink" aria-label="{it.jumlah} aktif">
 									{it.jumlah}
 								</span>{/if}

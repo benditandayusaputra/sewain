@@ -16,6 +16,7 @@
 	import Ikon from '$lib/ui/Ikon.svelte';
 	import BarTotal from '$lib/ui/katalog/BarTotal.svelte';
 	import KartuKatalog from '$lib/ui/katalog/KartuKatalog.svelte';
+	import RuangPamer, { type EntriPamer } from '$lib/ui/katalog/RuangPamer.svelte';
 	import Sheet from '$lib/ui/Sheet.svelte';
 	import SkeletonKatalog from '$lib/ui/skeleton/SkeletonKatalog.svelte';
 
@@ -135,6 +136,27 @@
 			panjang: `${f(a, { weekday: 'long', day: 'numeric' })} sampai ${f(b, { weekday: 'long', day: 'numeric', month: 'long' })}`
 		};
 	});
+	// D09: katalog bisa dilihat sebagai foto atau model 3D. Pilihan diingat di perangkat ini.
+	let tampilan = $state<'foto' | '3d'>('foto');
+	try {
+		if (localStorage.getItem('sewain:katalog') === '3d') tampilan = '3d';
+	} catch {
+		// abaikan
+	}
+	function aturTampilan(t: 'foto' | '3d') {
+		tampilan = t;
+		try {
+			localStorage.setItem('sewain:katalog', t);
+		} catch {
+			// abaikan
+		}
+	}
+	const entriPamer = $derived<EntriPamer[]>(
+		[...bisa, ...tidak].map((e) => {
+			const a = e.alasan && !terpilih(e) ? teksAlasan(e.alasan, d, rentang.mulai) : null;
+			return { jenis: e.jenis, x: e.x, alasan: a?.teks ?? null, merah: a?.merah, terpilih: terpilih(e) };
+		})
+	);
 	const CHIP = ['semua', 'kamera', 'lensa', 'audio-gimbal', 'paket'];
 </script>
 
@@ -145,6 +167,22 @@
 		<h1 class="m-0 flex-1 text-h1">
 			Barang<span class="sr-only">: pilih untuk tiket sewa</span>
 		</h1>
+		<div role="radiogroup" aria-label="Tampilan katalog" class="flex rounded-md bg-slot p-0.5 kaca:rounded-full">
+			{#each [{ id: 'foto', label: 'Foto', ikon: 'gambar' }, { id: '3d', label: '3D', ikon: 'kubus' }] as const as o (o.id)}
+				<button
+					type="button"
+					role="radio"
+					aria-checked={tampilan === o.id}
+					aria-label="Tampilan {o.label}"
+					onclick={() => aturTampilan(o.id)}
+					class="flex h-9 min-w-11 items-center justify-center gap-1.5 rounded-sm px-2 text-label font-semibold kaca:rounded-full {tampilan === o.id
+						? 'bg-sf text-tx shadow-[0_1px_2px_rgb(0_0_0/0.12)]'
+						: 'text-mu hover:text-tx'}"
+				>
+					<Ikon nama={o.ikon} ukuran={16} /><span class="hidden sm:inline" aria-hidden="true">{o.label}</span>
+				</button>
+			{/each}
+		</div>
 		<button
 			type="button"
 			onclick={bukaTanggal}
@@ -188,6 +226,13 @@
 		{/each}
 	</div>
 
+	{#if tampilan === '3d' && !muat.aktif}
+		{#if entriPamer.length}
+			<RuangPamer entri={entriPamer} units={d.units} onpilih={(e) => keranjang.togel(e.jenis, e.x.id)} />
+		{:else}
+			<EmptyState judul="Tidak ada barang yang cocok" teks="Coba rak lain atau hapus kata pencarian." />
+		{/if}
+	{:else}
 	<section aria-labelledby="judul-bisa" class="flex flex-col gap-2" aria-busy={muat.aktif}>
 		<h2 id="judul-bisa" class="label-seksi m-0 font-normal">Bisa disewa · ketuk untuk pilih</h2>
 		<div class="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
@@ -266,6 +311,7 @@
 				</ul>
 			</div>
 		</section>
+	{/if}
 	{/if}
 
 	{#if keranjang.jumlah}
