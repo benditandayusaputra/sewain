@@ -81,9 +81,7 @@
 		/>
 	</div>
 	<div>
-		<h1 class="m-0 text-h1">
-			Masuk ke meja sewa
-		</h1>
+		<h1 class="m-0 text-h1">Masuk ke meja sewa</h1>
 		<p class="m-0 mt-1.5 hidden text-kecil text-mu lg:block">Untuk pemilik dan petugas toko.</p>
 	</div>
 

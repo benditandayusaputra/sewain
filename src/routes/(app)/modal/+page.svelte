@@ -103,12 +103,12 @@
 						</span>
 						<div class="col-span-2 flex flex-col gap-1 lg:order-2 lg:col-span-1">
 							<div
-								class="relative h-2 overflow-hidden rounded-[4px] bg-ln"
+								class="relative h-2 overflow-hidden rounded-xs bg-ln"
 								role="img"
 								aria-label="Balik modal {Math.round(b.persen)} persen"
 							>
 								<div
-									class="absolute inset-0 rounded-[4px] {b.persen >= 100 ? 'bg-ok' : 'bg-tx-2'}"
+									class="absolute inset-0 rounded-xs {b.persen >= 100 ? 'bg-ok' : 'bg-tx-2'}"
 									use:isiBar={b.persen}
 								></div>
 							</div>

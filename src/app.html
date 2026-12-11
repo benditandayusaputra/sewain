@@ -25,7 +25,13 @@
 				} catch (e) {}
 				// Efek lensa kaca butuh filter SVG di backdrop-filter, yang hanya didukung Chromium.
 				var b = navigator.userAgentData && navigator.userAgentData.brands;
-				if (b && b.some(function (x) { return x.brand === 'Chromium'; })) r.classList.add('lensa');
+				if (
+					b &&
+					b.some(function (x) {
+						return x.brand === 'Chromium';
+					})
+				)
+					r.classList.add('lensa');
 			})(document.documentElement);
 		</script>
 		%sveltekit.head%

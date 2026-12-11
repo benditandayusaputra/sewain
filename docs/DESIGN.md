@@ -1,6 +1,6 @@
 # Sewain · Panduan Desain
 
-Acuan visual untuk implementasi. Animasi dan skeleton loading ada di `docs/MOTION.md`. Kalau ada yang tidak tertulis di sini, ikuti export HTML di `design/html/` (buka `design/html/index.html`). Token warna siap pakai ada di `design/tokens.css`.
+Acuan visual untuk implementasi (v2, 12 Des 2026). Animasi dan skeleton loading ada di `docs/MOTION.md`. Token ada di `design/tokens.css`. Export HTML di `design/html/` adalah acuan struktur dan tata letak v1; warna, huruf, dan gaya mengikuti dokumen ini. Alasan perubahan v2 ada di `docs/RENCANA-DESAIN-V2.md`.
 
 ## 1. Arah visual
 
@@ -11,14 +11,19 @@ Lima aturan yang membuat desain ini tidak terlihat seperti template:
 1. **Motif tiket.** Kartu penting (tiket sewa, form masuk, bar total) punya garis sobekan putus-putus dengan lubang setengah lingkaran di kedua sisi.
 2. **Label gantung (tag).** Penanda aktif (menu sidebar, navigasi bawah, chip filter, pilihan) berbentuk label: sudut `3px 10px 10px 3px`, kadang dengan lubang tali kecil.
 3. **Stempel miring.** Status singkat ("BUKA S.D. 21.00", "LUNAS", "PETUGAS & PEMILIK", "SIAP SEWA") ditulis mono huruf kapital, border 1.5 sampai 2px, diputar -5 sampai -10 derajat.
-4. **Angka pakai mono.** Semua jam, tanggal, kode unit (CAM-02), nomor tiket (SW-1207), dan rupiah di nota memakai Geist Mono. Teks biasa memakai Plus Jakarta Sans.
+4. **Angka pakai mono.** Semua jam, tanggal, kode unit (CAM-02), nomor tiket (SW-1207), dan rupiah di nota memakai Geist Mono. Teks biasa memakai Instrument Sans, judul memakai font display gaya aktif.
 5. **Oranye itu mahal.** Oranye hanya untuk aksi utama dan penanda "hari ini". Status telat atau belum kembali selalu **merah**, jangan oranye.
 
 ## 2. Tema
 
-- Satu aplikasi, dua tema. Default **ikut sistem** (`prefers-color-scheme`), dengan pilihan Sistem / Terang / Gelap. Pilihan disimpan di `localStorage` dan diterapkan lewat `<html data-theme>` sebelum render pertama supaya tidak berkedip.
-- Semua warna lewat CSS variable di `design/tokens.css`. Jangan menulis hex langsung di komponen.
-- Di tema gelap, oranye tombol jadi `#FF8A3D` dengan teks gelap `#1F0E03` (bukan putih).
+Dua sumbu yang dipilih terpisah:
+
+- **Mode:** Sistem (bawaan) / Terang / Gelap, lewat `<html data-theme>`. Tanpa atribut berarti ikut OS.
+- **Gaya:** Meja (bawaan) / Studio / Kaca / Kontras, lewat `<html data-gaya>`.
+
+Keduanya disimpan di `localStorage` (`sewain:tema`, `sewain:gaya`) dan dipasang oleh skrip inline di `app.html` sebelum render pertama. Setiap warna ditulis `light-dark(terang, gelap)` sehingga satu blok token per gaya cukup dan mode Sistem langsung mengikuti OS. Pratinjau mini di pemilih gaya memakai `data-gaya-mini` dengan token yang sama.
+
+Kontras diuji otomatis (`src/lib/tema-kontras.test.ts`) untuk delapan kombinasi: teks utama ≥ 7:1, teks lain ≥ 4.5:1, ikon, garis fokus, dan border field ≥ 3:1. Gaya baru wajib lolos uji ini.
 
 ## 3. Warna (ringkas)
 
@@ -40,18 +45,31 @@ Kontras: teks `--mu` di `--bg` dan putih di `--pri-btn` sudah lolos WCAG AA. Jan
 
 ## 4. Tipografi
 
-Font: **Plus Jakarta Sans** (400 sampai 800) dan **Geist Mono** (400 sampai 600), keduanya lisensi OFL. Lebih baik di-self-host (`@fontsource`) daripada Google Fonts supaya cepat dan tetap tampil saat juri offline.
+Font (semua OFL, self-host lewat Fontsource):
 
-| Gaya | Ukuran / berat | Contoh |
-|---|---|---|
-| Judul layar HP | 26 sampai 28 / 800, tracking -0.025em | "Masuk ke meja sewa" |
-| Kalimat pembuka desktop | 32 sampai 42 / 800, tracking -0.03em | "3 barang kembali hari ini, 1 belum datang." |
-| Judul kartu | 15 sampai 18 / 700 | "Sony A6400 #2 · Dimas" |
-| Isi | 14 sampai 15 / 500 | |
-| Label field | 13 / 600 | |
-| Keterangan | 12 / 500, `--mu` | |
-| Label seksi (mono) | 11 / 500, kapital, tracking 0.08em | "BELUM KEMBALI", "KEMBALI NANTI" |
-| Angka (mono) | sesuai konteks | 16.45, SW-1207, Rp 105.000 |
+- **Instrument Sans** (sans, 400 sampai 700, sumbu lebar): teks UI.
+- **Bricolage Grotesque** (display, optical size): judul layar dan kalimat pembuka di gaya Meja, serta wordmark "sewain" di semua gaya (`--font-merek`).
+- **Geist Mono**: angka, jam, kode unit, nomor tiket, rupiah. `.font-mono` otomatis `tabular-nums` supaya angka sejajar.
+- Gaya Studio memakai Instrument Sans lebar 82% untuk judul. Gaya Kaca memakai font sistem Apple (`-apple-system`, SF Pro) bila ada, selain itu Instrument Sans. SF Pro tidak dibundel.
+
+Skala tipe adalah token Tailwind. Jangan menulis `text-[Npx]`.
+
+| Token | Ukuran | Tinggi baris | Dipakai untuk |
+|---|---|---|---|
+| `text-display` | 32 sampai 44 (clamp) | 1.02 | kalimat brand di Masuk/Daftar |
+| `text-h1` | 26 sampai 32 (clamp) | 1.08 | judul layar utama, kalimat pembuka Hari ini |
+| `text-h2` | 20 sampai 24 (clamp) | 1.15 | judul layar turunan (dengan tombol kembali), nama barang di ruang pamer |
+| `text-besar` | 20 | 1.2 | angka total di nota, judul sheet |
+| `text-judul` | 17 | 1.3 | judul kartu, angka penting |
+| `text-sedang` | 16 | 1.4 | tombol besar, judul baris tiket |
+| `text-isi` | 15 | 1.5 | isi |
+| `text-kecil` | 14 | 1.45 | isi rapat, menu |
+| `text-label` | 13 | 1.35 | label field, chip, tombol sedang |
+| `text-ket` | 12 | 1.4 | keterangan |
+| `text-seksi` | 11 | 1.3 | label seksi mono kapital (`.label-seksi`) |
+| `text-mikro` | 10 | 1.2 | stempel kecil, sumbu kalender |
+
+Berat judul ikut gaya (`--berat-judul`: 800 di Meja, 700 di gaya lain). Huruf kapital mono memakai `tracking-caps` (0.08em). `h1` dan `h2` otomatis memakai font display dan `text-wrap: balance`; paragraf memakai `text-wrap: pretty`.
 
 Format angka: jam `16.45` (titik), rupiah `Rp 105.000`, tanggal `Rab, 9 Des`. Pakai `Intl.NumberFormat('id-ID')`.
 
@@ -96,7 +114,7 @@ Format angka: jam `16.45` (titik), rupiah `Rp 105.000`, tanggal `Rab, 9 Des`. Pa
 - Ikon: **Lucide** (lisensi ISC), stroke 1.8, ukuran 16 sampai 20. Ikon tidak boleh menjadi satu-satunya pembawa makna (selalu ada teks atau `aria-label`).
 - Foto contoh: daftar dan aturannya di `design/foto-manifest.json`. Gaya foto senada: hangat, terang, produk jelas, tanpa wajah orang. Foto katalog dipotong 4:5.
 - Ilustrasi: `design/illustrations/` (buatan sendiri, bebas dipakai). `serah-terima-*.svg` untuk halaman Masuk, `pasang-label-*.svg` untuk Daftar. Masing-masing ada versi terang dan gelap. Di HP, Masuk memakai potongan `viewBox="14 101 452 229"` dan Daftar memakai potongan kecil `viewBox="230 30 240 300"`.
-- Logo: `logo/`. Pakai app icon (kotak oranye, label putih, panah putar). Wordmark ditulis "sewain" huruf kecil, Plus Jakarta Sans 800, tracking -0.03em, di samping ikon.
+- Logo: `logo/`. Pakai app icon (kotak oranye, label putih, panah putar). Wordmark ditulis "sewain" huruf kecil, Bricolage Grotesque 800, tracking -0.03em, di samping ikon.
 
 ## 8. Tata letak responsif
 
@@ -137,3 +155,25 @@ Format angka: jam `16.45` (titik), rupiah `Rp 105.000`, tanggal `Rab, 9 Des`. Pa
 | Desktop Meja sewa | `08-desktop-meja-sewa-*` |
 
 Layar yang belum didesain (Daftar langkah 2, Buat tiket, Serahkan, Jadwal, Modal, Detail barang, Pelanggan, Denda & jaminan, Servis) dibuat dengan komponen dan aturan di atas. Jangan menambah gaya baru.
+
+## 12. Gaya tampilan
+
+| Gaya | Rasa | Aksen | Sudut |
+|---|---|---|---|
+| Meja | kertas hangat, papan, tinta | oranye | 3 sampai 12 |
+| Studio | grafit dingin, garis tipis | kuning sinyal (tombol teks gelap) | 2 sampai 10, lebih tegas |
+| Kaca | kaca cair ala macOS 26 Tahoe | oranye (warna aksen macOS) | 5 sampai 26, tombol kapsul |
+| Kontras | teks AAA, garis tegas, tanpa transparansi | oranye tua / kuning | sama dengan Meja |
+
+**Kaca.** Mengikuti cara Apple memakai Liquid Glass: kaca hanya untuk lapisan navigasi dan kontrol (sidebar, navigasi bawah, header, menu, sheet, toast, tombol sekunder, kontrol 3D), sedangkan konten tetap permukaan semi-padat supaya mudah dibaca. Sidebar dan panel brand melayang dengan jarak `--lekuk` dari tepi layar, navigasi bawah HP berbentuk kapsul melayang. Material: `.material-panel` dan `.material-pop` (blur + saturasi), `.kilau` (gradien sorot di tepi), dan filter lensa SVG `#lensa` (`feDisplacementMap`, hanya Chromium) yang membiaskan latar di tepi panel. Latar berupa wallpaper gradien lembut buatan sendiri (`--latar`). `prefers-reduced-transparency` dan browser tanpa `backdrop-filter` jatuh ke permukaan padat. Bentuk khas Sewain (label gantung, sobekan) diganti kapsul hanya di gaya ini, lewat varian Tailwind `kaca:`.
+
+Komponen memakai kelas material yang sama di semua gaya; di Meja, Studio, dan Kontras kelas itu menghasilkan permukaan padat tanpa bayangan, jadi tidak ada markup ganda.
+
+## 13. Katalog 3D
+
+- Model dibangun prosedural di `src/lib/tiga/model.ts` (three.js, MIT): kamera mirrorless, kamera retro berdial, lensa prime (panjang mengikuti panjang fokus), gimbal saku, mic nirkabel pemancar dan penerima, case, tripod mini, baterai, charger, kartu SD, strap, tas, tutup lensa, hood, kabel. Tanpa merek atau logo.
+- Pemetaan barang dan komponen ke model ada di `src/lib/tiga/jenis.ts` (fungsi murni, diuji). Barang baru di luar kamera dan audio jatuh ke model umum.
+- Setiap unit di tampilan "Bentuk" diberi label gantung oranye berisi kode unit, terikat tali, seperti label di rak toko.
+- "Isi tas" menjajarkan semua komponen (jumlah ikut dihitung) di meja dengan tata letak knolling (`src/lib/tiga/tata.ts`). Chip komponen mengangkat benda yang dipilih.
+- three.js dimuat dinamis hanya saat penampil tampil. Satu konteks WebGL per penampil, render hanya saat ada perubahan.
+- Aksesibilitas: penampil bisa difokus dan diputar dengan panah, `+`/`-` untuk zoom, `0` untuk kembali; semua kontrol juga tombol biasa. Tanpa putar otomatis saat reduced motion. Tanpa WebGL, foto yang tampil.

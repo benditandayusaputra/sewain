@@ -9,7 +9,7 @@ type RGBA = [number, number, number, number];
 
 function blok(selektor: RegExp): Record<string, string> {
 	const out: Record<string, string> = {};
-	for (const m of css.matchAll(new RegExp(`${selektor.source}[^{]*\\{([^}]*)\\}`, "g"))) {
+	for (const m of css.matchAll(new RegExp(`${selektor.source}[^{]*\\{([^}]*)\\}`, 'g'))) {
 		for (const d of m[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[d[1]] = d[2].trim();
 	}
 	return out;
@@ -59,7 +59,12 @@ export function rasio(a: RGBA, b: RGBA) {
 }
 
 const dasar = blok(/:root(?![\w[])/);
-const gaya = { meja: {}, studio: blok(/:root\[data-gaya="studio"\]/), kaca: blok(/:root\[data-gaya="kaca"\]/), kontras: blok(/:root\[data-gaya="kontras"\]/) };
+const gaya = {
+	meja: {},
+	studio: blok(/:root\[data-gaya="studio"\]/),
+	kaca: blok(/:root\[data-gaya="kaca"\]/),
+	kontras: blok(/:root\[data-gaya="kontras"\]/)
+};
 
 // [depan, belakang, minimum]
 const PASANGAN: [string, string, number][] = [
@@ -107,7 +112,8 @@ describe('kontras token', () => {
 				const bg = ambil('--bg');
 				const sf = ambil('--sf', bg);
 				for (const [d, b, min] of PASANGAN) {
-					const belakang = b === '--sf' ? sf : b === '--late-soft' || b === '--board' ? ambil(b, bg) : ambil(b, bg);
+					const belakang =
+						b === '--sf' ? sf : b === '--late-soft' || b === '--board' ? ambil(b, bg) : ambil(b, bg);
 					const r = rasio(ambil(d, belakang), belakang);
 					if (r < min) gagal.push(`${d} di ${b}: ${r.toFixed(2)} < ${min}`);
 				}

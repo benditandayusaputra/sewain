@@ -114,12 +114,22 @@ export function buatBahan() {
 			iridescenceIOR: 1.7,
 			iridescenceThicknessRange: [180, 520]
 		}),
-		layar: new T.MeshPhysicalMaterial({ color: 0x08090b, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03 }),
+		layar: new T.MeshPhysicalMaterial({
+			color: 0x08090b,
+			roughness: 0.06,
+			clearcoat: 1,
+			clearcoatRoughness: 0.03
+		}),
 		abu: new T.MeshPhysicalMaterial({ color: 0x2f3135, roughness: 0.55, metalness: 0.15, clearcoat: 0.2 }),
 		abuMuda: new T.MeshStandardMaterial({ color: 0x9a9da3, roughness: 0.5, metalness: 0.2 }),
 		emas: new T.MeshStandardMaterial({ color: 0xd9b45c, metalness: 1, roughness: 0.28 }),
 		kain: new T.MeshStandardMaterial({ color: 0x202226, roughness: 1, bumpMap: tenun, bumpScale: 0.7 }),
-		kainOranye: new T.MeshStandardMaterial({ color: 0xc2410c, roughness: 0.95, bumpMap: tenun, bumpScale: 0.6 }),
+		kainOranye: new T.MeshStandardMaterial({
+			color: 0xc2410c,
+			roughness: 0.95,
+			bumpMap: tenun,
+			bumpScale: 0.6
+		}),
 		krem: new T.MeshStandardMaterial({ color: 0xe8e3d8, roughness: 0.7 }),
 		merah: new T.MeshStandardMaterial({ color: 0xc8231b, roughness: 0.45 }),
 		ledHijau: new T.MeshStandardMaterial({ color: 0x0a0a0a, emissive: 0x39d353, emissiveIntensity: 2 }),
@@ -184,21 +194,6 @@ function gerigi(r: number, tinggi: number, gigi: number, dalam: number, m: M) {
 	});
 	g.rotateX(-Math.PI / 2);
 	return new T.Mesh(g, m);
-}
-
-function persegiBulat(w: number, h: number, r: number) {
-	const s = new T.Shape();
-	const [x, y] = [-w / 2, -h / 2];
-	s.moveTo(x + r, y);
-	s.lineTo(x + w - r, y);
-	s.quadraticCurveTo(x + w, y, x + w, y + r);
-	s.lineTo(x + w, y + h - r);
-	s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-	s.lineTo(x + r, y + h);
-	s.quadraticCurveTo(x, y + h, x, y + h - r);
-	s.lineTo(x, y + r);
-	s.quadraticCurveTo(x, y, x + r, y);
-	return s;
 }
 
 /** Bidang tipis dengan tekstur, menghadap +z (untuk label, layar, cetakan). */
@@ -302,7 +297,22 @@ function kamera(b: Bahan) {
 		m.rotation.y = Math.PI / 2;
 		return m;
 	});
-	g.add(dudukan, lensa, rana, kerahRana, dialMode, atasDial, hotShoe, evf, kacaEvf, layar, bingkai, roda, ...tombol, ...lug);
+	g.add(
+		dudukan,
+		lensa,
+		rana,
+		kerahRana,
+		dialMode,
+		atasDial,
+		hotShoe,
+		evf,
+		kacaEvf,
+		layar,
+		bingkai,
+		roda,
+		...tombol,
+		...lug
+	);
 	return { obj: g, tag: new T.Vector3(6.05, 5.7, 0) };
 }
 
@@ -353,7 +363,22 @@ function kameraRetro(b: Bahan) {
 	dudukan.rotation.x = Math.PI / 2;
 	const lensa = lensaKit(b, true);
 	lensa.position.set(0.4, 3.0, 1.7);
-	const rana = dialAtas(b, 1.0, 0.7, ['A', '1', '2', '4', '8', '15', '30', '60', '125', '250', '500', '1000', 'B', 'T']);
+	const rana = dialAtas(b, 1.0, 0.7, [
+		'A',
+		'1',
+		'2',
+		'4',
+		'8',
+		'15',
+		'30',
+		'60',
+		'125',
+		'250',
+		'500',
+		'1000',
+		'B',
+		'T'
+	]);
 	rana.position.set(-3.1, 6.4, 0.15);
 	const tombolRana = silinder(0.32, 0.34, b.perak, -3.1, 7.25, 0.15);
 	const kompensasi = dialAtas(b, 0.82, 0.62, ['0', '+1', '+2', '+3', 'C', '-3', '-2', '-1']);
@@ -419,7 +444,13 @@ function lensa(b: Bahan, fokus = 35) {
 	const cetak = new T.Mesh(
 		new T.RingGeometry(R - 0.95, R - 0.52, 96),
 		new T.MeshStandardMaterial({
-			map: teksMelingkar([`${fokus}mm`, fokus >= 50 ? '1:1.8' : '1:1.4', 'Ø52', 'DC', 'HSM'], '#0b0b0c', '#c6c8cc', 0.93, 18),
+			map: teksMelingkar(
+				[`${fokus}mm`, fokus >= 50 ? '1:1.8' : '1:1.4', 'Ø52', 'DC', 'HSM'],
+				'#0b0b0c',
+				'#c6c8cc',
+				0.93,
+				18
+			),
 			roughness: 0.45
 		})
 	);
@@ -532,7 +563,9 @@ function caseMic(b: Bahan) {
 		kotak(11.4, 1.7, 6.0, 1.1, b.abu, 0, 3.1, 0),
 		kotak(11.42, 0.06, 6.02, 0.03, b.logamGelap, 0, 2.38, 0)
 	);
-	[-0.6, 0, 0.6].forEach((x) => g.add(silinder(0.1, 0.05, b.ledHijau, x, 1.4, 3.01, 12).rotateX(Math.PI / 2)));
+	[-0.6, 0, 0.6].forEach((x) =>
+		g.add(silinder(0.1, 0.05, b.ledHijau, x, 1.4, 3.01, 12).rotateX(Math.PI / 2))
+	);
 	return { obj: g };
 }
 
@@ -758,7 +791,9 @@ function kabel(b: Bahan) {
 	titik.push(new T.Vector3(5.8, 0.2, -1.5));
 	const kurva = new T.CatmullRomCurve3([new T.Vector3(-5.5, 0.2, 2.4), ...titik]);
 	const g = grup(new T.Mesh(new T.TubeGeometry(kurva, 400, 0.17, 10), b.karet));
-	const ujung = [kurva.getPoint(0), kurva.getPoint(1)].map((p) => kotak(1.4, 0.45, 0.75, 0.15, b.abu, p.x, 0.25, p.z));
+	const ujung = [kurva.getPoint(0), kurva.getPoint(1)].map((p) =>
+		kotak(1.4, 0.45, 0.75, 0.15, b.abu, p.x, 0.25, p.z)
+	);
 	g.add(...ujung);
 	return { obj: g };
 }
@@ -848,7 +883,10 @@ export async function labelGantung(kode: string, ikat: T.Vector3, b: Bahan) {
 	// UV ekstrusi mengikuti koordinat bentuk; ubah ke 0..1 supaya tekstur pas satu label.
 	const uv = geo.attributes.uv;
 	for (let i = 0; i < uv.count; i++) uv.setXY(i, (uv.getX(i) + w / 2) / w, (uv.getY(i) + h / 2) / h);
-	const label = new T.Mesh(geo, [new T.MeshStandardMaterial({ map: tekstur, roughness: 0.75 }), b.kainOranye]);
+	const label = new T.Mesh(geo, [
+		new T.MeshStandardMaterial({ map: tekstur, roughness: 0.75 }),
+		b.kainOranye
+	]);
 	label.castShadow = label.receiveShadow = true;
 	// Tergeletak di meja, sedikit miring, di depan kanan titik ikat.
 	const tempat = new T.Vector3(ikat.x + 2.4, 0.03, ikat.z + 3.2);

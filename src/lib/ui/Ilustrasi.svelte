@@ -64,7 +64,7 @@
 	);
 </script>
 
-<div role="img" aria-label={label} class="bg-board leading-[0] {kelas}" style="aspect-ratio: {rasio}">
+<div role="img" aria-label={label} class="bg-board leading-[0] kaca:bg-transparent {kelas}" style="aspect-ratio: {rasio}">
 	{#if svg}
 		<div use:ilustrasi={pilih}>
 			<!-- eslint-disable svelte/no-at-html-tags -- SVG statis milik sendiri dari folder static -->

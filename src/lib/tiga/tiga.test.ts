@@ -37,7 +37,10 @@ describe('jenis model 3D', () => {
 			expect(isi.filter((b) => b.jenis === 'umum')).toEqual([]);
 		}
 		const p = d.paket[0];
-		const isiP = isiPaket(p, d.units.filter((u) => p.unitIds.includes(u.id)));
+		const isiP = isiPaket(
+			p,
+			d.units.filter((u) => p.unitIds.includes(u.id))
+		);
 		expect(isiP.map((b) => b.jenis)).toEqual(['gimbal-saku', 'mic-pemancar', 'tripod']);
 	});
 });

@@ -21,7 +21,8 @@
 		['Tailwind CSS', 'MIT'],
 		['Lucide (@lucide/svelte)', 'ISC'],
 		['GSAP 3 + Flip', 'Standard "No Charge" GSAP License (gratis, bukan lisensi OSI)'],
-		['Plus Jakarta Sans, Geist Mono (Fontsource)', 'SIL Open Font License 1.1'],
+		['Instrument Sans, Bricolage Grotesque, Geist Mono (Fontsource)', 'SIL Open Font License 1.1'],
+		['three.js (katalog 3D, model dibuat sendiri)', 'MIT'],
 		['sharp (skrip foto, tidak ikut ke browser)', 'Apache-2.0'],
 		['Vitest, Playwright, axe-core (pengujian)', 'MIT, Apache-2.0, MPL-2.0']
 	];

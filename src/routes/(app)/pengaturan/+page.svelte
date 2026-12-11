@@ -9,6 +9,7 @@
 	import Button from '$lib/ui/Button.svelte';
 	import Field from '$lib/ui/Field.svelte';
 	import { fokusGalatPertama } from '$lib/ui/fokusGalat';
+	import PilihGaya from '$lib/ui/PilihGaya.svelte';
 	import PilihTema from '$lib/ui/PilihTema.svelte';
 	import RingkasanGalat from '$lib/ui/RingkasanGalat.svelte';
 	import KepalaDesktop from '$lib/ui/shell/KepalaDesktop.svelte';
@@ -123,8 +124,14 @@
 	</form>
 
 	<section aria-labelledby="judul-tema" class="flex flex-col gap-2">
-		<h2 id="judul-tema" class="label-seksi m-0 font-normal">Tema tampilan</h2>
+		<h2 id="judul-tema" class="label-seksi m-0 font-normal">Tampilan</h2>
+		<p class="m-0 text-label font-semibold">Terang atau gelap</p>
 		<div class="max-w-[360px] rounded-md bg-board p-1.5"><PilihTema ringkas={false} /></div>
+		<p class="m-0 mt-2 text-label font-semibold">Gaya</p>
+		<PilihGaya varian="kartu" />
+		<p class="m-0 text-ket text-mu">
+			Gaya Kaca otomatis jadi padat bila sistem meminta transparansi dikurangi.
+		</p>
 	</section>
 
 	<section aria-labelledby="judul-akun" class="flex flex-col gap-2">

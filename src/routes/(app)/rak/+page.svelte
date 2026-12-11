@@ -36,9 +36,7 @@
 <div class="halaman">
 	<KepalaDesktop />
 	<header class="flex flex-wrap items-center gap-2">
-		<h1 class="m-0 flex-1 text-h1">
-			Barang &amp; komponen
-		</h1>
+		<h1 class="m-0 flex-1 text-h1">Barang &amp; komponen</h1>
 		<Button ukuran="sedang" varian="sekunder" href="/rak/baru?jenis=paket">+ Paket</Button>
 		<Button ukuran="sedang" href="/rak/baru">+ Unit</Button>
 	</header>

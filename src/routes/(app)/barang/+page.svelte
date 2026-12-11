@@ -167,7 +167,11 @@
 		<h1 class="m-0 flex-1 text-h1">
 			Barang<span class="sr-only">: pilih untuk tiket sewa</span>
 		</h1>
-		<div role="radiogroup" aria-label="Tampilan katalog" class="flex rounded-md bg-slot p-0.5 kaca:rounded-full">
+		<div
+			role="radiogroup"
+			aria-label="Tampilan katalog"
+			class="flex rounded-md bg-slot p-0.5 kaca:rounded-full"
+		>
 			{#each [{ id: 'foto', label: 'Foto', ikon: 'gambar' }, { id: '3d', label: '3D', ikon: 'kubus' }] as const as o (o.id)}
 				<button
 					type="button"
@@ -175,7 +179,8 @@
 					aria-checked={tampilan === o.id}
 					aria-label="Tampilan {o.label}"
 					onclick={() => aturTampilan(o.id)}
-					class="flex h-9 min-w-11 items-center justify-center gap-1.5 rounded-sm px-2 text-label font-semibold kaca:rounded-full {tampilan === o.id
+					class="flex h-9 min-w-11 items-center justify-center gap-1.5 rounded-sm px-2 text-label font-semibold kaca:rounded-full {tampilan ===
+					o.id
 						? 'bg-sf text-tx shadow-[0_1px_2px_rgb(0_0_0/0.12)]'
 						: 'text-mu hover:text-tx'}"
 				>
@@ -190,7 +195,7 @@
 			class="flex h-10 items-center gap-1.5 rounded-md border border-dashed border-ln bg-sf px-2.5 text-tx"
 		>
 			<span class="text-mu"><Ikon nama="jadwal" ukuran={16} /></span>
-			<span class="font-mono text-ket">{labelTgl.pendek}</span>
+			<span class="font-mono text-ket whitespace-nowrap">{labelTgl.pendek}</span>
 			<span class="text-mu"><Ikon nama="bawah" ukuran={14} tebal={2} /></span>
 		</button>
 		<button
@@ -233,85 +238,87 @@
 			<EmptyState judul="Tidak ada barang yang cocok" teks="Coba rak lain atau hapus kata pencarian." />
 		{/if}
 	{:else}
-	<section aria-labelledby="judul-bisa" class="flex flex-col gap-2" aria-busy={muat.aktif}>
-		<h2 id="judul-bisa" class="label-seksi m-0 font-normal">Bisa disewa · ketuk untuk pilih</h2>
-		<div class="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
-			{#if muat.aktif}
-				<SkeletonKatalog jumlah={4} />
-			{:else}
-				{#each bisa as e (e.x.id)}
-					{@const alasanKeranjang = e.alasan ? teksAlasan(e.alasan, d, rentang.mulai).teks : null}
-					<KartuKatalog
-						id={e.x.id}
-						nama={e.x.nama}
-						kode={e.jenis === 'unit' ? e.x.kode : undefined}
-						sub={e.jenis === 'paket'
-							? [
-									...e.x.unitIds.map(
-										(id) => (d.units.find((u) => u.id === id)?.namaPendek ?? '').split(' ')[0]
-									),
-									...(e.x.komponen ?? []).map((k) => k.nama.split(' ')[0].toLowerCase())
-								].join(', ')
-							: undefined}
-						tarif="{ribu(e.x.tarifHarian)}/hr"
-						foto={e.x.foto}
-						terpilih={terpilih(e)}
-						nonaktif={terpilih(e) ? null : alasanKeranjang}
-						lencana={lencana(e)}
-						onpilih={() => keranjang.togel(e.jenis, e.x.id)}
-					/>
+		<section aria-labelledby="judul-bisa" class="flex flex-col gap-2" aria-busy={muat.aktif}>
+			<h2 id="judul-bisa" class="label-seksi m-0 font-normal">Bisa disewa · ketuk untuk pilih</h2>
+			<div class="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
+				{#if muat.aktif}
+					<SkeletonKatalog jumlah={4} />
 				{:else}
-					<div class="col-span-full">
-						<EmptyState
-							judul={d.units.length ? 'Tidak ada yang bisa disewa di tanggal itu' : 'Rak masih kosong'}
-							teks={d.units.length
-								? 'Coba geser tanggal atau pilih rak lain.'
-								: 'Tambahkan unit pertamamu di Barang & komponen.'}
-						>
-							{#snippet aksi()}
-								{#if d.units.length}<Button ukuran="sedang" varian="sekunder" onclick={bukaTanggal}>
-										Ubah tanggal
-									</Button>
-								{:else}<Button ukuran="sedang" href="/rak/baru">Tambah unit</Button>{/if}
-							{/snippet}
-						</EmptyState>
-					</div>
-				{/each}
-			{/if}
-		</div>
-	</section>
-
-	{#if tidak.length && !muat.aktif}
-		<section aria-labelledby="judul-tidak" class="flex flex-col gap-2" use:fadeMasuk>
-			<h2 id="judul-tidak" class="label-seksi m-0 font-normal">Tidak bisa di tanggal itu · {tidak.length}</h2>
-			<!-- Wadah gulir bisa difokus supaya baris ini bisa digeser dengan panah keyboard. -->
-			<!-- Wadah gulir harus bisa difokus keyboard (axe: scrollable-region-focusable). -->
-			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-			<div
-				role="region"
-				tabindex="0"
-				aria-label="Geser ke samping untuk melihat semua"
-				class="-mr-5 [scrollbar-width:none] overflow-x-auto pr-5 lg:mr-0"
-			>
-				<ul class="m-0 flex list-none gap-2 p-0 lg:flex-wrap">
-					{#each tidak as e (e.x.id)}
-						{@const a = teksAlasan(e.alasan!, d, rentang.mulai)}
-						<li data-flip-id="kat-{e.x.id}" class="flex w-[116px] shrink-0 flex-col gap-1 lg:w-[140px]">
-							<Foto
-								src={e.x.foto[0]}
-								alt=""
-								redup
-								class="h-[66px] w-full rounded-sm lg:h-[80px]"
-								sizes="140px"
-							/>
-							<span class="truncate text-ket font-semibold">{e.x.nama}</span>
-							<span class="text-seksi {a.merah ? 'font-semibold text-late-ink' : 'text-mu'}">{a.teks}</span>
-						</li>
+					{#each bisa as e (e.x.id)}
+						{@const alasanKeranjang = e.alasan ? teksAlasan(e.alasan, d, rentang.mulai).teks : null}
+						<KartuKatalog
+							id={e.x.id}
+							nama={e.x.nama}
+							kode={e.jenis === 'unit' ? e.x.kode : undefined}
+							sub={e.jenis === 'paket'
+								? [
+										...e.x.unitIds.map(
+											(id) => (d.units.find((u) => u.id === id)?.namaPendek ?? '').split(' ')[0]
+										),
+										...(e.x.komponen ?? []).map((k) => k.nama.split(' ')[0].toLowerCase())
+									].join(', ')
+								: undefined}
+							tarif="{ribu(e.x.tarifHarian)}/hr"
+							foto={e.x.foto}
+							terpilih={terpilih(e)}
+							nonaktif={terpilih(e) ? null : alasanKeranjang}
+							lencana={lencana(e)}
+							onpilih={() => keranjang.togel(e.jenis, e.x.id)}
+						/>
+					{:else}
+						<div class="col-span-full">
+							<EmptyState
+								judul={d.units.length ? 'Tidak ada yang bisa disewa di tanggal itu' : 'Rak masih kosong'}
+								teks={d.units.length
+									? 'Coba geser tanggal atau pilih rak lain.'
+									: 'Tambahkan unit pertamamu di Barang & komponen.'}
+							>
+								{#snippet aksi()}
+									{#if d.units.length}<Button ukuran="sedang" varian="sekunder" onclick={bukaTanggal}>
+											Ubah tanggal
+										</Button>
+									{:else}<Button ukuran="sedang" href="/rak/baru">Tambah unit</Button>{/if}
+								{/snippet}
+							</EmptyState>
+						</div>
 					{/each}
-				</ul>
+				{/if}
 			</div>
 		</section>
-	{/if}
+
+		{#if tidak.length && !muat.aktif}
+			<section aria-labelledby="judul-tidak" class="flex flex-col gap-2" use:fadeMasuk>
+				<h2 id="judul-tidak" class="label-seksi m-0 font-normal">
+					Tidak bisa di tanggal itu · {tidak.length}
+				</h2>
+				<!-- Wadah gulir bisa difokus supaya baris ini bisa digeser dengan panah keyboard. -->
+				<!-- Wadah gulir harus bisa difokus keyboard (axe: scrollable-region-focusable). -->
+				<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+				<div
+					role="region"
+					tabindex="0"
+					aria-label="Geser ke samping untuk melihat semua"
+					class="-mr-5 [scrollbar-width:none] overflow-x-auto pr-5 lg:mr-0"
+				>
+					<ul class="m-0 flex list-none gap-2 p-0 lg:flex-wrap">
+						{#each tidak as e (e.x.id)}
+							{@const a = teksAlasan(e.alasan!, d, rentang.mulai)}
+							<li data-flip-id="kat-{e.x.id}" class="flex w-[116px] shrink-0 flex-col gap-1 lg:w-[140px]">
+								<Foto
+									src={e.x.foto[0]}
+									alt=""
+									redup
+									class="h-[66px] w-full rounded-sm lg:h-[80px]"
+									sizes="140px"
+								/>
+								<span class="truncate text-ket font-semibold">{e.x.nama}</span>
+								<span class="text-seksi {a.merah ? 'font-semibold text-late-ink' : 'text-mu'}">{a.teks}</span>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			</section>
+		{/if}
 	{/if}
 
 	{#if keranjang.jumlah}

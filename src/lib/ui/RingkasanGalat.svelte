@@ -30,7 +30,9 @@
 							const f =
 								document.getElementById(id) ??
 								document.querySelector<HTMLElement>(`[data-field="${id}"] input`);
-							if (f) (e.preventDefault(), f.focus());
+							if (!f) return;
+							e.preventDefault();
+							f.focus();
 						}}
 					>
 						{label[id] ?? id}

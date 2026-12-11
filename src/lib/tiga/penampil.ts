@@ -35,7 +35,12 @@ export class Penampil {
 		private kanvas: HTMLCanvasElement,
 		private opsi: Opsi
 	) {
-		this.renderer = new T.WebGLRenderer({ canvas: kanvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+		this.renderer = new T.WebGLRenderer({
+			canvas: kanvas,
+			antialias: true,
+			alpha: true,
+			powerPreference: 'high-performance'
+		});
 		this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 		this.renderer.toneMapping = T.ACESFilmicToneMapping;
 		this.renderer.toneMappingExposure = 1.05;
@@ -125,14 +130,13 @@ export class Penampil {
 		const hasil = benda.map((b) => bangun(b, this.bahan));
 		if (mode === 'isi' && hasil.length > 1) {
 			const kotak = hasil.map((h) => new T.Box3().setFromObject(h.obj));
-			const letak = tataKnolling(kotak.map((k) => ({ w: k.max.x - k.min.x, d: k.max.z - k.min.z })), 1.6);
+			const letak = tataKnolling(
+				kotak.map((k) => ({ w: k.max.x - k.min.x, d: k.max.z - k.min.z })),
+				1.6
+			);
 			hasil.forEach((h, i) => {
 				const k = kotak[i];
-				h.obj.position.set(
-					letak[i].x - (k.min.x + k.max.x) / 2,
-					0,
-					letak[i].z - (k.min.z + k.max.z) / 2
-				);
+				h.obj.position.set(letak[i].x - (k.min.x + k.max.x) / 2, 0, letak[i].z - (k.min.z + k.max.z) / 2);
 			});
 		} else if (hasil.length > 1) {
 			// Paket: berjajar rapi menghadap depan.
@@ -166,7 +170,8 @@ export class Penampil {
 		const r = Math.max(bola.radius, 2);
 		// Bola pembatas harus muat di sumbu yang lebih sempit (di layar potret: lebar).
 		const sempit = Math.min(1, this.kamera.aspect);
-		const jarak = (r / Math.sin(T.MathUtils.degToRad(this.kamera.fov / 2)) / sempit) * (mode === 'isi' ? 0.84 : 0.98);
+		const jarak =
+			(r / Math.sin(T.MathUtils.degToRad(this.kamera.fov / 2)) / sempit) * (mode === 'isi' ? 0.84 : 0.98);
 		const elev = mode === 'isi' ? 1.28 : 0.34;
 		const az = mode === 'isi' ? 0.1 : 0.5;
 		this.kontrol.target.copy(bola.center);

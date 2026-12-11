@@ -83,9 +83,7 @@
 <div class="halaman">
 	<KepalaDesktop />
 	<header class="flex items-center gap-2">
-		<h1 class="m-0 flex-1 text-h1">
-			Servis &amp; perawatan
-		</h1>
+		<h1 class="m-0 flex-1 text-h1">Servis &amp; perawatan</h1>
 		<Button ukuran="sedang" onclick={bukaForm} disabled={!d.units.length}>+ Jadwalkan</Button>
 	</header>
 	<p class="m-0 -mt-2 text-label text-mu">

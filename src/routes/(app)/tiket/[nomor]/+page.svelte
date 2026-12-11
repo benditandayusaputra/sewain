@@ -69,7 +69,9 @@
 		<h1 class="m-0 flex-1 text-h2">
 			Tiket <span class="font-mono">{page.params.nomor}</span>
 		</h1>
-		{#if status}<span class="rounded-tag border-[1.5px] px-2 py-0.5 text-ket font-bold {STATUS[status].kelas}">
+		{#if status}<span
+				class="rounded-tag border-[1.5px] px-2 py-0.5 text-ket font-bold {STATUS[status].kelas}"
+			>
 				{STATUS[status].teks}
 			</span>{/if}
 	</header>

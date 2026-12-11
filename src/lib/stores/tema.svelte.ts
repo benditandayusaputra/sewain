@@ -48,7 +48,9 @@ class Tema {
 				]
 	);
 	gaya = $state<Gaya>(
-		typeof window === 'undefined' ? 'meja' : baca(KUNCI_GAYA, ['meja', 'studio', 'kaca', 'kontras'] as const, 'meja')
+		typeof window === 'undefined'
+			? 'meja'
+			: baca(KUNCI_GAYA, ['meja', 'studio', 'kaca', 'kontras'] as const, 'meja')
 	);
 
 	atur(p: PilihanTema) {

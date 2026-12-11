@@ -80,7 +80,7 @@
 								{#each sel as b, i (i)}
 									<span
 										aria-hidden="true"
-										class="h-5 rounded-[3px] {b ? WARNA[b.jenis] : 'bg-slot'} {i === 0
+										class="h-5 rounded-xs {b ? WARNA[b.jenis] : 'bg-slot'} {i === 0
 											? 'outline-2 outline-offset-1 outline-pri/40'
 											: ''}"
 									></span>
@@ -99,7 +99,7 @@
 												href={b.tiket ? `/tiket/${b.tiket.nomor}` : '/servis'}
 												class="flex items-center gap-2 text-tx no-underline hover:underline"
 											>
-												<span class="h-2.5 w-4 shrink-0 rounded-[2px] {WARNA[b.jenis]}"></span>
+												<span class="h-2.5 w-4 shrink-0 rounded-xs {WARNA[b.jenis]}"></span>
 												<span class="flex-1">{b.label} · {TEKS[b.jenis]}</span>
 												<span class="font-mono text-ket text-mu">
 													{tanggalSingkat(hari[b.dari])}{b.sampai > b.dari
@@ -121,13 +121,13 @@
 	{/each}
 
 	<ul class="m-0 flex list-none flex-wrap gap-3.5 p-0 text-ket text-mu" aria-label="Keterangan warna">
-		<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-[2px] bg-rent"></span>Di luar</li>
+		<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-xs bg-rent"></span>Di luar</li>
 		<li class="flex items-center gap-1.5">
-			<span class="h-2 w-3.5 rounded-[2px] border-[1.5px] border-dashed border-book"></span>Dipesan
+			<span class="h-2 w-3.5 rounded-xs border-[1.5px] border-dashed border-book"></span>Dipesan
 		</li>
 		<li class="flex items-center gap-1.5">
-			<span class="h-2 w-3.5 rounded-[2px] bg-late"></span>Belum kembali
+			<span class="h-2 w-3.5 rounded-xs bg-late"></span>Belum kembali
 		</li>
-		<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-[2px] bg-hatch"></span>Tertahan</li>
+		<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-xs bg-hatch"></span>Tertahan</li>
 	</ul>
 </div>

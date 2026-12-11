@@ -13,13 +13,13 @@
 			<div
 				use:toastMasuk
 				role="status"
-				class="pointer-events-auto flex max-w-[420px] items-center gap-3 rounded-md bg-tip-bg py-2.5 pr-2 pl-4 text-kecil font-semibold text-tip-tx"
+				class="pointer-events-auto flex max-w-[420px] items-center gap-3 rounded-md bg-tip-bg py-2.5 pr-2 pl-4 text-kecil font-semibold text-tip-tx kaca:rounded-full kaca:shadow-[var(--kaca-bayang)] kaca:backdrop-blur-xl"
 			>
 				{#if t.jenis === 'ok'}<Ikon nama="centang" ukuran={18} tebal={2.4} />{/if}
 				<span class="flex-1">{t.teks}</span>
 				<button
 					type="button"
-					class="flex size-9 items-center justify-center rounded-sm"
+					class="flex size-9 items-center justify-center rounded-sm kaca:rounded-full"
 					aria-label="Tutup pesan"
 					onclick={() => toast.tutup(t.id)}
 				>
@@ -33,13 +33,13 @@
 			<div
 				use:toastMasuk
 				role="alert"
-				class="pointer-events-auto flex max-w-[420px] items-center gap-3 rounded-md bg-late py-2.5 pr-2 pl-4 text-kecil font-semibold text-on-late"
+				class="pointer-events-auto flex max-w-[420px] items-center gap-3 rounded-md bg-late py-2.5 pr-2 pl-4 text-kecil font-semibold text-on-late kaca:rounded-full kaca:shadow-[var(--kaca-bayang)]"
 			>
 				<Ikon nama="seru" ukuran={18} tebal={2.2} />
 				<span class="flex-1">{t.teks}</span>
 				<button
 					type="button"
-					class="flex size-9 items-center justify-center rounded-sm"
+					class="flex size-9 items-center justify-center rounded-sm kaca:rounded-full"
 					aria-label="Tutup pesan"
 					onclick={() => toast.tutup(t.id)}
 				>

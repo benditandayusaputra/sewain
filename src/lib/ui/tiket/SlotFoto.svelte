@@ -70,7 +70,7 @@
 				class="absolute size-2.5 {s} {aksen ? 'border-pri' : 'border-book'}"
 			></span>{/each}
 		<span
-			class="absolute top-2.5 left-3 rounded-[3px] bg-sf/80 px-1 font-mono text-mikro {aksen
+			class="absolute top-2.5 left-3 rounded-xs bg-sf/80 px-1 font-mono text-mikro {aksen
 				? 'text-pri-ink'
 				: 'text-mu'}"
 		>

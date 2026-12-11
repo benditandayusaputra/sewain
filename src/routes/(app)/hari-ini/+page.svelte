@@ -48,10 +48,7 @@
 		<div class="label-seksi lg:hidden">
 			{tanggalPanjang(toko.sekarang, false)}
 		</div>
-		<h1
-			class="m-0 mt-1 text-h1 lg:mt-0"
-			aria-live="polite"
-		>
+		<h1 class="m-0 mt-1 text-h1 lg:mt-0" aria-live="polite">
 			{k.awal}{#if k.sorot}<span class="relative inline-block text-late-ink">
 					{k.sorot}<span
 						aria-hidden="true"

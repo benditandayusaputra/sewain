@@ -27,7 +27,7 @@
 	aria-labelledby={idJudul}
 	onclose={() => (buka = false)}
 	onclick={(e) => e.target === dlg && (buka = false)}
-	class="material-pop kilau m-0 mt-auto max-h-[90dvh] w-full max-w-none rounded-t-xl border border-ln bg-sf p-0 kaca:border-transparent kaca:bg-panel-2 text-tx backdrop:bg-tx/40 md:m-auto md:rounded-xl"
+	class="material-pop kilau m-0 mt-auto max-h-[90dvh] w-full max-w-none rounded-t-xl border border-ln bg-sf p-0 text-tx backdrop:bg-tx/40 md:m-auto md:rounded-xl kaca:border-transparent kaca:bg-panel-2"
 	style="--lebar: {lebar}px"
 >
 	{#if buka}

@@ -63,7 +63,8 @@
 	$effect(() => p?.sorot(sorot));
 	$effect(() => p?.aturPutarOtomatis(putar));
 	$effect(() => {
-		const sistemGelap = typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches;
+		const sistemGelap =
+			typeof matchMedia !== 'undefined' && matchMedia('(prefers-color-scheme: dark)').matches;
 		p?.aturGelap(tema.pilihan === 'gelap' || (tema.pilihan === 'sistem' && sistemGelap));
 	});
 
@@ -108,8 +109,8 @@
 			<canvas bind:this={kanvas} aria-hidden="true" class="block size-full"></canvas>
 		</div>
 		<p id={idBantuan} class="sr-only">
-			Seret atau pakai panah kiri dan kanan untuk memutar, tombol plus dan minus untuk memperbesar, angka nol untuk
-			kembali ke sudut awal.
+			Seret atau pakai panah kiri dan kanan untuk memutar, tombol plus dan minus untuk memperbesar, angka nol
+			untuk kembali ke sudut awal.
 		</p>
 		{#if status === 'muat'}
 			<div class="skeleton pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -118,10 +119,20 @@
 		<div
 			class="material-pop kilau absolute right-2.5 bottom-2.5 flex items-center gap-0.5 rounded-md border border-ln bg-sf p-1 kaca:rounded-full kaca:border-transparent"
 		>
-			<button type="button" class="tombol-3d" aria-label="Putar ke kiri" onclick={() => ((putar = false), p?.putar(-30))}>
+			<button
+				type="button"
+				class="tombol-3d"
+				aria-label="Putar ke kiri"
+				onclick={() => ((putar = false), p?.putar(-30))}
+			>
 				<Ikon nama="putarKiri" ukuran={17} />
 			</button>
-			<button type="button" class="tombol-3d" aria-label="Putar ke kanan" onclick={() => ((putar = false), p?.putar(30))}>
+			<button
+				type="button"
+				class="tombol-3d"
+				aria-label="Putar ke kanan"
+				onclick={() => ((putar = false), p?.putar(30))}
+			>
 				<Ikon nama="putarKanan" ukuran={17} />
 			</button>
 			<button type="button" class="tombol-3d" aria-label="Perkecil" onclick={() => p?.zoom(1.18)}>
@@ -130,7 +141,12 @@
 			<button type="button" class="tombol-3d" aria-label="Perbesar" onclick={() => p?.zoom(0.85)}>
 				<Ikon nama="tambah" ukuran={17} />
 			</button>
-			<button type="button" class="tombol-3d" aria-label="Kembali ke sudut awal" onclick={() => p?.aturUlang()}>
+			<button
+				type="button"
+				class="tombol-3d"
+				aria-label="Kembali ke sudut awal"
+				onclick={() => p?.aturUlang()}
+			>
 				<Ikon nama="bingkai" ukuran={17} />
 			</button>
 			<button

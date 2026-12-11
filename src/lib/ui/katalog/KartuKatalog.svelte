@@ -76,7 +76,7 @@
 		>
 			{#each foto as _, i (i)}
 				<span
-					class="h-[5px] rounded-[3px] bg-sf transition-all motion-reduce:transition-none {i === aktifFoto
+					class="h-[5px] rounded-xs bg-sf transition-all motion-reduce:transition-none {i === aktifFoto
 						? 'w-3.5'
 						: 'w-[5px] opacity-55'}"
 				></span>
@@ -129,7 +129,7 @@
 	{/if}
 	{#if lencana}
 		<span
-			class="pointer-events-none absolute top-2 right-2 rounded-[4px] bg-tip-bg/85 px-1.5 py-0.5 font-mono text-mikro text-tip-tx"
+			class="pointer-events-none absolute top-2 right-2 rounded-xs bg-tip-bg/85 px-1.5 py-0.5 font-mono text-mikro text-tip-tx"
 		>
 			{lencana}
 		</span>
@@ -137,7 +137,7 @@
 	{#if nonaktif}
 		<span
 			id={idAlasan}
-			class="pointer-events-none absolute inset-x-2 top-10 rounded-[4px] bg-tip-bg/85 px-1.5 py-[5px] text-center text-seksi font-bold text-tip-tx"
+			class="pointer-events-none absolute inset-x-2 top-10 rounded-xs bg-tip-bg/85 px-1.5 py-[5px] text-center text-seksi font-bold text-tip-tx"
 		>
 			{nonaktif}
 		</span>

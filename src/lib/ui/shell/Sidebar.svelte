@@ -80,7 +80,7 @@
 </script>
 
 <aside
-	class="material-panel kilau sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 overflow-x-hidden overflow-y-auto [scrollbar-width:thin] pt-5 pb-[18px] lg:flex kaca:top-(--lekuk) kaca:m-(--lekuk) kaca:mr-0 kaca:h-[calc(100dvh-2*var(--lekuk))] kaca:rounded-panel kaca:pr-3.5! {ciut
+	class="material-panel kilau sticky top-0 hidden h-dvh shrink-0 [scrollbar-width:thin] flex-col gap-4 overflow-x-hidden overflow-y-auto pt-5 pb-[18px] lg:flex kaca:top-(--lekuk) kaca:m-(--lekuk) kaca:mr-0 kaca:h-[calc(100dvh-2*var(--lekuk))] kaca:rounded-panel kaca:pr-3.5! {ciut
 		? 'w-[72px] px-2.5'
 		: 'w-[268px] pr-[26px] pl-3.5'}"
 >
@@ -90,7 +90,7 @@
 	></span>
 	<span
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-y-0 -right-[7px] w-3.5 kaca:hidden bg-[radial-gradient(circle,var(--bg)_4.5px,transparent_5px)] bg-size-[14px_18px] bg-repeat-y"
+		class="pointer-events-none absolute inset-y-0 -right-[7px] w-3.5 bg-[radial-gradient(circle,var(--bg)_4.5px,transparent_5px)] bg-size-[14px_18px] bg-repeat-y kaca:hidden"
 	></span>
 
 	<div class="flex items-start justify-between {ciut ? 'flex-col items-center gap-3' : 'pl-1.5'}">
@@ -145,9 +145,13 @@
 							aria-current="page"
 							class="relative flex h-[42px] items-center pl-9 text-tx no-underline kaca:pl-0"
 						>
-							<span aria-hidden="true" class="absolute top-[15px] left-[15px] size-3 rounded-full bg-pri kaca:hidden"
+							<span
+								aria-hidden="true"
+								class="absolute top-[15px] left-[15px] size-3 rounded-full bg-pri kaca:hidden"
 							></span>
-							<span aria-hidden="true" class="absolute top-5 left-[26px] w-3 border-t-[1.5px] border-pri kaca:hidden"
+							<span
+								aria-hidden="true"
+								class="absolute top-5 left-[26px] w-3 border-t-[1.5px] border-pri kaca:hidden"
 							></span>
 							<span
 								data-flip-id="side-tag"
@@ -155,7 +159,7 @@
 							>
 								<span
 									aria-hidden="true"
-									class="absolute top-3.5 left-[9px] size-2 rounded-full bg-board kaca:hidden shadow-[inset_0_0_0_2px_var(--pri)]"
+									class="absolute top-3.5 left-[9px] size-2 rounded-full bg-board shadow-[inset_0_0_0_2px_var(--pri)] kaca:hidden"
 								></span>
 								<span class="text-pri"><Ikon nama={it.ikon} ukuran={18} tebal={1.9} /></span>
 								<span class="flex-1 whitespace-nowrap">{it.label}</span>
@@ -184,7 +188,7 @@
 							aria-expanded={subBuka}
 							aria-controls="sub-barang"
 							onclick={() => (subBuka = !subBuka)}
-							class="-mt-1 ml-[38px] flex h-7 kaca:ml-3 items-center gap-1 self-start rounded-sm px-1.5 text-ket font-semibold text-mu hover:text-tx"
+							class="-mt-1 ml-[38px] flex h-7 items-center gap-1 self-start rounded-sm px-1.5 text-ket font-semibold text-mu hover:text-tx kaca:ml-3"
 						>
 							Kategori rak <span class="transition-transform {subBuka ? '' : '-rotate-90'}">
 								<Ikon nama="bawah" ukuran={14} tebal={2} />
@@ -232,7 +236,9 @@
 
 	{#if !ciut}
 		<MenuAkun />
-		<div class="ml-1.5 flex flex-col gap-2 border-t-[1.5px] border-dashed border-perf-board pt-3 kaca:border-solid kaca:border-ln">
+		<div
+			class="ml-1.5 flex flex-col gap-2 border-t-[1.5px] border-dashed border-perf-board pt-3 kaca:border-solid kaca:border-ln"
+		>
 			<PilihTema />
 			<PilihGaya />
 		</div>

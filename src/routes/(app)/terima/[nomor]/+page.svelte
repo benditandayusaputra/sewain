@@ -285,9 +285,7 @@
 		</section>
 
 		<section aria-labelledby="judul-lengkap" class="flex flex-col" data-field="komponen">
-			<div
-				class="flex items-center justify-between gap-2 pb-1 font-mono text-seksi tracking-caps text-mu"
-			>
+			<div class="flex items-center justify-between gap-2 pb-1 font-mono text-seksi tracking-caps text-mu">
 				<h2 id="judul-lengkap" class="m-0 font-normal">KELENGKAPAN</h2>
 				<span class="flex items-center gap-2">
 					{#if !selesai && Object.values(cek).some((c) => c.status === 'belum')}
@@ -349,7 +347,7 @@
 											<Ikon nama="kurang" ukuran={14} />
 										</button>
 										<span
-											class="rounded-[4px] border border-late-line px-1.5 py-0.5 font-mono text-label"
+											class="rounded-xs border border-late-line px-1.5 py-0.5 font-mono text-label"
 											aria-label="{c.ada} dari {k.jumlah} ada"
 										>
 											{c.ada}/{k.jumlah}
@@ -365,7 +363,7 @@
 										</button>
 									</span>
 								{:else}
-									<span class="rounded-[4px] border border-late-line px-1.5 py-0.5 font-mono text-label">
+									<span class="rounded-xs border border-late-line px-1.5 py-0.5 font-mono text-label">
 										{c.ada}/{k.jumlah}
 									</span>
 								{/if}

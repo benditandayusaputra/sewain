@@ -195,19 +195,15 @@
 >
 	<div>
 		<div aria-hidden="true" class="mb-2.5 flex gap-1">
-			<span class="h-1 flex-1 rounded-[2px] bg-pri"></span>
-			<span class="h-1 flex-1 rounded-[2px] {langkah === 2 ? 'bg-pri' : 'bg-ln'}"></span>
+			<span class="h-1 flex-1 rounded-xs bg-pri"></span>
+			<span class="h-1 flex-1 rounded-xs {langkah === 2 ? 'bg-pri' : 'bg-ln'}"></span>
 		</div>
 		<div class="flex items-end gap-3">
 			<div class="min-w-0 flex-1">
 				<div class="font-mono text-seksi tracking-caps text-mu">
 					LANGKAH {langkah} DARI 2 · {langkah === 1 ? 'DATA TOKO' : 'JAM BUKA & DENDA'}
 				</div>
-				<h1
-					bind:this={judul}
-					tabindex="-1"
-					class="m-0 mt-1 text-h1 outline-none"
-				>
+				<h1 bind:this={judul} tabindex="-1" class="m-0 mt-1 text-h1 outline-none">
 					{langkah === 1 ? 'Daftarkan toko rentalmu' : 'Aturan sewa tokomu'}
 				</h1>
 			</div>

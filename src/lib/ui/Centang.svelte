@@ -12,7 +12,7 @@
 	<input
 		type="checkbox"
 		bind:checked
-		class="peer size-5 cursor-pointer appearance-none rounded-[5px] border-[1.5px] border-ln-2 bg-sf checked:border-pri-btn checked:bg-pri-btn"
+		class="peer size-5 cursor-pointer appearance-none rounded-xs border-[1.5px] border-ln-2 bg-sf checked:border-pri-btn checked:bg-pri-btn"
 		{...rest}
 	/>
 	<svg aria-hidden="true" viewBox="0 0 24 24" class="pointer-events-none absolute inset-0 size-5 text-on-pri">

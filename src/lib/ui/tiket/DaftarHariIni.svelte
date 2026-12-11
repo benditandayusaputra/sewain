@@ -124,9 +124,7 @@
 	{/if}
 
 	<section aria-label="Kembali nanti" class="flex flex-col {panel ? 'gap-2 pt-1.5' : ''}">
-		<h2 class="m-0 {label} font-normal text-mu {panel ? 'text-mikro' : 'pb-1 text-seksi'}">
-			Kembali nanti
-		</h2>
+		<h2 class="m-0 {label} font-normal text-mu {panel ? 'text-mikro' : 'pb-1 text-seksi'}">Kembali nanti</h2>
 		{#if !r.kembaliNanti.length}
 			<p class="m-0 border-t border-ln py-3 text-label text-mu">
 				Tidak ada lagi yang dijadwalkan kembali hari ini.

@@ -2,7 +2,8 @@
 	import { DAFTAR_GAYA, tema } from '$lib/stores/tema.svelte';
 	import Ikon from './Ikon.svelte';
 	// D02: pilihan gaya tampilan. "kartu" untuk Pengaturan (pratinjau mini), "ringkas" untuk sidebar dan menu.
-	let { varian = 'ringkas' }: { varian?: 'ringkas' | 'kartu' } = $props();
+	let { varian = 'ringkas', namaDiDesktopSaja = false }: { varian?: 'ringkas' | 'kartu'; namaDiDesktopSaja?: boolean } =
+		$props();
 
 	// Pratinjau memakai token gaya itu sendiri: data-gaya-mini membuat var() di dalamnya ikut gaya itu.
 </script>
@@ -67,7 +68,7 @@
 					<span class="gaya-mini-latar absolute inset-0"></span>
 					<span class="absolute inset-y-0 right-0 w-1/2 bg-pri-btn"></span>
 				</span>
-				{#if aktif}<span aria-hidden="true">{g.nama}</span>{/if}
+				{#if aktif}<span aria-hidden="true" class={namaDiDesktopSaja ? 'hidden lg:inline' : ''}>{g.nama}</span>{/if}
 			</button>
 		{/each}
 	</div>

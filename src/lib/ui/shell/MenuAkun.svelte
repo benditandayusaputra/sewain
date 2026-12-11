@@ -31,7 +31,7 @@
 		{#if ringkas}
 			<Ikon nama="pengaturan" ukuran={18} />
 		{:else}
-			<span class="flex min-w-0 flex-1 flex-col leading-[1.3]">
+			<span class="flex min-w-0 flex-1 flex-col">
 				<span class="truncate text-label font-bold">{t.nama}</span>
 				<span class="truncate text-seksi text-mu">{t.area}</span>
 			</span>

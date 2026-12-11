@@ -43,7 +43,9 @@ export function jenisUnit(u: Pick<Unit, 'nama' | 'rak'>): JenisModel {
 	if (u.rak === 'lensa' || /\d+\s?mm/.test(n) || ada(n, 'lensa', 'lens')) return 'lensa';
 	if (u.rak === 'kamera' || ada(n, 'kamera', 'camera')) {
 		// Bodi bergaya rangefinder/SLR klasik dengan dial di atas.
-		return ada(n, 'fuji', 'x-t', 'x-s', 'x100', 'retro', 'olympus om', 'nikon z f') ? 'kamera-retro' : 'kamera';
+		return ada(n, 'fuji', 'x-t', 'x-s', 'x100', 'retro', 'olympus om', 'nikon z f')
+			? 'kamera-retro'
+			: 'kamera';
 	}
 	if (u.rak === 'audio-gimbal') return ada(n, 'rode', 'saramonic', 'audio') ? 'mic-pemancar' : 'gimbal-saku';
 	return 'umum';
@@ -68,7 +70,8 @@ export function bendaKomponen(k: Pick<Komponen, 'nama'>, induk: Pick<Unit, 'nama
 	const n = k.nama.toLowerCase();
 	const jadi = (jenis: JenisModel): Benda => ({ jenis, label: k.nama });
 	if (ada(n, 'bodi') || n === induk.nama.toLowerCase()) return { ...bendaUnit(induk), label: k.nama };
-	if (n === 'lensa' || n.startsWith('lensa ')) return { ...bendaUnit({ ...induk, rak: 'lensa' }), label: k.nama };
+	if (n === 'lensa' || n.startsWith('lensa '))
+		return { ...bendaUnit({ ...induk, rak: 'lensa' }), label: k.nama };
 	if (ada(n, 'baterai', 'battery')) return jadi('baterai');
 	if (ada(n, 'charger', 'pengisi daya')) return jadi('charger');
 	if (ada(n, 'sandisk', 'kartu', ' sd', 'memori', 'gb')) return jadi('kartu-sd');

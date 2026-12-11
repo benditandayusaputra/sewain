@@ -27,7 +27,8 @@
 
 	const gaya: Record<Varian, string> = {
 		utama: 'tombol-utama bg-pri-btn text-on-pri font-bold border-0 hover:brightness-95',
-		sekunder: 'tombol-sekunder relative border border-ln-2 bg-transparent text-tx font-semibold hover:bg-slot',
+		sekunder:
+			'tombol-sekunder relative border border-ln-2 bg-transparent text-tx font-semibold hover:bg-slot',
 		teks: 'bg-transparent text-link font-semibold hover:underline focus-visible:underline px-1!',
 		bahaya: 'border border-late-line bg-transparent text-late-ink font-semibold hover:bg-late-soft'
 	};

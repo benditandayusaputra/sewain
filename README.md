@@ -44,11 +44,12 @@ Toko rental kamera kecil masih mencatat sewa di buku nota dan chat WhatsApp. Aki
 | 9 | Barang & komponen | Pemilik | Tambah atau ubah unit, komponen dengan harga ganti, foto, paket bundling, status servis atau nonaktif |
 | 10 | Balik modal | Pemilik | Persen balik modal per unit, total pendapatan, urutan tertinggi atau terendah, sewa paket dibagi ke unit isinya |
 | 11 | Denda & jaminan, Pelanggan | Pemilik | Jaminan yang masih ditahan, tiket belum lunas, denda terkumpul, riwayat dan catatan pelanggan |
-| 12 | Akun dan tema | Semua | Masuk, daftar toko 2 langkah, "Coba dengan data contoh", reset data contoh, tema Sistem / Terang / Gelap |
+| 12 | Akun dan tema | Semua | Masuk, daftar toko 2 langkah, "Coba dengan data contoh", reset data contoh, mode Sistem / Terang / Gelap dan gaya Meja / Studio / Kaca (kaca cair ala macOS 26) / Kontras |
+| 13 | Katalog 3D | Petugas, pemilik | Sakelar Foto / 3D di katalog dan model 3D di detail barang. "Bentuk" untuk melihat barang dari semua sisi, "Isi tas" menjajarkan semua komponen di meja supaya jelas apa yang harus kembali. Bisa diputar dengan seret, cubit, atau keyboard; label gantung berkode unit ikut tampil |
 
 ## 4. Teknologi yang Digunakan
 
-- Teknologi frontend: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind CSS v4 dengan token desain sendiri, `adapter-static` (SPA), GSAP 3 + Flip untuk animasi (dibungkus di `src/lib/motion/`, dimuat saat browser senggang), Lucide untuk ikon, Plus Jakarta Sans dan Geist Mono (self-host).
+- Teknologi frontend: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind CSS v4 dengan token desain sendiri, `adapter-static` (SPA), GSAP 3 + Flip untuk animasi (dibungkus di `src/lib/motion/`, dimuat saat browser senggang), Lucide untuk ikon, Instrument Sans, Bricolage Grotesque, dan Geist Mono (self-host), three.js untuk katalog 3D (model prosedural, dimuat hanya saat tampilan 3D dibuka). Empat gaya tampilan (Meja, Studio, Kaca, Kontras) x terang/gelap lewat token CSS `light-dark()`, kontrasnya diuji otomatis.
 - Sumber data: data simulasi di `localStorage` per toko, dengan versi skema dan migrasi. Data contoh dibuat relatif terhadap hari ini dengan jam demo 18.55, jadi skenario telat selalu sama kapan pun dibuka.
 - Pengujian: Vitest (aturan bisnis, format, penyimpanan, data contoh, lapisan animasi), Playwright (alur juri di HP dan desktop), axe-core (aksesibilitas semua rute di dua tema).
 - Hosting: VPS sendiri (Docker: build pnpm lalu nginx, di belakang Caddy dengan HTTPS), deploy otomatis per push ke `main`.
@@ -134,7 +135,8 @@ Kode sumber: [pilih lisensi, misalnya MIT]. Logo, ilustrasi, dan desain antarmuk
 | Tailwind CSS | MIT |
 | Lucide (`@lucide/svelte`) | ISC |
 | GSAP 3 + Flip + CustomEase | Standard "No Charge" GSAP License (gratis, tetapi bukan lisensi OSI; semua pemanggilan dibatasi di `src/lib/motion/` supaya mudah diganti Motion yang MIT) |
-| Plus Jakarta Sans, Geist Mono (Fontsource) | SIL Open Font License 1.1 |
+| Instrument Sans, Bricolage Grotesque, Geist Mono (Fontsource) | SIL Open Font License 1.1 |
+| three.js (katalog 3D) | MIT. Model 3D dibuat sendiri secara prosedural di `src/lib/tiga/model.ts`, tanpa berkas unduhan |
 | sharp (skrip foto, tidak ikut ke browser) | Apache-2.0 |
 | Vitest, Playwright, axe-core (pengujian) | MIT, Apache-2.0, MPL-2.0 |
 | Foto contoh (35 foto) | Unsplash License, CC0, CC BY, dan CC BY-SA dari Wikimedia Commons. Nama fotografer, lisensi, dan tautan setiap foto ada di [static/foto/KREDIT.md](static/foto/KREDIT.md) dan halaman Tentang di aplikasi |

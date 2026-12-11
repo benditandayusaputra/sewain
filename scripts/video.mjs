@@ -26,7 +26,7 @@ async function kartu(judul, isi, ms = 5000) {
 			const el = document.createElement('div');
 			el.id = '__kartu';
 			el.style.cssText =
-				'position:fixed;inset:0;z-index:99999;background:#ECE7DC;color:#1B1A18;display:flex;flex-direction:column;justify-content:center;padding:0 120px;font-family:"Plus Jakarta Sans Variable",system-ui,sans-serif';
+				'position:fixed;inset:0;z-index:99999;background:#ECE7DC;color:#1B1A18;display:flex;flex-direction:column;justify-content:center;padding:0 120px;font-family:"Instrument Sans Variable",system-ui,sans-serif';
 			el.innerHTML = `<div style="font:600 14px 'Geist Mono',monospace;letter-spacing:.12em;color:#C2410C;margin-bottom:12px">SEWAIN · AXIS 2026</div><div style="font-size:54px;font-weight:800;letter-spacing:-.03em;line-height:1.1;max-width:900px">${j}</div><div style="font-size:24px;line-height:1.5;color:#3B3934;margin-top:20px;max-width:900px">${i}</div>`;
 			document.body.appendChild(el);
 		},
@@ -42,7 +42,7 @@ async function ket(teks) {
 			el = document.createElement('div');
 			el.id = '__ket';
 			el.style.cssText =
-				'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99998;background:rgba(27,26,24,.92);color:#fff;font:600 20px "Plus Jakarta Sans Variable",system-ui,sans-serif;padding:12px 22px;border-radius:10px;max-width:1000px;text-align:center;pointer-events:none';
+				'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99998;background:rgba(27,26,24,.92);color:#fff;font:600 20px "Instrument Sans Variable",system-ui,sans-serif;padding:12px 22px;border-radius:10px;max-width:1000px;text-align:center;pointer-events:none';
 			document.body.appendChild(el);
 		}
 		el.textContent = t;

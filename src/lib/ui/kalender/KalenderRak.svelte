@@ -165,15 +165,15 @@
 			{/if}
 		</div>
 		<ul class="m-0 flex list-none flex-wrap gap-3.5 p-0 text-ket text-mu" aria-label="Keterangan warna">
-			<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-[2px] bg-rent"></span>Di luar</li>
+			<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-xs bg-rent"></span>Di luar</li>
 			<li class="flex items-center gap-1.5">
-				<span class="h-2 w-3.5 rounded-[2px] border-[1.5px] border-dashed border-book"></span>Dipesan
+				<span class="h-2 w-3.5 rounded-xs border-[1.5px] border-dashed border-book"></span>Dipesan
 			</li>
 			<li class="flex items-center gap-1.5">
-				<span class="h-2 w-3.5 rounded-[2px] bg-late"></span>Belum kembali
+				<span class="h-2 w-3.5 rounded-xs bg-late"></span>Belum kembali
 			</li>
 			<li class="flex items-center gap-1.5">
-				<span class="h-2 w-3.5 rounded-[2px] bg-hatch"></span>Paket tertahan
+				<span class="h-2 w-3.5 rounded-xs bg-hatch"></span>Paket tertahan
 			</li>
 		</ul>
 	</div>
@@ -223,16 +223,16 @@
 										<span
 											role="img"
 											aria-label="Balik modal {persen[r.id]} persen"
-											class="relative inline-block h-1 w-7 overflow-hidden rounded-[2px] bg-ln"
+											class="relative inline-block h-1 w-7 overflow-hidden rounded-xs bg-ln"
 										>
 											<span
-												class="absolute inset-y-0 left-0 rounded-[2px] bg-mu"
+												class="absolute inset-y-0 left-0 rounded-xs bg-mu"
 												style="width: {Math.min(100, persen[r.id])}%"
 											></span>
 										</span>
 										{persen[r.id]}%
 									{:else}
-										<span class="inline-block h-1 w-7 rounded-[2px] bg-ln" aria-hidden="true"></span>paket
+										<span class="inline-block h-1 w-7 rounded-xs bg-ln" aria-hidden="true"></span>paket
 									{/if}
 								</span>
 							</div>
@@ -254,7 +254,7 @@
 									onblur={() => (tip = null)}
 									onclick={() => buka(b)}
 									use:tumbuh={!!b.tiket && baru.has(b.tiket.id)}
-									class="group absolute top-3 bottom-3 flex min-w-7 items-center overflow-hidden rounded-[3px] px-1.5 text-seksi font-semibold whitespace-nowrap hover:brightness-110 {gayaBar[
+									class="group absolute top-3 bottom-3 flex min-w-7 items-center overflow-hidden rounded-xs px-1.5 text-seksi font-semibold whitespace-nowrap hover:brightness-110 {gayaBar[
 										b.jenis
 									]}"
 									style="left: calc({(b.dari / jumlah) * 100}% + 1px); width: calc({((b.sampai - b.dari + 1) /

@@ -71,7 +71,7 @@
 				<span aria-hidden="true" class="flex gap-[3px]">
 					{#each [1, 2, 3] as i (i)}
 						<span
-							class="h-1 w-[22px] rounded-[2px] {k.skor >= i
+							class="h-1 w-[22px] rounded-xs {k.skor >= i
 								? k.skor === 1
 									? 'bg-late'
 									: 'bg-ok'
