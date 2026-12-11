@@ -67,7 +67,7 @@
 	{/snippet}
 	{#snippet bawah()}
 		{#if meter}
-			<span class="flex items-center gap-2 text-xs text-mu" aria-live="polite">
+			<span class="flex items-center gap-2 text-ket text-mu" aria-live="polite">
 				<span aria-hidden="true" class="flex gap-[3px]">
 					{#each [1, 2, 3] as i (i)}
 						<span

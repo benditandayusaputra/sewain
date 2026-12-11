@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import { muatSaatSenggang } from '$lib/motion';
 	import { sesi } from '$lib/stores/sesi.svelte';
+	import Lensa from '$lib/ui/Lensa.svelte';
 	import Toaster from '$lib/ui/Toaster.svelte';
 
 	let { children } = $props();
@@ -11,5 +12,6 @@
 	onMount(muatSaatSenggang);
 </script>
 
+<Lensa />
 {#if sesi.siap}{@render children()}{/if}
 <Toaster />

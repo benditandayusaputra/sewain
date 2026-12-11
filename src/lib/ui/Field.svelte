@@ -50,7 +50,7 @@
 
 <div class="flex flex-col gap-1.5 {kelas}" data-field={id}>
 	<div class="flex items-baseline justify-between gap-2">
-		<label for={id} class="text-[13px] leading-[1.3] font-semibold">{label}</label>
+		<label for={id} class="text-label font-semibold">{label}</label>
 		{@render labelKanan?.()}
 	</div>
 	<div class="relative">
@@ -60,7 +60,7 @@
 			bind:value
 			aria-invalid={error ? 'true' : undefined}
 			aria-describedby={idPesan}
-			class="w-full min-w-0 rounded-md border-[1.5px] bg-sf px-3.5 text-[15px] font-medium text-tx placeholder:text-mu {mono
+			class="w-full min-w-0 rounded-md border-[1.5px] bg-sf px-3.5 text-isi font-medium text-tx placeholder:text-mu {mono
 				? 'font-mono'
 				: ''} {error ? 'border-err' : 'border-ln-2'} {akhiran ? 'pr-13' : ''}"
 			style="height: {tinggi}px"
@@ -70,7 +70,7 @@
 		{@render akhiran?.()}
 	</div>
 	{#if error}
-		<span id="{id}-err" class="flex items-center gap-1.5 text-xs font-semibold text-err-ink" data-galat>
+		<span id="{id}-err" class="flex items-center gap-1.5 text-ket font-semibold text-err-ink" data-galat>
 			<Ikon nama="seru" ukuran={14} tebal={2.2} />{error}
 		</span>
 	{:else if bawah}
@@ -78,6 +78,6 @@
 	{:else if pernahGalat && !bantuan}
 		<span aria-hidden="true" class="h-[18px]"></span>
 	{:else if bantuan}
-		<span id="{id}-help" class="text-xs text-mu">{bantuan}</span>
+		<span id="{id}-help" class="text-ket text-mu">{bantuan}</span>
 	{/if}
 </div>

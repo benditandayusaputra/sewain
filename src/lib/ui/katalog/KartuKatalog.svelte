@@ -129,7 +129,7 @@
 	{/if}
 	{#if lencana}
 		<span
-			class="pointer-events-none absolute top-2 right-2 rounded-[4px] bg-tip-bg/85 px-1.5 py-0.5 font-mono text-[10px] text-tip-tx"
+			class="pointer-events-none absolute top-2 right-2 rounded-[4px] bg-tip-bg/85 px-1.5 py-0.5 font-mono text-mikro text-tip-tx"
 		>
 			{lencana}
 		</span>
@@ -137,7 +137,7 @@
 	{#if nonaktif}
 		<span
 			id={idAlasan}
-			class="pointer-events-none absolute inset-x-2 top-10 rounded-[4px] bg-tip-bg/85 px-1.5 py-[5px] text-center text-[11px] font-bold text-tip-tx"
+			class="pointer-events-none absolute inset-x-2 top-10 rounded-[4px] bg-tip-bg/85 px-1.5 py-[5px] text-center text-seksi font-bold text-tip-tx"
 		>
 			{nonaktif}
 		</span>
@@ -152,10 +152,10 @@
 			? 'text-mu'
 			: 'text-tx'}"
 	>
-		<span class="max-w-full truncate text-[13px] font-bold">
+		<span class="max-w-full truncate text-label font-bold">
 			{nama}<span class="sr-only">{terpilih ? ', terpilih' : ''}</span>
 		</span>
-		<span class="flex w-full justify-between text-[11px] text-mu">
+		<span class="flex w-full justify-between text-seksi text-mu">
 			<span class={kode ? 'font-mono' : ''}>{kode ?? sub}</span>
 			<span class="font-mono {nonaktif ? 'text-mu' : 'text-tx'}">{tarif}</span>
 		</span>

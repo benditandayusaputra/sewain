@@ -10,7 +10,7 @@
 <span class="inline-flex items-center gap-2">
 	<img src="/logo/sewain-app-icon.svg" alt="" width={ukuran} height={ukuran} class="shrink-0" />
 	<span
-		class="leading-none font-extrabold tracking-[-0.03em] {sembunyikanTeks ? 'sr-only' : ''}"
+		class="font-merek leading-none font-extrabold tracking-[-0.03em] {sembunyikanTeks ? 'sr-only' : ''}"
 		style="font-size: {teks}px"
 	>
 		sewain

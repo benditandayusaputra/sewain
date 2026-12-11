@@ -84,7 +84,7 @@
 
 <div class="halaman max-w-[720px]! lg:mx-0!">
 	<KepalaDesktop />
-	<h1 class="m-0 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">Pengaturan</h1>
+	<h1 class="m-0 text-h1">Pengaturan</h1>
 
 	{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
@@ -116,7 +116,7 @@
 				error={galat.toleransi}
 			/>
 		</div>
-		<p class="m-0 text-xs text-mu">
+		<p class="m-0 text-ket text-mu">
 			Telat lebih dari 12 jam otomatis dihitung 1 hari sewa tambahan per 24 jam.
 		</p>
 		<Button type="submit" class="self-start">Simpan pengaturan</Button>
@@ -129,7 +129,7 @@
 
 	<section aria-labelledby="judul-akun" class="flex flex-col gap-2">
 		<h2 id="judul-akun" class="label-seksi m-0 font-normal">Akun</h2>
-		<p class="m-0 text-sm">Masuk sebagai <strong>{sesi.akun?.nama}</strong> ({sesi.akun?.login}).</p>
+		<p class="m-0 text-kecil">Masuk sebagai <strong>{sesi.akun?.nama}</strong> ({sesi.akun?.login}).</p>
 		<div class="flex flex-wrap gap-2">
 			{#if toko.demo}<Button varian="sekunder" ukuran="sedang" onclick={() => (konfirmasiReset = true)}>
 					Reset data contoh
@@ -137,14 +137,14 @@
 			<Button varian="bahaya" ukuran="sedang" onclick={() => (konfirmasiKeluar = true)}>Keluar</Button>
 			<Button varian="teks" ukuran="sedang" href="/tentang">Tentang dan kredit foto</Button>
 		</div>
-		<p class="m-0 text-xs text-mu">
+		<p class="m-0 text-ket text-mu">
 			Semua data tersimpan di browser ini saja (localStorage). Akun dan kata sandi hanya simulasi untuk demo.
 		</p>
 	</section>
 </div>
 
 <Sheet bind:buka={konfirmasiReset} judul="Reset data contoh?">
-	<p class="m-0 text-sm text-tx-2">
+	<p class="m-0 text-kecil text-tx-2">
 		Semua tiket, barang, dan perubahan di toko demo dikembalikan seperti awal, dengan jam demo 18.55 hari ini.
 		Perubahan yang kamu buat akan hilang.
 	</p>
@@ -155,7 +155,7 @@
 </Sheet>
 
 <Sheet bind:buka={konfirmasiKeluar} judul="Keluar dari Sewain?">
-	<p class="m-0 text-sm text-tx-2">
+	<p class="m-0 text-kecil text-tx-2">
 		Data toko tetap tersimpan di browser ini. Masuk lagi dengan akun yang sama untuk melanjutkan.
 	</p>
 	{#snippet aksi()}

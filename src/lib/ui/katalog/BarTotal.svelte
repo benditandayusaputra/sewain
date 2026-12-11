@@ -20,15 +20,15 @@
 	<span aria-hidden="true" class="absolute top-6 -left-2 size-4 rounded-full bg-bg"></span>
 	<span aria-hidden="true" class="absolute top-6 -right-2 size-4 rounded-full bg-bg"></span>
 	<div role="status" class="min-w-0 flex-1 leading-tight">
-		<div class="text-xs opacity-90">{jumlah} barang · {hari} hari</div>
-		<div class="font-mono text-lg font-semibold">
+		<div class="text-ket opacity-90">{jumlah} barang · {hari} hari</div>
+		<div class="font-mono text-judul font-semibold">
 			<span aria-hidden="true" use:hitung={{ nilai: total, format: rupiah }}></span>
 			<span class="sr-only">total {rupiah(total)}</span>
 		</div>
 	</div>
 	<a
 		{href}
-		class="flex h-11 items-center gap-1.5 rounded-sm bg-sf px-4 text-sm font-bold text-pri-ink no-underline"
+		class="flex h-11 items-center gap-1.5 rounded-sm bg-sf px-4 text-kecil font-bold text-pri-ink no-underline"
 	>
 		Buat tiket<Ikon nama="panah" ukuran={16} tebal={2.2} />
 	</a>

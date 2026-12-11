@@ -38,13 +38,13 @@
 
 <div class="halaman">
 	<KepalaHp>
-		{#snippet kiri()}<h1 class="m-0 text-2xl font-extrabold tracking-[-0.02em]">Balik modal</h1>{/snippet}
+		{#snippet kiri()}<h1 class="m-0 text-h1">Balik modal</h1>{/snippet}
 	</KepalaHp>
 	<KepalaDesktop />
 	<div>
-		<h1 class="m-0 hidden text-[28px] font-extrabold tracking-[-0.02em] lg:block">Balik modal</h1>
+		<h1 class="m-0 hidden text-h1 lg:block">Balik modal</h1>
 		{#if terbaik && terendah && baris.length > 1}
-			<p class="m-0 text-[15px] leading-snug lg:mt-1 lg:text-base">
+			<p class="m-0 text-isi leading-snug lg:mt-1 lg:text-sedang">
 				<strong>{terbaik.u.nama}</strong> paling cepat balik modal ({Math.round(terbaik.persen)}%).
 				<strong>{terendah.u.nama}</strong>
 				paling lambat ({Math.round(terendah.persen)}%).
@@ -55,8 +55,8 @@
 	<dl class="m-0 grid grid-cols-2 gap-2 lg:grid-cols-4">
 		{#each [{ l: 'Pendapatan sewa', v: total.pendapatan, f: rupiah }, { l: 'Harga beli semua unit', v: total.modal, f: rupiah }, { l: 'Balik modal toko', v: Math.round(persenToko), f: (n: number) => `${n}%` }, { l: 'Unit sudah balik modal', v: total.lunas, f: (n: number) => `${n} dari ${baris.length}` }] as k (k.l)}
 			<div class="flex flex-col gap-1 rounded-md border border-ln bg-sf px-3.5 py-3">
-				<dt class="text-xs text-mu">{k.l}</dt>
-				<dd class="m-0 font-mono text-lg font-semibold">
+				<dt class="text-ket text-mu">{k.l}</dt>
+				<dd class="m-0 font-mono text-judul font-semibold">
 					<span aria-hidden="true" use:hitung={{ nilai: k.v, format: k.f, dari: 0 }}></span><span
 						class="sr-only"
 					>
@@ -88,10 +88,10 @@
 							href="/rak/{b.u.kode}"
 							class="flex min-w-0 items-center gap-2 text-tx no-underline hover:underline"
 						>
-							<KodeUnit kode={b.u.kode} /><span class="truncate text-sm font-semibold">{b.u.nama}</span>
+							<KodeUnit kode={b.u.kode} /><span class="truncate text-kecil font-semibold">{b.u.nama}</span>
 						</a>
 						<span
-							class="text-right font-mono text-base font-semibold lg:order-3 {b.persen >= 100
+							class="text-right font-mono text-sedang font-semibold lg:order-3 {b.persen >= 100
 								? 'text-ok'
 								: ''}"
 						>
@@ -112,7 +112,7 @@
 									use:isiBar={b.persen}
 								></div>
 							</div>
-							<span class="font-mono text-[11px] text-mu">
+							<span class="font-mono text-seksi text-mu">
 								{rupiah(b.pendapatan)} dari {rupiah(b.u.hargaBeli)} · tarif {ribu(
 									b.u.tarifHarian
 								)}/hari{b.persen < 100 && b.u.tarifHarian
@@ -123,7 +123,7 @@
 					</li>
 				{/each}
 			</ul>
-			<p class="m-0 text-xs text-mu">
+			<p class="m-0 text-ket text-mu">
 				Pendapatan dihitung dari baris sewa tiket yang sudah berjalan. Sewa paket dibagi ke unit isinya
 				sebanding tarif harian.
 			</p>
@@ -133,13 +133,13 @@
 	<nav aria-label="Uang dan orang" class="grid grid-cols-2 gap-2 lg:hidden">
 		<a
 			href="/denda"
-			class="flex h-12 items-center gap-2 rounded-md border border-ln bg-sf px-3 text-[13px] font-semibold text-tx no-underline"
+			class="flex h-12 items-center gap-2 rounded-md border border-ln bg-sf px-3 text-label font-semibold text-tx no-underline"
 		>
 			<Ikon nama="denda" ukuran={18} />Denda &amp; jaminan
 		</a>
 		<a
 			href="/pelanggan"
-			class="flex h-12 items-center gap-2 rounded-md border border-ln bg-sf px-3 text-[13px] font-semibold text-tx no-underline"
+			class="flex h-12 items-center gap-2 rounded-md border border-ln bg-sf px-3 text-label font-semibold text-tx no-underline"
 		>
 			<Ikon nama="pelanggan" ukuran={18} />Pelanggan
 		</a>

@@ -37,17 +37,17 @@
 	<div class="flex flex-col gap-2">
 		<a
 			href={sesi.akun ? '/pengaturan' : '/masuk'}
-			class="flex items-center gap-1 self-start text-[13px] font-semibold text-link no-underline hover:underline"
+			class="flex items-center gap-1 self-start text-label font-semibold text-link no-underline hover:underline"
 		>
 			<Ikon nama="kiri" ukuran={16} tebal={2} />Kembali
 		</a>
-		<h1 class="m-0 text-[28px] font-extrabold tracking-[-0.025em]">Tentang Sewain</h1>
-		<p class="m-0 max-w-[62ch] text-[15px] leading-relaxed text-tx-2">
+		<h1 class="m-0 text-h1">Tentang Sewain</h1>
+		<p class="m-0 max-w-[62ch] text-isi leading-relaxed text-tx-2">
 			Sewain adalah meja sewa digital untuk toko rental kamera kecil: jadwal per unit, cek kelengkapan per
 			komponen saat serah terima, foto kondisi berdampingan, denda telat yang terhitung sendiri, dan balik
 			modal per unit. Dibuat untuk AXIS 2026 Frontend Development Competition, Kategori A.
 		</p>
-		<p class="m-0 max-w-[62ch] text-[13px] text-mu">
+		<p class="m-0 max-w-[62ch] text-label text-mu">
 			Semua data disimpan di browser (localStorage). Akun dan kata sandi hanya simulasi: kata sandi disimpan
 			sebagai hash SHA-256, bukan keamanan sungguhan.
 		</p>
@@ -55,9 +55,9 @@
 
 	<section aria-labelledby="judul-pustaka" class="flex flex-col gap-2">
 		<h2 id="judul-pustaka" class="label-seksi m-0 font-normal">Pustaka dan lisensi</h2>
-		<table class="w-full border-collapse text-sm">
+		<table class="w-full border-collapse text-kecil">
 			<thead>
-				<tr class="text-left text-xs text-mu">
+				<tr class="text-left text-ket text-mu">
 					<th class="py-1.5 font-semibold" scope="col">Pustaka</th><th
 						class="py-1.5 font-semibold"
 						scope="col"
@@ -81,14 +81,14 @@
 
 	<section aria-labelledby="judul-foto" class="flex flex-col gap-2">
 		<h2 id="judul-foto" class="label-seksi m-0 font-normal">Kredit foto contoh · {foto.length}</h2>
-		<p class="m-0 text-[13px] text-mu">
+		<p class="m-0 text-label text-mu">
 			Foto produk diambil dari sumber berlisensi bebas. Foto Wikimedia Commons berlisensi CC BY atau CC BY-SA
 			wajib dicantumkan namanya.
 		</p>
 		<div class="overflow-x-auto">
-			<table class="w-full min-w-[640px] border-collapse text-[13px]">
+			<table class="w-full min-w-[640px] border-collapse text-label">
 				<thead>
-					<tr class="text-left text-xs text-mu">
+					<tr class="text-left text-ket text-mu">
 						<th class="py-1.5 font-semibold" scope="col">Berkas</th><th
 							class="py-1.5 font-semibold"
 							scope="col"
@@ -105,7 +105,7 @@
 				<tbody>
 					{#each foto as f (f.file)}
 						<tr class="border-t border-ln align-top">
-							<td class="py-2 pr-3 font-mono text-xs">{f.file.replace('static/foto/', '')}</td>
+							<td class="py-2 pr-3 font-mono text-ket">{f.file.replace('static/foto/', '')}</td>
 							<td class="py-2 pr-3">{f.nama}{f.catatan ? '*' : ''}</td>
 							<td class="py-2 pr-3">{f.fotografer ?? 'belum diisi'}</td>
 							<td class="py-2 pr-3">{f.lisensi ?? 'belum diisi'}</td>
@@ -124,7 +124,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p class="m-0 text-xs text-mu">
+		<p class="m-0 text-ket text-mu">
 			* Foto produk sejenis, bukan model yang persis sama. Daftar lengkap juga ada di <a
 				href="/foto/KREDIT.md"
 				class="text-link underline"

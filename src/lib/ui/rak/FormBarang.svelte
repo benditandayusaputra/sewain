@@ -251,10 +251,10 @@
 		</div>
 	{:else}
 		<fieldset class="m-0 flex flex-col gap-1.5 border-0 p-0" data-field="anggota">
-			<legend class="pb-1.5 text-[13px] font-semibold">Isi paket (unit)</legend>
+			<legend class="pb-1.5 text-label font-semibold">Isi paket (unit)</legend>
 			<div class="grid gap-1.5 md:grid-cols-2">
 				{#each d.units.filter((u) => u.status !== 'nonaktif') as u (u.id)}
-					<label class="flex min-h-11 items-center gap-2.5 rounded-md border border-ln bg-sf px-3 text-sm">
+					<label class="flex min-h-11 items-center gap-2.5 rounded-md border border-ln bg-sf px-3 text-kecil">
 						<Centang
 							checked={anggota.includes(u.id)}
 							onchange={(e) =>
@@ -262,41 +262,41 @@
 									? [...anggota, u.id]
 									: anggota.filter((x) => x !== u.id))}
 						/>
-						<span class="font-mono text-xs text-mu">{u.kode}</span>{u.nama}
+						<span class="font-mono text-ket text-mu">{u.kode}</span>{u.nama}
 					</label>
 				{/each}
 			</div>
-			{#if galat.anggota}<span class="text-xs font-semibold text-err-ink">{galat.anggota}</span>{/if}
+			{#if galat.anggota}<span class="text-ket font-semibold text-err-ink">{galat.anggota}</span>{/if}
 		</fieldset>
 	{/if}
 
 	<fieldset class="m-0 flex flex-col gap-2 border-0 p-0" data-field="komponen">
-		<legend class="pb-1.5 text-[13px] font-semibold">
+		<legend class="pb-1.5 text-label font-semibold">
 			{j0 === 'unit' ? 'Komponen' : 'Isi tambahan (bukan unit)'}
 		</legend>
-		<p class="m-0 text-xs text-mu">
+		<p class="m-0 text-ket text-mu">
 			Dicek saat serah terima dan saat kembali. Yang kurang langsung jadi tagihan sebesar harga ganti.
 		</p>
 		{#each komponen as k, i (k.id)}
 			<div class="grid grid-cols-[minmax(0,1fr)_56px_96px_44px] items-end gap-2">
-				<label class="flex flex-col gap-1 text-xs font-semibold">
+				<label class="flex flex-col gap-1 text-ket font-semibold">
 					Nama<input
 						bind:value={k.nama}
-						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 text-sm font-medium"
+						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 text-kecil font-medium"
 					/>
 				</label>
-				<label class="flex flex-col gap-1 text-xs font-semibold">
+				<label class="flex flex-col gap-1 text-ket font-semibold">
 					Jumlah<input
 						bind:value={k.jumlah}
 						inputmode="numeric"
-						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-sm"
+						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-kecil"
 					/>
 				</label>
-				<label class="flex flex-col gap-1 text-xs font-semibold">
+				<label class="flex flex-col gap-1 text-ket font-semibold">
 					Harga ganti<input
 						bind:value={k.hargaGanti}
 						inputmode="numeric"
-						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-sm"
+						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-kecil"
 					/>
 				</label>
 				<button
@@ -309,7 +309,7 @@
 				</button>
 			</div>
 		{/each}
-		{#if galat.komponen}<span class="text-xs font-semibold text-err-ink">{galat.komponen}</span>{/if}
+		{#if galat.komponen}<span class="text-ket font-semibold text-err-ink">{galat.komponen}</span>{/if}
 		<Button
 			varian="sekunder"
 			ukuran="sedang"
@@ -325,7 +325,7 @@
 	</fieldset>
 
 	<fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
-		<legend class="pb-1.5 text-[13px] font-semibold">Foto (maksimal 3)</legend>
+		<legend class="pb-1.5 text-label font-semibold">Foto (maksimal 3)</legend>
 		<div class="grid grid-cols-3 gap-2">
 			{#each foto as f, i (i)}
 				<div class="relative">
@@ -345,7 +345,7 @@
 				</div>{/if}
 			{#if foto.length < 3 && !prosesFoto}
 				<label
-					class="flex aspect-[4/5] cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border-[1.5px] border-dashed border-ln-2 text-xs font-semibold text-mu hover:bg-slot has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-pri"
+					class="flex aspect-[4/5] cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border-[1.5px] border-dashed border-ln-2 text-ket font-semibold text-mu hover:bg-slot has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-pri"
 				>
 					<Ikon nama="kamera" />Tambah foto
 					<input type="file" accept="image/*" multiple class="sr-only" onchange={tambahFoto} />

@@ -34,7 +34,7 @@
 
 <div class="halaman">
 	<KepalaDesktop />
-	<h1 class="m-0 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">Denda &amp; jaminan</h1>
+	<h1 class="m-0 text-h1">Denda &amp; jaminan</h1>
 
 	<section aria-labelledby="judul-jaminan" class="flex flex-col gap-2">
 		<h2 id="judul-jaminan" class="label-seksi m-0 font-normal">Jaminan masih ditahan · {ditahan.length}</h2>
@@ -52,19 +52,19 @@
 								: 'border-ln'}"
 						>
 							<span
-								class="flex size-11 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-stamp font-mono text-xs font-semibold text-stamp"
+								class="flex size-11 shrink-0 items-center justify-center rounded-sm border-[1.5px] border-stamp font-mono text-ket font-semibold text-stamp"
 							>
 								{#if t.jaminan.jenis === 'lainnya'}<span aria-hidden="true">LAIN</span><span class="sr-only">
 										lainnya
 									</span>{:else}{t.jaminan.jenis}{/if}
 							</span>
 							<span class="flex min-w-0 flex-1 flex-col">
-								<span class="text-sm font-semibold">{t.jaminan.atasNama}</span>
-								<span class="truncate text-xs text-mu">
+								<span class="text-kecil font-semibold">{t.jaminan.atasNama}</span>
+								<span class="truncate text-ket text-mu">
 									{namaBarang(t, d)} · <span class="font-mono">{t.nomor}</span>
 								</span>
 							</span>
-							<span class="text-right text-xs {telat ? 'font-bold text-late-ink' : 'text-mu'}">
+							<span class="text-right text-ket {telat ? 'font-bold text-late-ink' : 'text-mu'}">
 								{telat
 									? 'belum kembali'
 									: t.status === 'dipesan'
@@ -87,14 +87,14 @@
 					<li class="border-t border-ln last:border-b">
 						<a
 							href="/tiket/{t.nomor}"
-							class="flex min-h-12 items-center gap-3 text-sm text-tx no-underline hover:underline"
+							class="flex min-h-12 items-center gap-3 text-kecil text-tx no-underline hover:underline"
 						>
-							<span class="font-mono text-xs text-mu">{t.nomor}</span><span class="flex-1">
+							<span class="font-mono text-ket text-mu">{t.nomor}</span><span class="flex-1">
 								{toko.nama(t.pelangganId)}
 							</span>
-							<span class="text-xs text-mu">
+							<span class="text-ket text-mu">
 								{tg.status === 'DP' ? `DP ${rupiah(tg.dibayar)}` : 'belum bayar'}, sisa
-							</span><Uang nilai={tg.sisa} class="text-sm font-semibold" />
+							</span><Uang nilai={tg.sisa} class="text-kecil font-semibold" />
 						</a>
 					</li>
 				{/each}
@@ -107,8 +107,8 @@
 		<dl class="m-0 grid grid-cols-3 gap-2">
 			{#each [['Telat', totalJenis.telat], ['Ganti komponen', totalJenis.ganti], ['Kerusakan', totalJenis.rusak]] as [l, v] (l)}
 				<div class="rounded-md border border-ln bg-sf px-3 py-2.5">
-					<dt class="text-xs text-mu">{l}</dt>
-					<dd class="m-0 font-mono text-sm font-semibold">{rupiah(Number(v))}</dd>
+					<dt class="text-ket text-mu">{l}</dt>
+					<dd class="m-0 font-mono text-kecil font-semibold">{rupiah(Number(v))}</dd>
 				</div>
 			{/each}
 		</dl>
@@ -127,15 +127,15 @@
 							href="/tiket/{t.nomor}"
 							class="flex flex-col gap-0.5 py-2.5 text-tx no-underline hover:bg-slot"
 						>
-							<span class="flex items-baseline justify-between gap-2 text-sm">
+							<span class="flex items-baseline justify-between gap-2 text-kecil">
 								<span class="font-semibold">{toko.nama(t.pelangganId)} · {namaBarang(t, d)}</span><span
-									class="font-mono text-xs text-mu"
+									class="font-mono text-ket text-mu"
 								>
 									{t.nomor}
 								</span>
 							</span>
 							{#each t.tagihan.filter((b) => b.jenis !== 'sewa') as b, i (i)}
-								<span class="flex justify-between font-mono text-xs">
+								<span class="flex justify-between font-mono text-ket">
 									<span class="text-mu uppercase">{b.label}</span><span>
 										{b.jumlah.toLocaleString('id-ID')}
 									</span>

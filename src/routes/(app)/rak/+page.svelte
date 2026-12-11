@@ -36,7 +36,7 @@
 <div class="halaman">
 	<KepalaDesktop />
 	<header class="flex flex-wrap items-center gap-2">
-		<h1 class="m-0 flex-1 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">
+		<h1 class="m-0 flex-1 text-h1">
 			Barang &amp; komponen
 		</h1>
 		<Button ukuran="sedang" varian="sekunder" href="/rak/baru?jenis=paket">+ Paket</Button>
@@ -80,9 +80,9 @@
 							<Foto src={u.foto[0]} alt="" class="size-16 shrink-0 rounded-sm" sizes="64px" />
 							<span class="flex min-w-0 flex-1 flex-col gap-0.5">
 								<span class="flex items-center gap-2">
-									<KodeUnit kode={u.kode} /><span class="truncate text-sm font-bold">{u.nama}</span>
+									<KodeUnit kode={u.kode} /><span class="truncate text-kecil font-bold">{u.nama}</span>
 								</span>
-								<span class="text-xs text-mu">
+								<span class="text-ket text-mu">
 									{u.komponen.length} komponen · <span class="font-mono">{ribu(u.tarifHarian)}/hr</span> ·
 									balik modal
 									<span class="font-mono">
@@ -90,7 +90,7 @@
 									</span>
 								</span>
 								<span
-									class="text-xs font-semibold {s === 'belum kembali'
+									class="text-ket font-semibold {s === 'belum kembali'
 										? 'text-late-ink'
 										: u.status !== 'aktif'
 											? 'text-pri-ink'
@@ -117,15 +117,15 @@
 							<Foto src={p.foto[0]} alt="" class="size-16 shrink-0 rounded-sm" sizes="64px" />
 							<span class="flex min-w-0 flex-1 flex-col gap-0.5">
 								<span class="flex items-center gap-2">
-									<KodeUnit kode={p.kode} /><span class="truncate text-sm font-bold">{p.nama}</span>
+									<KodeUnit kode={p.kode} /><span class="truncate text-kecil font-bold">{p.nama}</span>
 								</span>
-								<span class="text-xs text-mu">
+								<span class="text-ket text-mu">
 									Isi: {p.unitIds.map((id) => d.units.find((u) => u.id === id)?.kode).join(', ')}{p.komponen
 										?.length
 										? ` + ${p.komponen.map((k) => k.nama.toLowerCase()).join(', ')}`
 										: ''}
 								</span>
-								<span class="font-mono text-xs">{ribu(p.tarifHarian)}/hr</span>
+								<span class="font-mono text-ket">{ribu(p.tarifHarian)}/hr</span>
 							</span>
 						</a>
 					</li>

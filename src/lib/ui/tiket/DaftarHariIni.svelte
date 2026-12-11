@@ -15,7 +15,7 @@
 	const panel = $derived(varian === 'panel');
 	const d = $derived(toko.data!);
 	const r = $derived(ringkasanHariIni(toko.konteks));
-	const label = 'font-mono tracking-[0.06em] uppercase';
+	const label = 'font-mono tracking-caps uppercase';
 </script>
 
 {#snippet kartuTelat(t: (typeof r.belumKembali)[number])}
@@ -33,15 +33,15 @@
 						sizes="56px"
 					/>{/if}
 				<div class="flex min-w-0 flex-1 flex-col gap-0.5">
-					<span class="font-bold {panel ? 'text-[15px]' : 'text-base'}">
+					<span class="font-bold {panel ? 'text-isi' : 'text-sedang'}">
 						{namaBarang(t, d)}{panel ? ` · ${nama}` : ''}
 					</span>
-					<span class="text-[13px] text-mu">
+					<span class="text-label text-mu">
 						{#if panel}Janji balik <span class="font-mono">{jam(t.janjiBalik)}</span> · {jumlahKomponen(t, d)} komponen
 							· {t.jaminan.jenis}
 						{:else}{nama} · janji balik <span class="font-mono">{jam(t.janjiBalik)}</span>{/if}
 					</span>
-					<span class="text-[13px] font-bold text-late-ink">
+					<span class="text-label font-bold text-late-ink">
 						Lewat {durasi(lewat)}{panel && denda.jumlah ? `, denda ${rupiah(denda.jumlah)}` : ''}
 					</span>
 				</div>
@@ -49,14 +49,14 @@
 		{/snippet}
 		{#snippet bawah()}
 			<div class="flex items-center gap-2 {panel ? 'px-3.5 py-2.5' : 'px-3 py-2.5'}">
-				<span class="flex-1 font-mono text-[11px] text-mu">
+				<span class="flex-1 font-mono text-seksi text-mu">
 					{t.nomor}{panel ? '' : ` · ${t.jaminan.jenis}`}
 				</span>
 				<a
 					href={tautanWa(wa, pesanPengingat(t, d, nama))}
 					target="_blank"
 					rel="noopener"
-					class="flex items-center gap-1.5 rounded-sm border border-ln px-3 text-[13px] font-semibold text-tx no-underline hover:bg-slot {panel
+					class="flex items-center gap-1.5 rounded-sm border border-ln px-3 text-label font-semibold text-tx no-underline hover:bg-slot {panel
 						? 'h-9'
 						: 'h-10'}"
 					aria-label="Chat WA {nama} (buka WhatsApp)"
@@ -65,7 +65,7 @@
 				</a>
 				<a
 					href="/terima/{t.nomor}"
-					class="flex items-center rounded-sm bg-pri-btn px-3.5 text-[13px] font-bold text-on-pri no-underline {panel
+					class="flex items-center rounded-sm bg-pri-btn px-3.5 text-label font-bold text-on-pri no-underline {panel
 						? 'h-9'
 						: 'h-10'}"
 				>
@@ -90,18 +90,18 @@
 			href="/tiket/{t.nomor}"
 			class="flex min-w-0 flex-1 items-center gap-3 px-3.5 text-tx no-underline {panel ? 'py-2.5' : 'py-3'}"
 		>
-			<span class="font-mono text-[15px]">{waktu}</span>
+			<span class="font-mono text-isi">{waktu}</span>
 			<span class="flex min-w-0 flex-col">
-				<span class="text-[13px] font-semibold md:text-sm {panel ? '' : 'truncate'}">
+				<span class="text-label font-semibold md:text-kecil {panel ? '' : 'truncate'}">
 					{namaBarang(t, d, true)} · {toko.nama(t.pelangganId)}
 				</span>
-				<span class="text-xs text-mu">{sub}</span>
+				<span class="text-ket text-mu">{sub}</span>
 			</span>
 		</a>
 		<div class="flex items-center border-l-[1.5px] border-dashed border-ln px-1.5">
 			<a
 				{href}
-				class="flex items-center rounded-sm px-2.5 text-[13px] font-bold text-tx no-underline hover:bg-slot {panel
+				class="flex items-center rounded-sm px-2.5 text-label font-bold text-tx no-underline hover:bg-slot {panel
 					? 'h-9 font-semibold'
 					: 'h-10'}"
 			>
@@ -114,7 +114,7 @@
 <div class="flex flex-col {panel ? 'gap-2.5' : 'gap-[18px]'}">
 	{#if r.belumKembali.length}
 		<section aria-label="Belum kembali" class="flex flex-col gap-2">
-			<h2 class="m-0 {label} text-late-ink {panel ? 'text-[10px]' : 'text-[11px] font-normal'}">
+			<h2 class="m-0 {label} text-late-ink {panel ? 'text-mikro' : 'text-seksi font-normal'}">
 				Belum kembali
 			</h2>
 			<div class="flex flex-col gap-2" use:stagger>
@@ -124,11 +124,11 @@
 	{/if}
 
 	<section aria-label="Kembali nanti" class="flex flex-col {panel ? 'gap-2 pt-1.5' : ''}">
-		<h2 class="m-0 {label} font-normal text-mu {panel ? 'text-[10px]' : 'pb-1 text-[11px]'}">
+		<h2 class="m-0 {label} font-normal text-mu {panel ? 'text-mikro' : 'pb-1 text-seksi'}">
 			Kembali nanti
 		</h2>
 		{#if !r.kembaliNanti.length}
-			<p class="m-0 border-t border-ln py-3 text-[13px] text-mu">
+			<p class="m-0 border-t border-ln py-3 text-label text-mu">
 				Tidak ada lagi yang dijadwalkan kembali hari ini.
 			</p>
 		{:else if panel}
@@ -151,12 +151,12 @@
 								? 'border-b'
 								: ''}"
 						>
-							<span class="font-mono text-[15px]">{jam(t.janjiBalik)}</span>
+							<span class="font-mono text-isi">{jam(t.janjiBalik)}</span>
 							<span class="flex min-w-0 flex-col">
-								<span class="truncate text-sm font-semibold">
+								<span class="truncate text-kecil font-semibold">
 									{namaBarang(t, d, true)} · {toko.nama(t.pelangganId)}
 								</span>
-								<span class="text-xs text-mu">
+								<span class="text-ket text-mu">
 									{jumlahKomponen(t, d)} komponen · jaminan {t.jaminan.jenis}
 								</span>
 							</span>
@@ -169,7 +169,7 @@
 	</section>
 
 	<section aria-label="Keluar hari ini" class="flex flex-col gap-2 {panel ? 'pt-1.5' : ''}">
-		<h2 class="m-0 {label} font-normal text-mu {panel ? 'text-[10px]' : 'text-[11px]'}">Keluar hari ini</h2>
+		<h2 class="m-0 {label} font-normal text-mu {panel ? 'text-mikro' : 'text-seksi'}">Keluar hari ini</h2>
 		{#if !r.keluarHariIni.length}
 			<EmptyState
 				ringkas

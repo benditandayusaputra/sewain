@@ -1,24 +1,23 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/instrument-sans/wdth.css';
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
 @import '@fontsource/geist-mono/400.css';
 @import '@fontsource/geist-mono/500.css';
 @import '@fontsource/geist-mono/600.css';
 @import '../design/tokens.css';
 
-/* Fontsource mendaftarkan nama "Plus Jakarta Sans Variable". */
-:root {
-	--font-sans:
-		'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant kaca (&:where([data-gaya='kaca'], [data-gaya='kaca'] *));
 
-/* Hanya token: palet bawaan Tailwind dihapus supaya tidak ada warna di luar token. */
+/* Hanya token: palet dan skala huruf bawaan Tailwind dihapus supaya tidak ada nilai di luar token. */
 @theme inline {
 	--color-*: initial;
 	--color-bg: var(--bg);
 	--color-sf: var(--sf);
+	--color-sf-2: var(--sf-2);
 	--color-board: var(--board);
+	--color-panel: var(--panel);
+	--color-panel-2: var(--panel-2);
 	--color-slot: var(--slot);
 	--color-slot-2: var(--slot-2);
 	--color-ln: var(--ln);
@@ -48,12 +47,15 @@
 	--color-on-rent: var(--on-rent);
 	--color-book: var(--book);
 	--color-ok: var(--ok);
+	--color-ok-soft: var(--ok-soft);
 	--color-err: var(--err);
 	--color-err-ink: var(--err-ink);
 	--color-chip-on: var(--chip-on);
 	--color-chip-on-tx: var(--chip-on-tx);
 	--color-tip-bg: var(--tip-bg);
 	--color-tip-tx: var(--tip-tx);
+	--color-transparent: transparent;
+	--color-current: currentColor;
 
 	--radius-xs: var(--r-xs);
 	--radius-sm: var(--r-sm);
@@ -61,10 +63,51 @@
 	--radius-lg: var(--r-lg);
 	--radius-xl: var(--r-xl);
 	--radius-tag: var(--r-tag);
+	--radius-btn: var(--r-btn);
+	--radius-panel: var(--r-panel);
 
 	--font-sans: var(--font-sans);
+	--font-display: var(--font-display);
 	--font-mono: var(--font-mono);
-	--background-image-hatch: var(--hatch);
+	--font-merek: var(--font-merek);
+	--background-image-hatch: repeating-linear-gradient(135deg, var(--hatch-a) 0 4px, var(--hatch-b) 4px 8px);
+
+	/* Skala tipe (D01). Judul memakai clamp supaya mulus dari 360 sampai 1440. */
+	--tracking-caps: 0.08em;
+	--tracking-lebar: 0.14em;
+	--text-*: initial;
+	--text-mikro: 0.625rem;
+	--text-mikro--line-height: 1.2;
+	--text-seksi: 0.6875rem;
+	--text-seksi--line-height: 1.3;
+	--text-ket: 0.75rem;
+	--text-ket--line-height: 1.4;
+	--text-label: 0.8125rem;
+	--text-label--line-height: 1.35;
+	--text-kecil: 0.875rem;
+	--text-kecil--line-height: 1.45;
+	--text-isi: 0.9375rem;
+	--text-isi--line-height: 1.5;
+	--text-sedang: 1rem;
+	--text-sedang--line-height: 1.4;
+	--text-judul: 1.0625rem;
+	--text-judul--line-height: 1.3;
+	--text-judul--letter-spacing: -0.01em;
+	--text-besar: 1.25rem;
+	--text-besar--line-height: 1.2;
+	--text-besar--letter-spacing: -0.01em;
+	--text-h2: clamp(1.25rem, 1.1rem + 0.55vw, 1.5rem);
+	--text-h2--line-height: 1.15;
+	--text-h2--letter-spacing: -0.02em;
+	--text-h2--font-weight: var(--berat-judul);
+	--text-h1: clamp(1.625rem, 1.38rem + 0.85vw, 2rem);
+	--text-h1--line-height: 1.08;
+	--text-h1--letter-spacing: -0.03em;
+	--text-h1--font-weight: var(--berat-judul);
+	--text-display: clamp(2rem, 1.1rem + 2.5vw, 2.75rem);
+	--text-display--line-height: 1.02;
+	--text-display--letter-spacing: -0.035em;
+	--text-display--font-weight: var(--berat-judul);
 }
 
 @layer base {
@@ -73,15 +116,51 @@
 		color: var(--tx);
 		font-family: var(--font-sans);
 		-webkit-text-size-adjust: 100%;
+		font-synthesis: none;
+		font-kerning: normal;
+		text-rendering: optimizeLegibility;
 	}
 	body {
 		min-height: 100dvh;
-		font-size: 15px;
-		font-weight: 500;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		font-weight: 450;
 		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	/* Wallpaper di belakang semua isi (gaya Kaca). Elemen fixed supaya murah digulir di HP. */
+	body::before {
+		content: '';
+		position: fixed;
+		inset: 0;
+		z-index: -1;
+		background: var(--latar);
+		pointer-events: none;
+	}
+	h1,
+	h2,
+	.font-display {
+		font-family: var(--font-display);
+		font-stretch: var(--display-stretch);
+		font-optical-sizing: auto;
+		text-wrap: balance;
+	}
+	p,
+	li,
+	dd,
+	figcaption {
+		text-wrap: pretty;
+	}
+	/* Angka sejajar: jam, rupiah, kode unit, nomor tiket */
+	.font-mono,
+	code,
+	kbd,
+	time {
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: 'zero' 1;
 	}
 	:focus-visible {
-		outline: 2px solid var(--pri);
+		outline: 2px solid var(--fokus);
 		outline-offset: 2px;
 	}
 	button,
@@ -96,14 +175,20 @@
 	textarea {
 		font: inherit;
 	}
+	::selection {
+		background: var(--nav-tag);
+		color: var(--tx);
+	}
 }
 
-/* Pola visual yang dipakai berulang (motif tiket, label, stempel). */
+/* Pola visual yang dipakai berulang (motif tiket, label, stempel, material). */
 @layer components {
 	.label-seksi {
 		font-family: var(--font-mono);
-		font-size: 11px;
-		letter-spacing: 0.06em;
+		font-size: var(--text-seksi);
+		line-height: 1.3;
+		font-weight: 500;
+		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--mu);
 	}
@@ -157,6 +242,101 @@
 		right: -24px;
 		clip-path: inset(0 50% 0 0);
 	}
+	/* Di gaya Kaca kartu tembus pandang, jadi lubang sobekan dibuat dari latar wallpaper yang sama. */
+	:root[data-gaya='kaca'] .sobekan::before,
+	:root[data-gaya='kaca'] .sobekan::after {
+		background: var(--bg);
+		border-color: var(--ln);
+	}
+
+	/* Material lapisan navigasi. Di Meja/Studio/Kontras = permukaan padat; di Kaca = kaca cair. */
+	.material-panel,
+	.material-pop {
+		backdrop-filter: var(--kaca-filter);
+		-webkit-backdrop-filter: var(--kaca-filter);
+	}
+	.material-panel {
+		background-color: var(--panel);
+		box-shadow: var(--kaca-tepi), var(--kaca-bayang);
+	}
+	.material-pop {
+		background-color: var(--panel-2);
+		box-shadow: var(--kaca-tepi), var(--kaca-bayang);
+	}
+	/* Kilau tepi kaca. Elemen pemakai harus sudah punya position (relative/fixed/sticky/absolute). */
+	:root[data-gaya='kaca'] .kilau::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		padding: 1px;
+		background: var(--kaca-kilau);
+		-webkit-mask:
+			linear-gradient(#000 0 0) content-box,
+			linear-gradient(#000 0 0);
+		-webkit-mask-composite: xor;
+		mask:
+			linear-gradient(#000 0 0) content-box exclude,
+			linear-gradient(#000 0 0);
+		pointer-events: none;
+	}
+	/* Efek lensa di tepi kaca: hanya Chromium yang mendukung filter SVG di backdrop-filter. */
+	:root[data-gaya='kaca'].lensa .material-panel,
+	:root[data-gaya='kaca'].lensa .material-pop {
+		backdrop-filter: url(#lensa) blur(16px) saturate(185%);
+	}
+	@media (prefers-reduced-transparency: reduce) {
+		:root[data-gaya='kaca'] {
+			--sf: light-dark(#FFFFFF, #1E1F23);
+			--sf-2: light-dark(#F7F7F9, #26272C);
+			--board: light-dark(#F2F3F6, #18191D);
+			--panel: light-dark(#F4F5F7, #1C1D21);
+			--panel-2: light-dark(#FFFFFF, #232429);
+			--latar: none;
+			--kaca-filter: none;
+		}
+		:root[data-gaya='kaca'].lensa .material-panel,
+		:root[data-gaya='kaca'].lensa .material-pop {
+			backdrop-filter: none;
+		}
+	}
+	@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+		:root[data-gaya='kaca'] {
+			--sf: light-dark(#FFFFFF, #1E1F23);
+			--panel: light-dark(#F4F5F7, #1C1D21);
+			--panel-2: light-dark(#FFFFFF, #232429);
+		}
+	}
+
+	/* Pratinjau mini gaya di pemilih tema (wadahnya memasang data-gaya-mini). */
+	.gaya-mini-latar {
+		background: var(--latar), var(--bg);
+	}
+	.gaya-mini-panel {
+		background: var(--panel);
+		box-shadow: var(--kaca-tepi), var(--kaca-bayang);
+	}
+
+	/* Tombol di gaya Kaca: utama = kapsul berwarna dengan sorot dalam, sekunder = kapsul kaca. */
+	:root[data-gaya='kaca'] .tombol-utama {
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.38),
+			inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+			0 1px 2px rgba(0, 0, 0, 0.12),
+			0 8px 20px -8px var(--pri-btn);
+	}
+	:root[data-gaya='kaca'] .tombol-sekunder {
+		background-color: var(--panel-2);
+		border-color: transparent;
+		backdrop-filter: var(--kaca-filter);
+		-webkit-backdrop-filter: var(--kaca-filter);
+		box-shadow: var(--kaca-tepi), 0 1px 3px rgba(0, 0, 0, 0.08);
+	}
+	/* Kontras: tombol sekunder dan field memakai garis 2px supaya batasnya tegas. */
+	:root[data-gaya='kontras'] .tombol-sekunder {
+		border-width: 2px;
+	}
+
 	.tema-gelap-saja {
 		display: none;
 	}

@@ -42,7 +42,7 @@
 		>
 			<Ikon nama="kiri" ukuran={22} tebal={2} />
 		</a>
-		<h1 class="m-0 flex-1 text-lg font-extrabold tracking-[-0.02em] lg:text-2xl">
+		<h1 class="m-0 flex-1 text-h2">
 			{p?.nama ?? 'Pelanggan tidak ditemukan'}
 		</h1>
 	</header>
@@ -54,7 +54,7 @@
 		/>
 	{:else}
 		<div class="flex flex-wrap items-center gap-2">
-			<span class="font-mono text-sm">{p.wa}</span>
+			<span class="font-mono text-kecil">{p.wa}</span>
 			<Button
 				varian="sekunder"
 				ukuran="sedang"
@@ -66,16 +66,16 @@
 			</Button>
 		</div>
 		<form onsubmit={simpan} class="flex flex-col gap-1.5">
-			<label for="catatan" class="text-[13px] font-semibold">Catatan</label>
+			<label for="catatan" class="text-label font-semibold">Catatan</label>
 			<textarea
 				id="catatan"
 				bind:value={catatan}
 				rows="3"
 				maxlength="300"
 				placeholder="contoh: sering telat, minta pengingat H-1"
-				class="rounded-md border-[1.5px] border-ln-2 bg-sf p-3 text-sm"></textarea>
+				class="rounded-md border-[1.5px] border-ln-2 bg-sf p-3 text-kecil"></textarea>
 			<div class="flex items-center justify-between">
-				<span class="text-xs text-mu">{catatan.length}/300</span><Button
+				<span class="text-ket text-mu">{catatan.length}/300</span><Button
 					type="submit"
 					ukuran="sedang"
 					varian="sekunder"
@@ -94,12 +94,12 @@
 							href="/tiket/{t.nomor}"
 							class="flex flex-col gap-0.5 py-2.5 text-tx no-underline hover:bg-slot"
 						>
-							<span class="flex justify-between gap-2 text-sm">
-								<span class="font-semibold">{namaBarang(t, d)}</span><span class="font-mono text-xs">
+							<span class="flex justify-between gap-2 text-kecil">
+								<span class="font-semibold">{namaBarang(t, d)}</span><span class="font-mono text-ket">
 									{rupiah(hitungTagihan(t.tagihan, []).total)}
 								</span>
 							</span>
-							<span class="text-xs text-mu">
+							<span class="text-ket text-mu">
 								<span class="font-mono">{t.nomor} · {tanggal(t.ambil)} {jam(t.ambil)}</span> · {s === 'telat'
 									? 'belum kembali'
 									: s === 'di-luar'

@@ -142,7 +142,7 @@
 
 <div class="halaman gap-3! pb-[90px] lg:pb-0">
 	<header class="flex items-center gap-2">
-		<h1 class="m-0 flex-1 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">
+		<h1 class="m-0 flex-1 text-h1">
 			Barang<span class="sr-only">: pilih untuk tiket sewa</span>
 		</h1>
 		<button
@@ -152,7 +152,7 @@
 			class="flex h-10 items-center gap-1.5 rounded-md border border-dashed border-ln bg-sf px-2.5 text-tx"
 		>
 			<span class="text-mu"><Ikon nama="jadwal" ukuran={16} /></span>
-			<span class="font-mono text-xs">{labelTgl.pendek}</span>
+			<span class="font-mono text-ket">{labelTgl.pendek}</span>
 			<span class="text-mu"><Ikon nama="bawah" ukuran={14} tebal={2} /></span>
 		</button>
 		<button
@@ -175,7 +175,7 @@
 				autofocus
 				type="search"
 				placeholder="Nama atau kode, misalnya CAM-04"
-				class="min-w-0 flex-1 border-0 bg-transparent text-sm text-tx outline-none"
+				class="min-w-0 flex-1 border-0 bg-transparent text-kecil text-tx outline-none"
 			/>
 		</label>
 	{/if}
@@ -259,8 +259,8 @@
 								class="h-[66px] w-full rounded-sm lg:h-[80px]"
 								sizes="140px"
 							/>
-							<span class="truncate text-xs font-semibold">{e.x.nama}</span>
-							<span class="text-[11px] {a.merah ? 'font-semibold text-late-ink' : 'text-mu'}">{a.teks}</span>
+							<span class="truncate text-ket font-semibold">{e.x.nama}</span>
+							<span class="text-seksi {a.merah ? 'font-semibold text-late-ink' : 'text-mu'}">{a.teks}</span>
 						</li>
 					{/each}
 				</ul>
@@ -276,31 +276,31 @@
 <Sheet bind:buka={sheetTanggal} judul="Tanggal sewa">
 	<form id="form-tanggal" novalidate onsubmit={simpanTanggal} class="flex flex-col gap-3">
 		<div class="grid grid-cols-2 gap-3">
-			<label class="flex flex-col gap-1.5 text-[13px] font-semibold">
+			<label class="flex flex-col gap-1.5 text-label font-semibold">
 				Ambil
 				<input
 					type="date"
 					bind:value={inDari}
 					min={keIsoTgl(hariIni)}
-					class="h-12 rounded-md border-[1.5px] border-ln-2 bg-sf px-3 font-mono text-sm text-tx"
+					class="h-12 rounded-md border-[1.5px] border-ln-2 bg-sf px-3 font-mono text-kecil text-tx"
 					aria-describedby={galatTgl ? 'tgl-err' : undefined}
 				/>
 			</label>
-			<label class="flex flex-col gap-1.5 text-[13px] font-semibold">
+			<label class="flex flex-col gap-1.5 text-label font-semibold">
 				Balik
 				<input
 					type="date"
 					bind:value={inSampai}
 					min={keIsoTgl(hariIni + 1)}
-					class="h-12 rounded-md border-[1.5px] border-ln-2 bg-sf px-3 font-mono text-sm text-tx"
+					class="h-12 rounded-md border-[1.5px] border-ln-2 bg-sf px-3 font-mono text-kecil text-tx"
 					aria-describedby={galatTgl ? 'tgl-err' : undefined}
 				/>
 			</label>
 		</div>
-		<p class="m-0 text-xs text-mu">
+		<p class="m-0 text-ket text-mu">
 			Hari sewa dihitung dari selisih tanggal. Jam ambil dan jam balik diisi saat membuat tiket.
 		</p>
-		{#if galatTgl}<p id="tgl-err" role="alert" class="m-0 text-xs font-semibold text-err-ink">
+		{#if galatTgl}<p id="tgl-err" role="alert" class="m-0 text-ket font-semibold text-err-ink">
 				{galatTgl}
 			</p>{/if}
 	</form>

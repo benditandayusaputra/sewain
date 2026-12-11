@@ -81,10 +81,10 @@
 		/>
 	</div>
 	<div>
-		<h1 class="m-0 text-[28px] leading-[1.15] font-extrabold tracking-[-0.025em] lg:text-[30px]">
+		<h1 class="m-0 text-h1">
 			Masuk ke meja sewa
 		</h1>
-		<p class="m-0 mt-1.5 hidden text-sm text-mu lg:block">Untuk pemilik dan petugas toko.</p>
+		<p class="m-0 mt-1.5 hidden text-kecil text-mu lg:block">Untuk pemilik dan petugas toko.</p>
 	</div>
 
 	{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
@@ -97,7 +97,7 @@
 	>
 		<div class="flex flex-col gap-3.5 px-4 pt-4 pb-[18px] lg:p-0">
 			<div class="flex items-center justify-between lg:hidden">
-				<span class="font-mono text-[11px] tracking-[0.1em] text-mu">TIKET MASUK</span>
+				<span class="font-mono text-seksi tracking-caps text-mu">TIKET MASUK</span>
 				<Stempel>Petugas &amp; pemilik</Stempel>
 			</div>
 			<Field
@@ -119,14 +119,14 @@
 				{#snippet labelKanan()}
 					<button
 						type="button"
-						class="hidden text-[13px] font-semibold text-link hover:underline lg:inline"
+						class="hidden text-label font-semibold text-link hover:underline lg:inline"
 						onclick={() => (lupa = true)}
 					>
 						Lupa kata sandi?
 					</button>
 				{/snippet}
 			</PasswordField>
-			<div class="flex items-center justify-between text-[13px]">
+			<div class="flex items-center justify-between text-label">
 				<label class="flex min-h-8 items-center gap-2">
 					<Centang bind:checked={ingat} /><span>
 						Ingat saya<span class="hidden lg:inline">&nbsp;di perangkat ini</span>
@@ -147,7 +147,7 @@
 		</div>
 	</form>
 
-	<div class="hidden items-center gap-2.5 text-xs text-mu lg:flex">
+	<div class="hidden items-center gap-2.5 text-ket text-mu lg:flex">
 		<span class="flex-1 border-t border-ln"></span>atau<span class="flex-1 border-t border-ln"></span>
 	</div>
 
@@ -158,13 +158,13 @@
 	>
 		<span class="text-pri"><Ikon nama="tiket" ukuran={22} /></span>
 		<span class="flex flex-1 flex-col">
-			<span class="text-sm font-bold">Coba dengan data contoh</span>
-			<span class="text-xs text-mu">Toko demo Rana Kamera, tanpa daftar</span>
+			<span class="text-kecil font-bold">Coba dengan data contoh</span>
+			<span class="text-ket text-mu">Toko demo Rana Kamera, tanpa daftar</span>
 		</span>
 		<span class="text-mu"><Ikon nama="kanan" ukuran={16} tebal={2} /></span>
 	</button>
 
-	<p class="m-0 mt-auto text-center text-sm text-mu lg:mt-1.5 lg:text-left">
+	<p class="m-0 mt-auto text-center text-kecil text-mu lg:mt-1.5 lg:text-left">
 		Belum punya toko di Sewain? <a href="/daftar" class="font-bold text-link no-underline hover:underline">
 			Daftarkan toko
 		</a>
@@ -172,7 +172,7 @@
 </AuthShell>
 
 <Sheet bind:buka={lupa} judul="Lupa kata sandi">
-	<p class="m-0 text-sm leading-relaxed text-tx-2">
+	<p class="m-0 text-kecil leading-relaxed text-tx-2">
 		Sewain menyimpan akun dan data toko di browser ini saja, jadi kata sandi tidak bisa dikirim ulang lewat
 		email atau WA. Minta pemilik toko membuatkan akun baru, atau pakai data contoh untuk mencoba.
 	</p>

@@ -11,8 +11,8 @@
 <div class="halaman">
 	<KepalaDesktop />
 	<div>
-		<h1 class="m-0 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">Kalender rak</h1>
-		<p class="m-0 mt-1 text-sm text-mu">
+		<h1 class="m-0 text-h1">Kalender rak</h1>
+		<p class="m-0 mt-1 text-kecil text-mu">
 			10 hari per unit. Tekan bar untuk membuka tiketnya. Geser ke samping di layar kecil.
 		</p>
 	</div>

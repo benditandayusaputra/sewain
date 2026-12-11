@@ -232,8 +232,8 @@
 		>
 			<Ikon nama="kiri" ukuran={22} tebal={2} />
 		</a>
-		<h1 class="m-0 flex-1 text-lg font-extrabold tracking-[-0.02em] lg:text-2xl">Buat tiket</h1>
-		<span class="font-mono text-xs text-mu">{nomorTiketBerikut(d.tiket)}</span>
+		<h1 class="m-0 flex-1 text-h2">Buat tiket</h1>
+		<span class="font-mono text-ket text-mu">{nomorTiketBerikut(d.tiket)}</span>
 	</header>
 
 	{#if !item.length}
@@ -257,14 +257,14 @@
 					<li class="flex items-center gap-3 rounded-md border border-ln bg-sf p-2.5">
 						<Foto src={x?.foto[0]} alt="" class="size-12 shrink-0 rounded-sm" sizes="48px" />
 						<span class="flex min-w-0 flex-1 flex-col">
-							<span class="truncate text-sm font-bold">{x?.nama}</span>
-							<span class="font-mono text-xs text-mu">{angka(x?.tarifHarian ?? 0)}/hari</span>
+							<span class="truncate text-kecil font-bold">{x?.nama}</span>
+							<span class="font-mono text-ket text-mu">{angka(x?.tarifHarian ?? 0)}/hari</span>
 						</span>
 						{#if x}<KodeUnit kode={x.kode} />{/if}
 					</li>
 				{/each}
 			</ul>
-			<a href="/barang" class="self-start text-[13px] font-semibold text-link no-underline hover:underline">
+			<a href="/barang" class="self-start text-label font-semibold text-link no-underline hover:underline">
 				Ubah barang atau tanggal
 			</a>
 		</section>
@@ -277,7 +277,7 @@
 						type="button"
 						aria-pressed={mode === 'cari'}
 						onclick={() => (mode = 'cari')}
-						class="h-9 rounded-tag px-3 text-[13px] font-semibold {mode === 'cari'
+						class="h-9 rounded-tag px-3 text-label font-semibold {mode === 'cari'
 							? 'bg-chip-on text-chip-on-tx'
 							: 'border border-ln-2'}"
 					>
@@ -287,7 +287,7 @@
 						type="button"
 						aria-pressed={mode === 'baru'}
 						onclick={() => ((mode = 'baru'), (pelangganId = null))}
-						class="h-9 rounded-tag px-3 text-[13px] font-semibold {mode === 'baru'
+						class="h-9 rounded-tag px-3 text-label font-semibold {mode === 'baru'
 							? 'bg-chip-on text-chip-on-tx'
 							: 'border border-ln-2'}"
 					>
@@ -298,9 +298,9 @@
 					{#if pelangganDipilih}
 						<div class="flex items-center gap-3 rounded-md border-[1.5px] border-pri-btn bg-sf px-3 py-2.5">
 							<span class="flex flex-1 flex-col">
-								<span class="text-sm font-bold">{pelangganDipilih.nama}</span>
-								<span class="font-mono text-xs text-mu">{pelangganDipilih.wa}</span>
-								{#if pelangganDipilih.catatan}<span class="mt-0.5 text-xs font-semibold text-late-ink">
+								<span class="text-kecil font-bold">{pelangganDipilih.nama}</span>
+								<span class="font-mono text-ket text-mu">{pelangganDipilih.wa}</span>
+								{#if pelangganDipilih.catatan}<span class="mt-0.5 text-ket font-semibold text-late-ink">
 										{pelangganDipilih.catatan}
 									</span>{/if}
 							</span>
@@ -326,8 +326,8 @@
 											onclick={() => ((pelangganId = p.id), (atasNama = p.nama), (galat.pelanggan = null))}
 											class="flex w-full items-center justify-between rounded-md border border-ln bg-sf px-3 py-2.5 text-left hover:bg-slot"
 										>
-											<span class="text-sm font-semibold">{p.nama}</span><span
-												class="font-mono text-xs text-mu"
+											<span class="text-kecil font-semibold">{p.nama}</span><span
+												class="font-mono text-ket text-mu"
 											>
 												{p.wa}
 											</span>
@@ -336,7 +336,7 @@
 								{/each}
 							</ul>
 						{:else if cari.trim()}
-							<p class="m-0 text-[13px] text-mu">
+							<p class="m-0 text-label text-mu">
 								Tidak ada yang cocok. <button
 									type="button"
 									class="font-semibold text-link hover:underline"
@@ -441,7 +441,7 @@
 
 			<section
 				aria-label="Ringkasan biaya"
-				class="relative flex flex-col gap-1 border-t-[1.5px] border-dashed border-ln bg-sf px-3 pt-2.5 pb-3 font-mono text-xs"
+				class="relative flex flex-col gap-1 border-t-[1.5px] border-dashed border-ln bg-sf px-3 pt-2.5 pb-3 font-mono text-ket"
 			>
 				{#each baris as b, i (i)}
 					<div class="flex justify-between gap-2 text-mu">
@@ -452,8 +452,8 @@
 						<span>DP</span><span>−{angka(tagihan.dibayar)}</span>
 					</div>{/if}
 				<div class="mt-0.5 flex items-baseline justify-between border-t border-ln pt-1.5">
-					<span class="font-sans text-sm font-bold">{tagihan.dibayar ? 'Sisa saat ambil' : 'Total'}</span>
-					<span class="text-xl font-semibold">{rupiah(Math.max(0, tagihan.sisa))}</span>
+					<span class="font-sans text-kecil font-bold">{tagihan.dibayar ? 'Sisa saat ambil' : 'Total'}</span>
+					<span class="text-besar font-semibold">{rupiah(Math.max(0, tagihan.sisa))}</span>
 				</div>
 			</section>
 
@@ -461,7 +461,7 @@
 					id="bentrok"
 					role="alert"
 					tabindex="-1"
-					class="m-0 rounded-md bg-late-soft p-3 text-[13px] font-semibold text-late-ink"
+					class="m-0 rounded-md bg-late-soft p-3 text-label font-semibold text-late-ink"
 				>
 					{galat.bentrok}
 				</p>{/if}

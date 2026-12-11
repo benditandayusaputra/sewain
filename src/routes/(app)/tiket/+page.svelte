@@ -67,7 +67,7 @@
 <div class="halaman">
 	<KepalaDesktop />
 	<header class="flex items-center gap-2">
-		<h1 class="m-0 flex-1 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">Tiket sewa</h1>
+		<h1 class="m-0 flex-1 text-h1">Tiket sewa</h1>
 		<Button ukuran="sedang" href="/barang" class="lg:hidden">+ Tiket</Button>
 	</header>
 	<div class="flex flex-col gap-2.5">
@@ -79,7 +79,7 @@
 				bind:value={q}
 				type="search"
 				placeholder="SW-1207, Sony, Dimas…"
-				class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
+				class="min-w-0 flex-1 border-0 bg-transparent text-kecil outline-none"
 			/>
 		</label>
 		<div
@@ -117,22 +117,22 @@
 								? 'border-late-line'
 								: 'border-ln'}"
 						>
-							<span class="font-mono text-xs text-mu">{t.nomor}</span>
-							<span class="min-w-0 truncate text-sm font-semibold">
+							<span class="font-mono text-ket text-mu">{t.nomor}</span>
+							<span class="min-w-0 truncate text-kecil font-semibold">
 								{namaBarang(t, d)} · {toko.nama(t.pelangganId)}
 							</span>
-							<span class="text-right text-xs {WARNA[s]}">{TEKS[s]}</span>
+							<span class="text-right text-ket {WARNA[s]}">{TEKS[s]}</span>
 							<span></span>
-							<span class="text-xs text-mu">
+							<span class="text-ket text-mu">
 								<span class="font-mono">{tanggal(t.ambil)} {jam(t.ambil)}</span> sampai
 								<span class="font-mono">{tanggal(t.janjiBalik)}</span>
 							</span>
-							<span class="text-right font-mono text-xs">{rupiah(tg.total)}</span>
+							<span class="text-right font-mono text-ket">{rupiah(tg.total)}</span>
 						</a>
 					</li>
 				{/each}
 			</ul>
-			{#if daftar.length > TAMPIL}<p class="m-0 mt-2 text-center text-xs text-mu">
+			{#if daftar.length > TAMPIL}<p class="m-0 mt-2 text-center text-ket text-mu">
 					Menampilkan {TAMPIL} dari {daftar.length} tiket. Pakai kolom cari untuk mempersempit.
 				</p>{/if}
 		{/if}

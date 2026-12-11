@@ -14,7 +14,7 @@
 	aria-label="Tema tampilan: {tema.label}. Ketuk untuk ganti."
 	onclick={() => tema.putar()}
 	class="flex h-11 items-center justify-center gap-1.5 rounded-md text-tx {denganTeks
-		? 'h-[38px] px-2.5 text-[13px] font-semibold text-mu'
+		? 'h-[38px] px-2.5 text-label font-semibold text-mu'
 		: 'w-11'}"
 >
 	<Ikon nama={ikon} ukuran={denganTeks ? 16 : 20} />

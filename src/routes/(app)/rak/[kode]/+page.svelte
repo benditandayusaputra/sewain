@@ -29,7 +29,7 @@
 		>
 			<Ikon nama="kiri" ukuran={22} tebal={2} />
 		</a>
-		<h1 class="m-0 flex-1 text-lg font-extrabold tracking-[-0.02em] lg:text-2xl">{judul}</h1>
+		<h1 class="m-0 flex-1 text-h2">{judul}</h1>
 	</header>
 	{#if baru}
 		<FormBarang jenis={jenisBaru} />

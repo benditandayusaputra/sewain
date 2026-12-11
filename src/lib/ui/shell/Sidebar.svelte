@@ -6,6 +6,7 @@
 	import { toko } from '$lib/stores/toko.svelte';
 	import Ikon, { type NamaIkon } from '../Ikon.svelte';
 	import Logo from '../Logo.svelte';
+	import PilihGaya from '../PilihGaya.svelte';
 	import PilihTema from '../PilihTema.svelte';
 	import Stempel from '../Stempel.svelte';
 	import MenuAkun from './MenuAkun.svelte';
@@ -79,17 +80,17 @@
 </script>
 
 <aside
-	class="relative sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 overflow-y-auto bg-board pt-5 pb-[18px] lg:flex {ciut
+	class="material-panel kilau sticky top-0 hidden h-dvh shrink-0 flex-col gap-4 overflow-y-auto pt-5 pb-[18px] lg:flex kaca:top-(--lekuk) kaca:m-(--lekuk) kaca:mr-0 kaca:h-[calc(100dvh-2*var(--lekuk))] kaca:rounded-panel kaca:pr-3.5! {ciut
 		? 'w-[72px] px-2.5'
 		: 'w-[268px] pr-[26px] pl-3.5'}"
 >
 	<span
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-y-0 right-[9px] border-r-[1.5px] border-dashed border-perf-board"
+		class="pointer-events-none absolute inset-y-0 right-[9px] border-r-[1.5px] border-dashed border-perf-board kaca:hidden"
 	></span>
 	<span
 		aria-hidden="true"
-		class="pointer-events-none absolute inset-y-0 -right-[7px] w-3.5 bg-[radial-gradient(circle,var(--bg)_4.5px,transparent_5px)] bg-size-[14px_18px] bg-repeat-y"
+		class="pointer-events-none absolute inset-y-0 -right-[7px] w-3.5 kaca:hidden bg-[radial-gradient(circle,var(--bg)_4.5px,transparent_5px)] bg-size-[14px_18px] bg-repeat-y"
 	></span>
 
 	<div class="flex items-start justify-between {ciut ? 'flex-col items-center gap-3' : 'pl-1.5'}">
@@ -117,12 +118,12 @@
 	<nav aria-label="Navigasi utama" class="flex flex-1 flex-col gap-3">
 		{#each grup as g (g.judul)}
 			<div class="relative flex flex-col">
-				{#if !ciut}<div class="pb-1.5 pl-2 font-mono text-[10px] tracking-[0.1em] text-mu uppercase">
+				{#if !ciut}<div class="pb-1.5 pl-2 font-mono text-mikro tracking-caps text-mu uppercase">
 						{g.judul}
 					</div>{/if}
 				{#if !ciut}<span
 						aria-hidden="true"
-						class="absolute top-[22px] bottom-[18px] left-5 border-l-[1.5px] border-string"
+						class="absolute top-[22px] bottom-[18px] left-5 border-l-[1.5px] border-string kaca:hidden"
 					></span>{/if}
 				{#each g.item as it (it.href)}
 					{@const a = aktif(it)}
@@ -142,37 +143,37 @@
 						<a
 							href={it.href}
 							aria-current="page"
-							class="relative flex h-[42px] items-center pl-9 text-tx no-underline"
+							class="relative flex h-[42px] items-center pl-9 text-tx no-underline kaca:pl-0"
 						>
-							<span aria-hidden="true" class="absolute top-[15px] left-[15px] size-3 rounded-full bg-pri"
+							<span aria-hidden="true" class="absolute top-[15px] left-[15px] size-3 rounded-full bg-pri kaca:hidden"
 							></span>
-							<span aria-hidden="true" class="absolute top-5 left-[26px] w-3 border-t-[1.5px] border-pri"
+							<span aria-hidden="true" class="absolute top-5 left-[26px] w-3 border-t-[1.5px] border-pri kaca:hidden"
 							></span>
 							<span
 								data-flip-id="side-tag"
-								class="relative flex h-9 flex-1 origin-left -rotate-[1.5deg] items-center gap-2 bg-sf pr-2 pl-6 text-sm font-bold [clip-path:polygon(13px_0,100%_0,100%_100%,13px_100%,0_50%)]"
+								class="relative flex h-9 flex-1 origin-left -rotate-[1.5deg] items-center gap-2 bg-sf pr-2 pl-6 text-kecil font-bold [clip-path:polygon(13px_0,100%_0,100%_100%,13px_100%,0_50%)] kaca:rotate-0 kaca:rounded-btn kaca:bg-nav-tag kaca:pl-3 kaca:[clip-path:none]"
 							>
 								<span
 									aria-hidden="true"
-									class="absolute top-3.5 left-[9px] size-2 rounded-full bg-board shadow-[inset_0_0_0_2px_var(--pri)]"
+									class="absolute top-3.5 left-[9px] size-2 rounded-full bg-board kaca:hidden shadow-[inset_0_0_0_2px_var(--pri)]"
 								></span>
 								<span class="text-pri"><Ikon nama={it.ikon} ukuran={18} tebal={1.9} /></span>
 								<span class="flex-1 whitespace-nowrap">{it.label}</span>
-								{#if it.jumlah}<span class="font-mono text-[11px] text-pri-ink">{it.jumlah}</span>{/if}
+								{#if it.jumlah}<span class="font-mono text-seksi text-pri-ink">{it.jumlah}</span>{/if}
 							</span>
 						</a>
 					{:else}
 						<a
 							href={it.href}
-							class="relative flex h-[38px] items-center gap-2.5 pr-2 pl-[38px] text-sm font-semibold text-tx-2 no-underline hover:text-tx"
+							class="relative flex h-[38px] items-center gap-2.5 pr-2 pl-[38px] text-kecil font-semibold text-tx-2 no-underline hover:text-tx kaca:rounded-btn kaca:pl-3 kaca:hover:bg-slot"
 						>
 							<span
 								aria-hidden="true"
-								class="absolute top-[13px] left-[15px] size-3 rounded-full border-2 border-string bg-board"
+								class="absolute top-[13px] left-[15px] size-3 rounded-full border-2 border-string bg-board kaca:hidden"
 							></span>
 							<Ikon nama={it.ikon} ukuran={18} />
 							<span class="flex-1">{it.label}</span>
-							{#if it.jumlah}<span class="font-mono text-[11px] text-pri-ink" aria-label="{it.jumlah} aktif">
+							{#if it.jumlah}<span class="font-mono text-seksi text-pri-ink" aria-label="{it.jumlah} aktif">
 									{it.jumlah}
 								</span>{/if}
 						</a>
@@ -183,7 +184,7 @@
 							aria-expanded={subBuka}
 							aria-controls="sub-barang"
 							onclick={() => (subBuka = !subBuka)}
-							class="-mt-1 ml-[38px] flex h-7 items-center gap-1 self-start rounded-sm px-1.5 text-xs font-semibold text-mu hover:text-tx"
+							class="-mt-1 ml-[38px] flex h-7 kaca:ml-3 items-center gap-1 self-start rounded-sm px-1.5 text-ket font-semibold text-mu hover:text-tx"
 						>
 							Kategori rak <span class="transition-transform {subBuka ? '' : '-rotate-90'}">
 								<Ikon nama="bawah" ukuran={14} tebal={2} />
@@ -192,7 +193,7 @@
 						{#if subBuka}
 							<ul
 								id="sub-barang"
-								class="m-0 ml-[46px] flex list-none flex-col border-l-[1.5px] border-dashed border-string p-0 pt-0.5 pb-1"
+								class="m-0 ml-[46px] flex list-none flex-col border-l-[1.5px] border-dashed border-string p-0 pt-0.5 pb-1 kaca:ml-4 kaca:border-ln"
 							>
 								{#each Object.entries(RAK_LABEL) as [rak, label] (rak)}
 									<li>
@@ -201,7 +202,7 @@
 											aria-current={page.url.pathname === '/rak' && page.url.searchParams.get('rak') === rak
 												? 'page'
 												: undefined}
-											class="relative ml-3.5 flex h-[30px] items-center gap-2 rounded-sm px-2 text-[13px] font-medium text-tx-2 no-underline hover:bg-sf aria-[current=page]:bg-sf aria-[current=page]:font-bold"
+											class="relative ml-3.5 flex h-[30px] items-center gap-2 rounded-sm px-2 text-label font-medium text-tx-2 no-underline hover:bg-sf aria-[current=page]:bg-sf aria-[current=page]:font-bold"
 										>
 											<span
 												aria-hidden="true"
@@ -217,7 +218,7 @@
 												/><circle cx="6" cy="4.5" r="1.2" fill="currentColor" />
 											</svg>
 											<span class="flex-1">{label}</span>
-											<span class="font-mono text-[11px] text-mu">{jumlahRak[rak] ?? 0}</span>
+											<span class="font-mono text-seksi text-mu">{jumlahRak[rak] ?? 0}</span>
 										</a>
 									</li>
 								{/each}
@@ -231,7 +232,10 @@
 
 	{#if !ciut}
 		<MenuAkun />
-		<div class="ml-1.5 border-t-[1.5px] border-dashed border-perf-board pt-3"><PilihTema /></div>
+		<div class="ml-1.5 flex flex-col gap-2 border-t-[1.5px] border-dashed border-perf-board pt-3 kaca:border-solid kaca:border-ln">
+			<PilihTema />
+			<PilihGaya />
+		</div>
 	{:else}
 		<MenuAkun ringkas />
 	{/if}

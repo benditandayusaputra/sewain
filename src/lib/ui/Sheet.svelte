@@ -27,13 +27,13 @@
 	aria-labelledby={idJudul}
 	onclose={() => (buka = false)}
 	onclick={(e) => e.target === dlg && (buka = false)}
-	class="m-0 mt-auto max-h-[90dvh] w-full max-w-none rounded-t-xl border border-ln bg-sf p-0 text-tx backdrop:bg-tx/40 md:m-auto md:rounded-xl"
+	class="material-pop kilau m-0 mt-auto max-h-[90dvh] w-full max-w-none rounded-t-xl border border-ln bg-sf p-0 kaca:border-transparent kaca:bg-panel-2 text-tx backdrop:bg-tx/40 md:m-auto md:rounded-xl"
 	style="--lebar: {lebar}px"
 >
 	{#if buka}
 		<div class="flex flex-col gap-4 p-5 md:w-(--lebar) md:max-w-[calc(100vw-48px)]">
 			<div class="flex items-center gap-2">
-				<h2 id={idJudul} class="flex-1 text-lg font-extrabold tracking-[-0.02em]">{judul}</h2>
+				<h2 id={idJudul} class="flex-1 text-besar font-bold">{judul}</h2>
 				<button
 					type="button"
 					class="-mr-2 flex size-11 items-center justify-center rounded-md"

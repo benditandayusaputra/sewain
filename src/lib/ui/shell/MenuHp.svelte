@@ -3,6 +3,7 @@
 	import { sesi } from '$lib/stores/sesi.svelte';
 	import { toko } from '$lib/stores/toko.svelte';
 	import Ikon, { type NamaIkon } from '../Ikon.svelte';
+	import PilihGaya from '../PilihGaya.svelte';
 	import PilihTema from '../PilihTema.svelte';
 	import Sheet from '../Sheet.svelte';
 
@@ -49,7 +50,7 @@
 					<a
 						href={t.href}
 						onclick={() => (buka = false)}
-						class="flex h-12 items-center gap-2.5 rounded-md border border-ln px-3 text-[13px] font-semibold text-tx no-underline hover:bg-slot"
+						class="flex h-12 items-center gap-2.5 rounded-md border border-ln px-3 text-label font-semibold text-tx no-underline hover:bg-slot"
 					>
 						<Ikon nama={t.ikon} ukuran={18} />{t.label}
 					</a>
@@ -57,10 +58,13 @@
 			{/each}
 		</ul>
 	</nav>
-	<div class="rounded-md bg-bg p-2"><PilihTema ringkas={false} /></div>
+	<div class="flex flex-col gap-2 rounded-md bg-bg p-2 kaca:bg-slot">
+		<PilihTema ringkas={false} />
+		<PilihGaya />
+	</div>
 	<button
 		type="button"
-		class="flex h-11 items-center justify-center gap-2 rounded-md border border-late-line text-sm font-semibold text-late-ink"
+		class="flex h-11 items-center justify-center gap-2 rounded-md border border-late-line text-kecil font-semibold text-late-ink"
 		onclick={() => {
 			buka = false;
 			sesi.keluar();

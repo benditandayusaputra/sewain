@@ -66,10 +66,10 @@
 		>
 			<Ikon nama="kiri" ukuran={22} tebal={2} />
 		</button>
-		<h1 class="m-0 flex-1 text-lg font-extrabold tracking-[-0.02em] lg:text-2xl">
+		<h1 class="m-0 flex-1 text-h2">
 			Tiket <span class="font-mono">{page.params.nomor}</span>
 		</h1>
-		{#if status}<span class="rounded-tag border-[1.5px] px-2 py-0.5 text-xs font-bold {STATUS[status].kelas}">
+		{#if status}<span class="rounded-tag border-[1.5px] px-2 py-0.5 text-ket font-bold {STATUS[status].kelas}">
 				{STATUS[status].teks}
 			</span>{/if}
 	</header>
@@ -88,34 +88,34 @@
 				<div class="flex gap-3 p-3.5">
 					<Foto src={fotoTiket(t, d)} alt="" class="size-16 shrink-0 rounded-sm" sizes="64px" />
 					<div class="flex min-w-0 flex-1 flex-col gap-0.5">
-						<span class="text-base font-bold">{namaBarang(t, d)}</span>
-						<span class="font-mono text-xs text-mu">{kodeBarang(t, d)}</span>
-						<span class="text-[13px] text-mu">{pel?.nama} · <span class="font-mono">{pel?.wa}</span></span>
-						{#if status === 'telat'}<span class="text-[13px] font-bold text-late-ink">
+						<span class="text-sedang font-bold">{namaBarang(t, d)}</span>
+						<span class="font-mono text-ket text-mu">{kodeBarang(t, d)}</span>
+						<span class="text-label text-mu">{pel?.nama} · <span class="font-mono">{pel?.wa}</span></span>
+						{#if status === 'telat'}<span class="text-label font-bold text-late-ink">
 								Lewat {durasi(toko.sekarang - Date.parse(t.janjiBalik))}
 							</span>{/if}
 					</div>
 				</div>
 			{/snippet}
 			{#snippet bawah()}
-				<dl class="m-0 grid grid-cols-2 gap-x-4 gap-y-2 px-3.5 py-3 text-[13px] md:grid-cols-4">
+				<dl class="m-0 grid grid-cols-2 gap-x-4 gap-y-2 px-3.5 py-3 text-label md:grid-cols-4">
 					<div>
-						<dt class="text-xs text-mu">Ambil</dt>
+						<dt class="text-ket text-mu">Ambil</dt>
 						<dd class="m-0 font-mono">{tanggal(t.ambil)} {jam(t.ambil)}</dd>
 					</div>
 					<div>
-						<dt class="text-xs text-mu">Janji balik</dt>
+						<dt class="text-ket text-mu">Janji balik</dt>
 						<dd class="m-0 font-mono">{tanggal(t.janjiBalik)} {jam(t.janjiBalik)}</dd>
 					</div>
 					<div>
-						<dt class="text-xs text-mu">Lama sewa</dt>
+						<dt class="text-ket text-mu">Lama sewa</dt>
 						<dd class="m-0 font-mono">{hariSewa(t.ambil, t.janjiBalik)} hari</dd>
 					</div>
 					<div>
-						<dt class="text-xs text-mu">Jaminan</dt>
+						<dt class="text-ket text-mu">Jaminan</dt>
 						<dd class="m-0">
 							{t.jaminan.jenis} · {t.jaminan.atasNama}<span
-								class="block text-xs {t.jaminan.dikembalikanPada ? 'text-ok' : 'text-mu'}"
+								class="block text-ket {t.jaminan.dikembalikanPada ? 'text-ok' : 'text-mu'}"
 							>
 								{t.jaminan.dikembalikanPada ? 'sudah dikembalikan' : 'masih ditahan'}
 							</span>
@@ -154,18 +154,18 @@
 					{#each g.komponen as k (k.id)}
 						{@const keluar = t.kondisiKeluar?.komponen.find((c) => c.komponenId === k.id)?.jumlahAda}
 						{@const kembali = t.kondisiKembali?.komponen.find((c) => c.komponenId === k.id)?.jumlahAda}
-						<li class="flex min-h-10 items-center gap-3 border-t border-ln text-sm last:border-b">
+						<li class="flex min-h-10 items-center gap-3 border-t border-ln text-kecil last:border-b">
 							<span class="flex-1">
-								{k.nama}{#if g.unit && unitTiket(t, d).length > 1}<span class="text-xs text-mu">
+								{k.nama}{#if g.unit && unitTiket(t, d).length > 1}<span class="text-ket text-mu">
 										{` · ${g.unit.kode}`}
 									</span>{/if}
 							</span>
-							<span class="font-mono text-xs text-mu">×{k.jumlah}</span>
-							{#if keluar !== undefined}<span class="font-mono text-xs text-mu" title="Saat keluar">
+							<span class="font-mono text-ket text-mu">×{k.jumlah}</span>
+							{#if keluar !== undefined}<span class="font-mono text-ket text-mu" title="Saat keluar">
 									keluar {keluar}/{k.jumlah}
 								</span>{/if}
 							{#if kembali !== undefined}<span
-									class="font-mono text-xs {kembali < k.jumlah ? 'font-bold text-late-ink' : 'text-ok'}"
+									class="font-mono text-ket {kembali < k.jumlah ? 'font-bold text-late-ink' : 'text-ok'}"
 								>
 									kembali {kembali}/{k.jumlah}
 								</span>{/if}
@@ -185,7 +185,7 @@
 							class="aspect-[4/3] rounded-sm"
 							sizes="50vw"
 						/>
-						<figcaption class="font-mono text-[10px] text-mu">
+						<figcaption class="font-mono text-mikro text-mu">
 							KELUAR {tanggal(t.kondisiKeluar.dicatatPada).toUpperCase()}
 							{jam(t.kondisiKeluar.dicatatPada)}
 						</figcaption>
@@ -199,7 +199,7 @@
 							class="aspect-[4/3] rounded-sm"
 							sizes="50vw"
 						/>
-						<figcaption class="font-mono text-[10px] text-mu">
+						<figcaption class="font-mono text-mikro text-mu">
 							KEMBALI {tanggal(t.kondisiKembali.dicatatPada).toUpperCase()}
 							{jam(t.kondisiKembali.dicatatPada)}
 						</figcaption>
@@ -217,7 +217,7 @@
 			</div>
 			<Nota baris={t.tagihan} pembayaran={t.pembayaran} labelTotal={tg.sisa > 0 ? 'Sisa bayar' : 'Total'} />
 			{#if t.pembayaran.length}
-				<ul class="m-0 mt-2 flex list-none flex-col gap-0.5 p-0 text-xs text-mu">
+				<ul class="m-0 mt-2 flex list-none flex-col gap-0.5 p-0 text-ket text-mu">
 					{#each t.pembayaran as p, i (i)}<li>
 							Bayar <span class="font-mono">{p.jumlah.toLocaleString('id-ID')}</span> lewat {p.metode} · {tanggal(
 								p.pada
@@ -237,7 +237,7 @@
 </div>
 
 <Sheet bind:buka={konfirmasiBatal} judul="Batalkan tiket {t?.nomor}?">
-	<p class="m-0 text-sm text-tx-2">
+	<p class="m-0 text-kecil text-tx-2">
 		Unit akan kembali bisa disewa di tanggal itu. DP yang sudah masuk tetap tercatat di nota; kembalikan ke
 		penyewa secara langsung kalau perlu.
 	</p>

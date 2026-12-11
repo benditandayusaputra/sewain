@@ -158,8 +158,8 @@
 		>
 			<Ikon nama="kiri" ukuran={22} tebal={2} />
 		</a>
-		<h1 class="m-0 flex-1 text-lg font-extrabold tracking-[-0.02em] lg:text-2xl">Terima barang</h1>
-		<span class="pr-2 font-mono text-xs text-mu">{page.params.nomor}</span>
+		<h1 class="m-0 flex-1 text-h2">Terima barang</h1>
+		<span class="pr-2 font-mono text-ket text-mu">{page.params.nomor}</span>
 	</header>
 
 	{#if !t || !pel}
@@ -187,17 +187,17 @@
 		<div class="flex items-center gap-3 border-b-[1.5px] border-dashed border-ln pb-3">
 			<Foto src={fotoTiket(t, d)} alt="" class="size-14 shrink-0 rounded-sm" sizes="56px" />
 			<div class="flex min-w-0 flex-1 flex-col gap-0.5">
-				<span class="text-base font-bold">{namaBarang(t, d)} · {pel.nama}</span>
-				<span class="text-[13px] text-mu">
+				<span class="text-sedang font-bold">{namaBarang(t, d)} · {pel.nama}</span>
+				<span class="text-label text-mu">
 					Janji balik <span class="font-mono">{jam(t.janjiBalik)}</span>, datang
 					<span class="font-mono">{jam(kembali)}</span>
 				</span>
 				{#if telatInfo && telatInfo.telatMenit > d.toko.toleransiMenit}
-					<span class="text-[13px] font-bold text-late-ink">
+					<span class="text-label font-bold text-late-ink">
 						Lewat {durasi(kembali - Date.parse(t.janjiBalik))}
 					</span>
 				{:else}
-					<span class="text-[13px] font-semibold text-ok">Tepat waktu</span>
+					<span class="text-label font-semibold text-ok">Tepat waktu</span>
 				{/if}
 			</div>
 		</div>
@@ -225,11 +225,11 @@
 					tinggi={128}
 				/>
 			</div>
-			{#if t.kondisiKeluar?.catatan}<p class="m-0 text-xs text-mu">
+			{#if t.kondisiKeluar?.catatan}<p class="m-0 text-ket text-mu">
 					Catatan keluar: {t.kondisiKeluar.catatan}
 				</p>{/if}
 			<div class="flex flex-wrap items-center gap-2" data-field="rusak">
-				<span class="flex-1 text-[13px] font-semibold" id="tanya-rusak">
+				<span class="flex-1 text-label font-semibold" id="tanya-rusak">
 					Ada goresan atau kerusakan baru?
 				</span>
 				<div role="group" aria-labelledby="tanya-rusak" class="flex gap-2">
@@ -238,7 +238,7 @@
 						disabled={selesai}
 						aria-pressed={rusak === 'tidak'}
 						onclick={() => ((rusak = 'tidak'), (galat.rusak = null))}
-						class="h-9 rounded-sm border px-2.5 text-xs font-semibold {rusak === 'tidak'
+						class="h-9 rounded-sm border px-2.5 text-ket font-semibold {rusak === 'tidak'
 							? 'border-chip-on bg-chip-on text-chip-on-tx'
 							: 'border-ln'}"
 					>
@@ -249,14 +249,14 @@
 						disabled={selesai}
 						aria-pressed={rusak === 'ya'}
 						onclick={() => ((rusak = 'ya'), (galat.rusak = null))}
-						class="h-9 rounded-sm border px-2.5 text-xs font-bold {rusak === 'ya'
+						class="h-9 rounded-sm border px-2.5 text-ket font-bold {rusak === 'ya'
 							? 'border-chip-on bg-chip-on text-chip-on-tx'
 							: 'border-tx'}"
 					>
 						Catat rusak
 					</button>
 				</div>
-				{#if galat.rusak}<span class="w-full text-xs font-semibold text-err-ink" role="alert">
+				{#if galat.rusak}<span class="w-full text-ket font-semibold text-err-ink" role="alert">
 						{galat.rusak}
 					</span>{/if}
 			</div>
@@ -286,14 +286,14 @@
 
 		<section aria-labelledby="judul-lengkap" class="flex flex-col" data-field="komponen">
 			<div
-				class="flex items-center justify-between gap-2 pb-1 font-mono text-[11px] tracking-[0.06em] text-mu"
+				class="flex items-center justify-between gap-2 pb-1 font-mono text-seksi tracking-caps text-mu"
 			>
 				<h2 id="judul-lengkap" class="m-0 font-normal">KELENGKAPAN</h2>
 				<span class="flex items-center gap-2">
 					{#if !selesai && Object.values(cek).some((c) => c.status === 'belum')}
 						<button
 							type="button"
-							class="h-8 rounded-sm px-2 font-sans text-xs font-semibold tracking-normal text-link hover:underline"
+							class="h-8 rounded-sm px-2 font-sans text-ket font-semibold tracking-normal text-link hover:underline"
 							onclick={() => semuaKomponen.forEach((k) => cek[k.id].status === 'belum' && tandai(k, 'ada'))}
 						>
 							Sisanya ada
@@ -304,17 +304,17 @@
 					</span>
 				</span>
 			</div>
-			{#if galat.komponen}<p class="m-0 pb-1.5 text-xs font-semibold text-err-ink" role="alert">
+			{#if galat.komponen}<p class="m-0 pb-1.5 text-ket font-semibold text-err-ink" role="alert">
 					{galat.komponen}
 				</p>{/if}
 			{#each grup as g (g.label)}
-				{#if grup.length > 1}<div class="pt-2 pb-1 text-xs font-semibold text-mu">{g.label}</div>{/if}
+				{#if grup.length > 1}<div class="pt-2 pb-1 text-ket font-semibold text-mu">{g.label}</div>{/if}
 				<ul class="m-0 list-none p-0">
 					{#each g.komponen as k (k.id)}
 						{@const c = cek[k.id]}
 						<li
 							data-komponen={k.id}
-							class="flex min-h-11 items-center gap-3 border-t border-ln py-1 text-sm last:border-b {c.status ===
+							class="flex min-h-11 items-center gap-3 border-t border-ln py-1 text-kecil last:border-b {c.status ===
 							'kurang'
 								? 'text-late-ink'
 								: ''}"
@@ -329,7 +329,7 @@
 									class="flex flex-1 flex-col leading-tight {c.status === 'kurang' ? 'font-semibold' : ''}"
 								>
 									{k.nama}{k.jumlah > 1 && c.status !== 'kurang' ? ` ×${k.jumlah}` : ''}
-									{#if c.status === 'kurang'}<span class="text-xs font-medium">
+									{#if c.status === 'kurang'}<span class="text-ket font-medium">
 											{c.ada === 0 ? 'Tidak kembali' : `${k.jumlah - c.ada} tidak ada di tas`}, ganti {angka(
 												k.hargaGanti
 											)}/buah
@@ -349,7 +349,7 @@
 											<Ikon nama="kurang" ukuran={14} />
 										</button>
 										<span
-											class="rounded-[4px] border border-late-line px-1.5 py-0.5 font-mono text-[13px]"
+											class="rounded-[4px] border border-late-line px-1.5 py-0.5 font-mono text-label"
 											aria-label="{c.ada} dari {k.jumlah} ada"
 										>
 											{c.ada}/{k.jumlah}
@@ -365,13 +365,13 @@
 										</button>
 									</span>
 								{:else}
-									<span class="rounded-[4px] border border-late-line px-1.5 py-0.5 font-mono text-[13px]">
+									<span class="rounded-[4px] border border-late-line px-1.5 py-0.5 font-mono text-label">
 										{c.ada}/{k.jumlah}
 									</span>
 								{/if}
 								{#if !selesai}<button
 										type="button"
-										class="h-8 rounded-sm px-1.5 text-xs font-semibold text-link hover:underline"
+										class="h-8 rounded-sm px-1.5 text-ket font-semibold text-link hover:underline"
 										onclick={() => tandai(k, 'belum')}
 									>
 										Batal<span class="sr-only"> tandai kurang {k.nama}</span>
@@ -379,7 +379,7 @@
 							{:else if !selesai}
 								<button
 									type="button"
-									class="h-8 rounded-sm border border-ln px-2 text-xs font-semibold text-tx hover:bg-slot"
+									class="h-8 rounded-sm border border-ln px-2 text-ket font-semibold text-tx hover:bg-slot"
 									onclick={() => tandai(k, 'kurang')}
 								>
 									Kurang<span class="sr-only"> {k.nama}</span>
@@ -425,19 +425,19 @@
 					)}
 					target="_blank"
 					rel="noopener"
-					class="flex h-[52px] items-center gap-1.5 rounded-md border border-ln px-3.5 text-sm font-semibold text-tx no-underline hover:bg-slot"
+					class="flex h-[52px] items-center gap-1.5 rounded-md border border-ln px-3.5 text-kecil font-semibold text-tx no-underline hover:bg-slot"
 				>
 					<Ikon nama="wa" ukuran={18} />Kirim nota
 				</a>
 				{#if selesai}
 					<Button href="/hari-ini" class="flex-1">Kembali ke hari ini</Button>
 				{:else}
-					<Button class="flex-1 text-[15px]!" onclick={kirim}>
+					<Button class="flex-1 text-isi!" onclick={kirim}>
 						{tg.sisa > 0 ? `Selesai, tagih ${angka(tg.sisa)}` : 'Selesai, sudah lunas'}
 					</Button>
 				{/if}
 			</div>
-			<p class="m-0 text-center text-xs text-mu" aria-live="polite">
+			<p class="m-0 text-center text-ket text-mu" aria-live="polite">
 				{selesai
 					? `${t.jaminan.jenis} ${t.jaminan.atasNama} sudah dikembalikan.`
 					: `${t.jaminan.jenis} ${t.jaminan.atasNama} dikembalikan setelah lunas`}

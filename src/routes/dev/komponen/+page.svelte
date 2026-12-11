@@ -39,7 +39,7 @@
 	<header class="flex flex-wrap items-center justify-between gap-3">
 		<div>
 			<Logo />
-			<h1 class="m-0 mt-2 text-[28px] font-extrabold tracking-[-0.025em]">Komponen dasar</h1>
+			<h1 class="m-0 mt-2 text-h1">Komponen dasar</h1>
 		</div>
 		<div class="w-[280px] rounded-md bg-board p-1.5"><PilihTema ringkas={false} /></div>
 	</header>
@@ -91,8 +91,8 @@
 			<Chip aktif={chip} titik jumlah={4} onclick={() => (chip = !chip)}>Kamera</Chip>
 			<Chip titik jumlah={2}>Lensa</Chip>
 			<Stempel>Buka s.d. 21.00</Stempel><Stempel warna="ok" putar={-8} ukuran={11}>Lunas</Stempel>
-			<KodeUnit kode="CAM-02" /><Uang nilai={105000} class="text-lg font-semibold" />
-			<label class="flex items-center gap-2 text-sm"><Centang bind:checked={cek} />Baterai NP-FW50</label>
+			<KodeUnit kode="CAM-02" /><Uang nilai={105000} class="text-judul font-semibold" />
+			<label class="flex items-center gap-2 text-kecil"><Centang bind:checked={cek} />Baterai NP-FW50</label>
 		</div>
 		<div class="flex flex-wrap gap-2 text-tx">
 			{#each Object.keys(IKON) as n (n)}<span
@@ -109,7 +109,7 @@
 		<TiketCard telat>
 			{#snippet atas()}<div class="p-3">
 					<strong>Sony A6400 #2</strong>
-					<p class="m-0 text-[13px] font-bold text-late-ink">Lewat 2 jam 10 menit</p>
+					<p class="m-0 text-label font-bold text-late-ink">Lewat 2 jam 10 menit</p>
 				</div>{/snippet}
 			{#snippet bawah()}<div class="flex justify-end gap-2 p-3">
 					<Button ukuran="sedang" varian="sekunder">Chat WA</Button><Button ukuran="sedang">
@@ -159,6 +159,6 @@
 </main>
 
 <Sheet bind:buka={sheet} judul="Contoh sheet">
-	<p class="m-0 text-sm">Fokus tertahan di dalam dialog. Tekan Esc untuk menutup.</p>
+	<p class="m-0 text-kecil">Fokus tertahan di dalam dialog. Tekan Esc untuk menutup.</p>
 	{#snippet aksi()}<Button ukuran="sedang" onclick={() => (sheet = false)}>Tutup</Button>{/snippet}
 </Sheet>

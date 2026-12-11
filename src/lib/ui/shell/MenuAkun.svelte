@@ -32,8 +32,8 @@
 			<Ikon nama="pengaturan" ukuran={18} />
 		{:else}
 			<span class="flex min-w-0 flex-1 flex-col leading-[1.3]">
-				<span class="truncate text-[13px] font-bold">{t.nama}</span>
-				<span class="truncate text-[11px] text-mu">{t.area}</span>
+				<span class="truncate text-label font-bold">{t.nama}</span>
+				<span class="truncate text-seksi text-mu">{t.area}</span>
 			</span>
 			<span class="text-mu"><Ikon nama="atasBawah" ukuran={16} tebal={2} /></span>
 		{/if}
@@ -41,13 +41,13 @@
 
 	<Sheet bind:buka judul="Toko dan akun">
 		<div class="flex flex-col gap-1 rounded-md bg-bg p-3">
-			<span class="text-[15px] font-bold">{t.nama}</span>
-			<span class="text-[13px] text-mu">
+			<span class="text-isi font-bold">{t.nama}</span>
+			<span class="text-label text-mu">
 				{t.area} · buka <span class="font-mono">{t.jamBuka}-{t.jamTutup}</span>
 			</span>
-			<span class="text-[13px] text-mu">Masuk sebagai {sesi.akun?.nama} ({sesi.akun?.peran})</span>
+			<span class="text-label text-mu">Masuk sebagai {sesi.akun?.nama} ({sesi.akun?.peran})</span>
 		</div>
-		<p class="m-0 text-xs text-mu">
+		<p class="m-0 text-ket text-mu">
 			Sewain versi lomba mendukung satu toko per akun. Cabang lain bisa didaftarkan dengan akun terpisah.
 		</p>
 		<div class="flex flex-col gap-2">

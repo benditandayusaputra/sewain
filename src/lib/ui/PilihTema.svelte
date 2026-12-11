@@ -18,7 +18,7 @@
 			aria-pressed={aktif}
 			aria-label={ringkas && !aktif ? o.label : undefined}
 			onclick={() => tema.atur(o.p)}
-			class="flex h-[30px] items-center justify-center gap-1.5 rounded-sm text-xs font-semibold {aktif
+			class="flex h-[30px] items-center justify-center gap-1.5 rounded-sm text-ket font-semibold {aktif
 				? 'bg-sf text-tx'
 				: 'text-mu hover:text-tx'}"
 		>

@@ -37,10 +37,10 @@
 		<Logo ukuran={36} teks={24} />
 		<div class="flex flex-col gap-7">
 			<div>
-				<p class="m-0 max-w-[480px] text-[42px] leading-[1.1] font-extrabold tracking-[-0.03em]">
+				<p class="m-0 max-w-[480px] font-display text-display">
 					{judulBrand}
 				</p>
-				<p class="m-0 mt-3.5 max-w-[440px] text-base leading-normal text-mu">{teksBrand}</p>
+				<p class="m-0 mt-3.5 max-w-[440px] text-sedang leading-normal text-mu">{teksBrand}</p>
 			</div>
 			<Ilustrasi {jenis} label={labelIlustrasi} class="w-full max-w-[560px]" />
 		</div>

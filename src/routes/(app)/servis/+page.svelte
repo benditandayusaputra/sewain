@@ -83,12 +83,12 @@
 <div class="halaman">
 	<KepalaDesktop />
 	<header class="flex items-center gap-2">
-		<h1 class="m-0 flex-1 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">
+		<h1 class="m-0 flex-1 text-h1">
 			Servis &amp; perawatan
 		</h1>
 		<Button ukuran="sedang" onclick={bukaForm} disabled={!d.units.length}>+ Jadwalkan</Button>
 	</header>
-	<p class="m-0 -mt-2 text-[13px] text-mu">
+	<p class="m-0 -mt-2 text-label text-mu">
 		Unit yang sedang diservis keluar dari rak sementara dan tidak bisa disewa di tanggal itu.
 	</p>
 	{#if !daftar.length}
@@ -107,12 +107,12 @@
 						: 'border-ln opacity-70'}"
 				>
 					<span class="flex items-center gap-2">
-						{#if u}<KodeUnit kode={u.kode} />{/if}<span class="text-sm font-bold">
+						{#if u}<KodeUnit kode={u.kode} />{/if}<span class="text-kecil font-bold">
 							{u?.nama ?? 'Unit dihapus'}
 						</span>
 					</span>
-					<span class="text-sm">{s.catatan}</span>
-					<span class="text-xs text-mu">
+					<span class="text-kecil">{s.catatan}</span>
+					<span class="text-ket text-mu">
 						<span class="font-mono">{tanggal(s.mulai)}</span> sampai
 						<span class="font-mono">{s.selesai ? tanggal(s.selesai) : 'belum ditentukan'}</span>{s.biaya
 							? ` · ${rupiah(s.biaya)}`
@@ -123,7 +123,7 @@
 							Tandai selesai
 						</Button>
 					{:else if aktif(s)}
-						<span class="text-xs font-semibold text-pri-ink">Terjadwal</span>
+						<span class="text-ket font-semibold text-pri-ink">Terjadwal</span>
 					{/if}
 				</li>
 			{/each}
@@ -133,15 +133,15 @@
 
 <Sheet bind:buka judul="Jadwalkan servis">
 	<form id="form-servis" novalidate onsubmit={simpan} class="flex flex-col gap-3">
-		<label class="flex flex-col gap-1.5 text-[13px] font-semibold" data-field="unitId">
+		<label class="flex flex-col gap-1.5 text-label font-semibold" data-field="unitId">
 			Unit
 			<select
 				bind:value={unitId}
-				class="h-12 rounded-md border-[1.5px] border-ln-2 bg-sf px-3 text-sm font-medium"
+				class="h-12 rounded-md border-[1.5px] border-ln-2 bg-sf px-3 text-kecil font-medium"
 			>
 				{#each d.units as u (u.id)}<option value={u.id}>{u.kode} · {u.nama}</option>{/each}
 			</select>
-			{#if galat.unitId}<span class="text-xs text-err-ink">{galat.unitId}</span>{/if}
+			{#if galat.unitId}<span class="text-ket text-err-ink">{galat.unitId}</span>{/if}
 		</label>
 		<div class="grid grid-cols-2 gap-3">
 			<Field id="mulai" label="Mulai" type="date" bind:value={mulai} error={galat.mulai} />
@@ -164,7 +164,7 @@
 		/>
 		{#if galat.bentrok}<p
 				role="alert"
-				class="m-0 rounded-md bg-late-soft p-3 text-[13px] font-semibold text-late-ink"
+				class="m-0 rounded-md bg-late-soft p-3 text-label font-semibold text-late-ink"
 			>
 				{galat.bentrok}
 			</p>{/if}

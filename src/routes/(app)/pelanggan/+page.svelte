@@ -34,14 +34,14 @@
 
 <div class="halaman">
 	<KepalaDesktop />
-	<h1 class="m-0 text-2xl font-extrabold tracking-[-0.02em] lg:text-[28px]">Pelanggan</h1>
+	<h1 class="m-0 text-h1">Pelanggan</h1>
 	<label class="flex h-11 items-center rounded-md border-[1.5px] border-ln-2 bg-sf px-3 lg:max-w-[420px]">
 		<span class="sr-only">Cari nama atau nomor WA</span>
 		<input
 			bind:value={q}
 			type="search"
 			placeholder="Cari nama atau nomor WA"
-			class="min-w-0 flex-1 border-0 bg-transparent text-sm outline-none"
+			class="min-w-0 flex-1 border-0 bg-transparent text-kecil outline-none"
 		/>
 	</label>
 	{#if !daftar.length}
@@ -61,18 +61,18 @@
 						class="flex h-full flex-col gap-1 rounded-md border border-ln bg-sf px-3.5 py-3 text-tx no-underline hover:bg-slot"
 					>
 						<span class="flex items-baseline justify-between gap-2">
-							<span class="text-sm font-bold">{x.p.nama}</span><span class="font-mono text-xs text-mu">
+							<span class="text-kecil font-bold">{x.p.nama}</span><span class="font-mono text-ket text-mu">
 								{x.p.wa}
 							</span>
 						</span>
-						<span class="text-xs text-mu">
+						<span class="text-ket text-mu">
 							{x.sewa} kali sewa · <span class="font-mono">{rupiah(x.belanja)}</span>{#if x.telat}&nbsp;· <span
 									class="font-semibold text-late-ink"
 								>
 									{x.telat}× telat
 								</span>{/if}
 						</span>
-						{#if x.p.catatan}<span class="line-clamp-2 text-xs text-tx-2">{x.p.catatan}</span>{/if}
+						{#if x.p.catatan}<span class="line-clamp-2 text-ket text-tx-2">{x.p.catatan}</span>{/if}
 					</a>
 				</li>
 			{/each}

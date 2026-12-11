@@ -34,11 +34,11 @@
 
 <div class="halaman">
 	<KepalaHp>
-		{#snippet kiri()}<h1 class="m-0 text-2xl font-extrabold tracking-[-0.02em]">Jadwal</h1>{/snippet}
+		{#snippet kiri()}<h1 class="m-0 text-h1">Jadwal</h1>{/snippet}
 	</KepalaHp>
 	<KepalaDesktop />
-	<h1 class="m-0 hidden text-[28px] font-extrabold tracking-[-0.02em] lg:block">Jadwal per unit</h1>
-	<p class="m-0 -mt-2 text-[13px] text-mu">
+	<h1 class="m-0 hidden text-h1 lg:block">Jadwal per unit</h1>
+	<p class="m-0 -mt-2 text-label text-mu">
 		7 hari mulai hari ini. Tekan unit untuk melihat siapa yang memegangnya. <a
 			href="/kalender"
 			class="font-semibold text-link no-underline hover:underline"
@@ -48,7 +48,7 @@
 	</p>
 
 	<div
-		class="grid grid-cols-[1fr_repeat(7,28px)] items-end gap-x-1 font-mono text-[10px] text-mu"
+		class="grid grid-cols-[1fr_repeat(7,28px)] items-end gap-x-1 font-mono text-mikro text-mu"
 		aria-hidden="true"
 	>
 		<span></span>
@@ -75,7 +75,7 @@
 								class="grid min-h-12 w-full grid-cols-[1fr_repeat(7,28px)] items-center gap-x-1 py-1.5 text-left text-tx"
 							>
 								<span class="flex min-w-0 items-center gap-2">
-									<KodeUnit kode={r.kode} /><span class="truncate text-[13px] font-semibold">{r.nama}</span>
+									<KodeUnit kode={r.kode} /><span class="truncate text-label font-semibold">{r.nama}</span>
 								</span>
 								{#each sel as b, i (i)}
 									<span
@@ -92,7 +92,7 @@
 								</span>
 							</button>
 							{#if terbuka === r.id}
-								<ul class="m-0 mb-2 flex list-none flex-col gap-1 p-0 pl-2 text-[13px]">
+								<ul class="m-0 mb-2 flex list-none flex-col gap-1 p-0 pl-2 text-label">
 									{#each r.bar as b, j (j)}
 										<li>
 											<a
@@ -101,7 +101,7 @@
 											>
 												<span class="h-2.5 w-4 shrink-0 rounded-[2px] {WARNA[b.jenis]}"></span>
 												<span class="flex-1">{b.label} · {TEKS[b.jenis]}</span>
-												<span class="font-mono text-xs text-mu">
+												<span class="font-mono text-ket text-mu">
 													{tanggalSingkat(hari[b.dari])}{b.sampai > b.dari
 														? ` sampai ${tanggalSingkat(hari[b.sampai])}`
 														: ''}
@@ -120,7 +120,7 @@
 		{/if}
 	{/each}
 
-	<ul class="m-0 flex list-none flex-wrap gap-3.5 p-0 text-xs text-mu" aria-label="Keterangan warna">
+	<ul class="m-0 flex list-none flex-wrap gap-3.5 p-0 text-ket text-mu" aria-label="Keterangan warna">
 		<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-[2px] bg-rent"></span>Di luar</li>
 		<li class="flex items-center gap-1.5">
 			<span class="h-2 w-3.5 rounded-[2px] border-[1.5px] border-dashed border-book"></span>Dipesan

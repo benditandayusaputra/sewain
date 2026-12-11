@@ -52,7 +52,7 @@
 		>
 			<Ikon nama="kiri" ukuran={22} tebal={2} />
 		</button>
-		<h1 class="m-0 text-lg font-extrabold tracking-[-0.02em] lg:text-2xl">Cari</h1>
+		<h1 class="m-0 text-h2">Cari</h1>
 	</header>
 	<form role="search" onsubmit={(e) => e.preventDefault()}>
 		<label class="flex h-12 items-center gap-2 rounded-md border-[1.5px] border-ln-2 bg-sf px-3 text-mu">
@@ -63,7 +63,7 @@
 				type="search"
 				autofocus
 				placeholder="Sony, Dimas, SW-1207…"
-				class="min-w-0 flex-1 border-0 bg-transparent text-[15px] text-tx outline-none"
+				class="min-w-0 flex-1 border-0 bg-transparent text-isi text-tx outline-none"
 			/>
 		</label>
 	</form>
@@ -82,12 +82,12 @@
 				{@const s = statusTiket(t, toko.sekarang, d.toko.toleransiMenit)}
 				<a
 					href="/tiket/{t.nomor}"
-					class="flex min-h-12 items-center gap-3 border-t border-ln text-sm text-tx no-underline hover:bg-slot"
+					class="flex min-h-12 items-center gap-3 border-t border-ln text-kecil text-tx no-underline hover:bg-slot"
 				>
-					<span class="font-mono text-xs text-mu">{t.nomor}</span><span class="flex-1 truncate">
+					<span class="font-mono text-ket text-mu">{t.nomor}</span><span class="flex-1 truncate">
 						{namaBarang(t, d)} · {toko.nama(t.pelangganId)}
 					</span>
-					<span class="text-xs {s === 'telat' ? 'font-bold text-late-ink' : 'text-mu'}">
+					<span class="text-ket {s === 'telat' ? 'font-bold text-late-ink' : 'text-mu'}">
 						{s === 'telat' ? 'belum kembali' : s === 'di-luar' ? 'di luar' : s}
 					</span>
 				</a>
@@ -100,7 +100,7 @@
 			{#each hasil.barang as x (x.id)}
 				<a
 					href="/rak/{x.kode}"
-					class="flex min-h-12 items-center gap-3 border-t border-ln text-sm text-tx no-underline hover:bg-slot"
+					class="flex min-h-12 items-center gap-3 border-t border-ln text-kecil text-tx no-underline hover:bg-slot"
 				>
 					<KodeUnit kode={x.kode} /><span class="flex-1">{x.nama}</span>
 				</a>
@@ -113,9 +113,9 @@
 			{#each hasil.pelanggan as p (p.id)}
 				<a
 					href="/pelanggan/{p.id}"
-					class="flex min-h-12 items-center gap-3 border-t border-ln text-sm text-tx no-underline hover:bg-slot"
+					class="flex min-h-12 items-center gap-3 border-t border-ln text-kecil text-tx no-underline hover:bg-slot"
 				>
-					<span class="flex-1 font-semibold">{p.nama}</span><span class="font-mono text-xs text-mu">
+					<span class="flex-1 font-semibold">{p.nama}</span><span class="font-mono text-ket text-mu">
 						{p.wa}
 					</span>
 				</a>

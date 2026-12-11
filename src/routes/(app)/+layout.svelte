@@ -37,7 +37,7 @@
 		<div class="min-w-0 flex-1">
 			{#if toko.demo}
 				<p
-					class="m-0 flex justify-center bg-board py-1 font-mono text-[10px] tracking-[0.06em] text-mu uppercase"
+					class="m-0 flex justify-center bg-board py-1 font-mono text-mikro tracking-caps text-mu uppercase"
 				>
 					Data contoh · jam 18.55
 				</p>

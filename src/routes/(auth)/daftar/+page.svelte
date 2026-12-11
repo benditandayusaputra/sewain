@@ -200,13 +200,13 @@
 		</div>
 		<div class="flex items-end gap-3">
 			<div class="min-w-0 flex-1">
-				<div class="font-mono text-[11px] tracking-[0.08em] text-mu">
+				<div class="font-mono text-seksi tracking-caps text-mu">
 					LANGKAH {langkah} DARI 2 · {langkah === 1 ? 'DATA TOKO' : 'JAM BUKA & DENDA'}
 				</div>
 				<h1
 					bind:this={judul}
 					tabindex="-1"
-					class="m-0 mt-1 text-[26px] leading-[1.15] font-extrabold tracking-[-0.025em] outline-none lg:text-[30px]"
+					class="m-0 mt-1 text-h1 outline-none"
 				>
 					{langkah === 1 ? 'Daftarkan toko rentalmu' : 'Aturan sewa tokomu'}
 				</h1>
@@ -239,13 +239,13 @@
 				data-field="kategori"
 				aria-describedby={galat.kategori ? 'kategori-err' : undefined}
 			>
-				<legend class="pb-1.5 text-[13px] font-semibold">Yang kamu sewakan</legend>
+				<legend class="pb-1.5 text-label font-semibold">Yang kamu sewakan</legend>
 				<div class="flex flex-wrap gap-1.5" id="kategori" tabindex="-1">
 					{#each KATEGORI as k (k.k)}
 						<Chip aktif={kategori.includes(k.k)} onclick={() => togelKategori(k.k)}>{k.label}</Chip>
 					{/each}
 				</div>
-				{#if galat.kategori}<span id="kategori-err" class="text-xs font-semibold text-err-ink">
+				{#if galat.kategori}<span id="kategori-err" class="text-ket font-semibold text-err-ink">
 						{galat.kategori}
 					</span>{/if}
 			</fieldset>
@@ -283,7 +283,7 @@
 				onblur={() => sandi && blur('sandi')()}
 			/>
 			<div data-field="setuju" class="flex flex-col gap-1">
-				<label class="flex items-start gap-2.5 text-[13px] leading-[1.4] text-mu">
+				<label class="flex items-start gap-2.5 text-label leading-[1.4] text-mu">
 					<Centang
 						id="setuju"
 						bind:checked={setuju}
@@ -291,7 +291,7 @@
 					/>
 					Saya setuju dengan syarat layanan dan kebijakan privasi Sewain.
 				</label>
-				{#if galat.setuju}<span id="setuju-err" class="pl-7 text-xs font-semibold text-err-ink">
+				{#if galat.setuju}<span id="setuju-err" class="pl-7 text-ket font-semibold text-err-ink">
 						{galat.setuju}
 					</span>{/if}
 			</div>
@@ -341,13 +341,13 @@
 					onblur={blur('toleransi')}
 				/>
 			</div>
-			<p class="m-0 text-xs text-mu">
+			<p class="m-0 text-ket text-mu">
 				Telat lewat toleransi didenda per jam penuh. Telat lebih dari 12 jam dihitung 1 hari sewa tambahan.
 			</p>
 
 			<fieldset class="m-0 flex flex-col gap-2.5 rounded-lg border border-ln bg-sf p-3.5">
-				<legend class="px-1 text-[13px] font-semibold">Unit pertama (boleh dilewati)</legend>
-				<label class="flex items-center gap-2.5 text-[13px]">
+				<legend class="px-1 text-label font-semibold">Unit pertama (boleh dilewati)</legend>
+				<label class="flex items-center gap-2.5 text-label">
 					<Centang bind:checked={tambahUnit} />Tambahkan satu unit sekarang
 				</label>
 				{#if tambahUnit}
@@ -394,7 +394,7 @@
 		</form>
 	{/if}
 
-	<p class="m-0 mt-auto text-center text-sm text-mu lg:mt-0 lg:text-left">
+	<p class="m-0 mt-auto text-center text-kecil text-mu lg:mt-0 lg:text-left">
 		Sudah punya akun? <a href="/masuk" class="font-bold text-link no-underline hover:underline">Masuk</a>
 	</p>
 </AuthShell>

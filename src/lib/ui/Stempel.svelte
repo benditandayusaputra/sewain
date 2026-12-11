@@ -26,7 +26,7 @@
 
 <span
 	bind:this={el}
-	class="inline-block rounded-xs border-[1.5px] px-1.5 py-0.5 font-mono font-semibold tracking-[0.1em] whitespace-nowrap uppercase {GAYA[
+	class="inline-block rounded-xs border-[1.5px] px-1.5 py-0.5 font-mono font-semibold tracking-caps whitespace-nowrap uppercase {GAYA[
 		warna
 	]} {kelas}"
 	style="font-size: {ukuran}px; transform: rotate({putar}deg)"

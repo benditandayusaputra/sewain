@@ -22,11 +22,11 @@
 	aria-describedby={error ? `${nama}-err` : undefined}
 	data-field={nama}
 >
-	<legend class="pb-1.5 text-[13px] font-semibold {sembunyikanLegend ? 'sr-only' : ''}">{legend}</legend>
+	<legend class="pb-1.5 text-label font-semibold {sembunyikanLegend ? 'sr-only' : ''}">{legend}</legend>
 	<div class="flex flex-wrap gap-1.5">
 		{#each pilihan as p (p.nilai)}
 			<label
-				class="relative inline-flex h-9 cursor-pointer items-center rounded-tag pr-3 pl-2.5 text-[13px] font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pri {value ===
+				class="relative inline-flex h-9 cursor-pointer items-center rounded-tag pr-3 pl-2.5 text-label font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pri {value ===
 				p.nilai
 					? 'border border-chip-on bg-chip-on text-chip-on-tx'
 					: 'border border-ln-2 text-tx hover:bg-slot'}"
@@ -36,5 +36,5 @@
 			</label>
 		{/each}
 	</div>
-	{#if error}<span id="{nama}-err" class="text-xs font-semibold text-err-ink" data-galat>{error}</span>{/if}
+	{#if error}<span id="{nama}-err" class="text-ket font-semibold text-err-ink" data-galat>{error}</span>{/if}
 </fieldset>

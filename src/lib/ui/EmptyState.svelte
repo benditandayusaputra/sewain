@@ -18,7 +18,7 @@
 	<span class="flex size-11 items-center justify-center rounded-full bg-slot text-mu">
 		<Ikon nama={ikon} />
 	</span>
-	<p class="m-0 text-[15px] font-bold">{judul}</p>
-	{#if teks}<p class="m-0 max-w-[36ch] text-[13px] text-mu">{teks}</p>{/if}
+	<p class="m-0 text-isi font-bold">{judul}</p>
+	{#if teks}<p class="m-0 max-w-[36ch] text-label text-mu">{teks}</p>{/if}
 	{#if aksi}<div class="mt-1 flex flex-wrap justify-center gap-2">{@render aksi()}</div>{/if}
 </div>

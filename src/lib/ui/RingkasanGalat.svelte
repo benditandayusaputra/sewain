@@ -14,7 +14,7 @@
 		bind:this={el}
 		tabindex="-1"
 		role="alert"
-		class="flex flex-col gap-1.5 rounded-md border border-late-line bg-late-soft p-3 text-[13px] text-late-ink outline-none"
+		class="flex flex-col gap-1.5 rounded-md border border-late-line bg-late-soft p-3 text-label text-late-ink outline-none"
 	>
 		<p class="m-0 flex items-center gap-1.5 font-bold">
 			<Ikon nama="seru" ukuran={16} tebal={2.2} />Periksa {daftar.length} isian di bawah:

@@ -61,7 +61,7 @@
 		{:else if src}
 			<Foto {src} alt={label} lazy={false} class="size-full" sizes="50vw" />
 		{:else}
-			<div class="flex size-full flex-col items-center justify-center gap-1 bg-slot text-[11px] text-mu">
+			<div class="flex size-full flex-col items-center justify-center gap-1 bg-slot text-seksi text-mu">
 				<Ikon nama="kamera" />Belum ada foto
 			</div>
 		{/if}
@@ -70,7 +70,7 @@
 				class="absolute size-2.5 {s} {aksen ? 'border-pri' : 'border-book'}"
 			></span>{/each}
 		<span
-			class="absolute top-2.5 left-3 rounded-[3px] bg-sf/80 px-1 font-mono text-[10px] {aksen
+			class="absolute top-2.5 left-3 rounded-[3px] bg-sf/80 px-1 font-mono text-mikro {aksen
 				? 'text-pri-ink'
 				: 'text-mu'}"
 		>
@@ -80,7 +80,7 @@
 	{#if bisaUnggah}
 		<div class="flex flex-wrap gap-1.5">
 			<label
-				class="flex h-9 cursor-pointer items-center gap-1.5 rounded-sm border border-ln px-2.5 text-xs font-semibold hover:bg-slot has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pri"
+				class="flex h-9 cursor-pointer items-center gap-1.5 rounded-sm border border-ln px-2.5 text-ket font-semibold hover:bg-slot has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-pri"
 			>
 				<Ikon nama="kamera" ukuran={15} />{src ? 'Ambil ulang' : 'Ambil foto'}
 				<input
@@ -97,7 +97,7 @@
 			{#if contoh && src !== contoh}
 				<button
 					type="button"
-					class="h-9 rounded-sm px-2 text-xs font-semibold text-link hover:underline"
+					class="h-9 rounded-sm px-2 text-ket font-semibold text-link hover:underline"
 					onclick={() => (src = contoh)}
 				>
 					Pakai foto contoh
@@ -105,7 +105,7 @@
 			{/if}
 		</div>
 	{/if}
-	{#if error || galatLokal}<span id="{id}-err" class="text-xs font-semibold text-err-ink">
+	{#if error || galatLokal}<span id="{id}-err" class="text-ket font-semibold text-err-ink">
 			{galatLokal ?? error}
 		</span>{/if}
 </figure>

@@ -15,11 +15,18 @@
 		<meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)" />
 		<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)" />
 		<script>
-			// Pasang tema sebelum render pertama supaya tidak berkedip.
-			try {
-				var t = localStorage.getItem('sewain:tema');
-				if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-			} catch (e) {}
+			// Pasang mode dan gaya sebelum render pertama supaya tidak berkedip.
+			(function (r) {
+				try {
+					var t = localStorage.getItem('sewain:tema');
+					if (t === 'light' || t === 'dark') r.dataset.theme = t;
+					var g = localStorage.getItem('sewain:gaya');
+					if (g === 'studio' || g === 'kaca' || g === 'kontras') r.dataset.gaya = g;
+				} catch (e) {}
+				// Efek lensa kaca butuh filter SVG di backdrop-filter, yang hanya didukung Chromium.
+				var b = navigator.userAgentData && navigator.userAgentData.brands;
+				if (b && b.some(function (x) { return x.brand === 'Chromium'; })) r.classList.add('lensa');
+			})(document.documentElement);
 		</script>
 		%sveltekit.head%
 	</head>

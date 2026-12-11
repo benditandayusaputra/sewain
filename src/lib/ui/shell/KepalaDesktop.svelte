@@ -23,7 +23,7 @@
 <svelte:window onkeydown={pintasan} />
 
 <div class="hidden flex-wrap items-center justify-between gap-3 lg:flex">
-	<span class="font-mono text-xs tracking-[0.04em] text-mu uppercase">{tanggalPanjang(toko.sekarang)}</span>
+	<span class="font-mono text-ket tracking-caps text-mu uppercase">{tanggalPanjang(toko.sekarang)}</span>
 	<div class="flex flex-wrap gap-2.5">
 		<form role="search" onsubmit={cari}>
 			<label
@@ -36,10 +36,10 @@
 					bind:value={q}
 					type="search"
 					placeholder="Cari barang, penyewa, SW-…"
-					class="w-[200px] border-0 bg-transparent text-[13px] font-medium text-tx outline-none placeholder:text-mu"
+					class="w-[200px] border-0 bg-transparent text-label font-medium text-tx outline-none placeholder:text-mu"
 				/>
 				<kbd
-					class="rounded-[4px] border border-ln px-1.5 font-mono text-[11px]"
+					class="rounded-[4px] border border-ln px-1.5 font-mono text-seksi"
 					aria-label="Pintasan: garis miring"
 				>
 					/
@@ -48,7 +48,7 @@
 		</form>
 		<a
 			href="/barang"
-			class="flex h-[38px] items-center rounded-sm bg-pri-btn px-4 text-sm font-bold text-on-pri no-underline"
+			class="flex h-[38px] items-center rounded-sm bg-pri-btn px-4 text-kecil font-bold text-on-pri no-underline"
 		>
 			+ Tiket sewa
 		</a>

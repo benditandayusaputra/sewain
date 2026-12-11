@@ -45,11 +45,11 @@
 	<KepalaDesktop />
 
 	<div>
-		<div class="font-mono text-[11px] tracking-[0.06em] text-mu uppercase lg:hidden">
+		<div class="label-seksi lg:hidden">
 			{tanggalPanjang(toko.sekarang, false)}
 		</div>
 		<h1
-			class="m-0 mt-1 text-[25px] leading-tight font-bold tracking-[-0.02em] lg:mt-0 lg:text-[30px] lg:leading-[1.2] lg:tracking-[-0.025em]"
+			class="m-0 mt-1 text-h1 lg:mt-0"
 			aria-live="polite"
 		>
 			{k.awal}{#if k.sorot}<span class="relative inline-block text-late-ink">
@@ -60,10 +60,8 @@
 					></span>
 				</span>{/if}{k.akhir}
 		</h1>
-		<p class="m-0 mt-1.5 hidden text-sm text-mu lg:block">
-			Minggu ini rak terpakai {pakai.ini}%, {banding}{banding === 'sama seperti'
-				? ' minggu lalu'
-				: ' minggu lalu'}.
+		<p class="m-0 mt-1.5 hidden text-kecil text-mu lg:block">
+			Minggu ini rak terpakai {pakai.ini}%, {banding} minggu lalu.
 		</p>
 	</div>
 
@@ -80,7 +78,7 @@
 			aria-label="Tiket hari ini"
 			class="flex w-full min-w-0 flex-col gap-2.5 lg:w-auto lg:flex-[1_1_290px]"
 		>
-			<h2 class="m-0 hidden text-base font-bold lg:block">Tiket hari ini</h2>
+			<h2 class="m-0 hidden text-sedang font-bold lg:block">Tiket hari ini</h2>
 			{#if muat.aktif}
 				<span class="sr-only">Memuat…</span>
 				<div class="flex flex-col gap-[18px]">

@@ -1,76 +1,103 @@
 /*
-  Sewain design tokens
-  Sumber: kanvas Claude Design "Sewain - Desain Final".
-  Tema default ikut sistem. Paksa tema dengan <html data-theme="light|dark">.
+  Sewain design tokens v2
+  Dua sumbu tema:
+  - mode  : <html data-theme="light|dark">, tanpa atribut = ikut sistem (lewat color-scheme).
+  - gaya  : <html data-gaya="studio|kaca|kontras">, tanpa atribut = Meja (bawaan).
+  Setiap warna ditulis light-dark(terang, gelap) sehingga satu blok per gaya cukup.
+  Uji kontras otomatis: src/lib/tema-kontras.test.ts membaca file ini.
 */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
+/* ───────────── Gaya: Meja (bawaan) · kertas hangat, papan, tinta ───────────── */
+:root,
+[data-gaya-mini="meja"] {
   /* Permukaan */
-  --bg: #F6F5F2;          /* latar halaman */
-  --sf: #FFFFFF;          /* kartu, tiket, field */
-  --board: #ECE7DC;       /* sidebar desktop, panel brand */
-  --slot: #ECE9E2;        /* placeholder foto */
-  --slot-2: #E1DCD1;
+  --bg: light-dark(#F6F5F2, #0E0F11);
+  --sf: light-dark(#FFFFFF, #17191C);
+  --sf-2: light-dark(#FBFAF8, #1B1D21);   /* permukaan bertingkat: header tabel, baris aktif */
+  --board: light-dark(#ECE7DC, #16181B);  /* sidebar desktop, panel brand */
+  --slot: light-dark(#ECE9E2, #1F2226);   /* placeholder foto */
+  --slot-2: light-dark(#E1DCD1, #2A2D32);
 
   /* Garis */
-  --ln: #E2DFD8;          /* border utama */
-  --ln-2: #CFCAC0;        /* border field, chip idle */
-  --ln-soft: #ECE9E3;     /* garis grid kalender */
-  --perf: #DDD8CE;        /* garis sobekan tiket (HP) */
-  --perf-board: #C9C2B3;  /* garis sobekan di board */
-  --string: #B5AE9F;      /* tali label gantung */
-  --rail: #8C8577;
+  --ln: light-dark(#E2DFD8, #2B2E33);
+  --ln-2: light-dark(#989389, #63676D);   /* border field dan chip: ≥ 3:1 terhadap --sf */
+  --ln-soft: light-dark(#ECE9E3, #202327);
+  --perf: light-dark(#DDD8CE, #33363B);
+  --perf-board: light-dark(#C9C2B3, #3A3D43);
+  --string: light-dark(#B5AE9F, #4A4E55);
+  --rail: light-dark(#8C8577, #6B6E73);
 
   /* Teks */
-  --tx: #1B1A18;
-  --tx-2: #3B3934;
-  --mu: #5E5B55;          /* teks sekunder, lolos AA di --bg */
+  --tx: light-dark(#1B1A18, #EDECE9);
+  --tx-2: light-dark(#3B3934, #C9CACC);
+  --mu: light-dark(#5E5B55, #A3A5A8);
 
-  /* Aksen oranye: hanya untuk aksi utama dan penanda "hari ini" */
-  --pri: #EA580C;         /* ikon, garis, titik, bar progres */
-  --pri-btn: #C2410C;     /* latar tombol utama (kontras AA dengan putih) */
-  --on-pri: #FFFFFF;
-  --pri-ink: #9A3412;     /* teks oranye di atas putih */
-  --link: #C2410C;
-  --stamp: #C2410C;       /* stempel miring */
-  --nav-tag: #FFE9D8;     /* label aktif navigasi bawah */
-  --today: rgba(234, 88, 12, 0.06);
+  /* Aksen: hanya untuk aksi utama dan penanda "hari ini" */
+  --pri: light-dark(#EA580C, #FF8A3D);
+  --pri-btn: light-dark(#C2410C, #FF8A3D);
+  --on-pri: light-dark(#FFFFFF, #1F0E03);
+  --pri-ink: light-dark(#9A3412, #FFB27F);
+  --link: light-dark(#B83D0B, #FFB27F);
+  --stamp: light-dark(#C2410C, #FF8A3D);
+  --nav-tag: light-dark(#FFE9D8, #3A2617);
+  --today: light-dark(rgba(234, 88, 12, 0.06), rgba(255, 138, 61, 0.07));
+  --fokus: light-dark(#C2410C, #FF8A3D);
 
-  /* Status */
-  --late: #B91C1C;        /* telat / belum kembali: merah, bukan oranye */
-  --on-late: #FFFFFF;
-  --late-ink: #A11B1B;
-  --late-line: #EBB4B4;
-  --late-soft: #FDE4E4;
-  --rent: #3A3833;        /* bar "di luar" (sedang disewa) */
-  --on-rent: #FFFFFF;
-  --book: #8C8980;        /* garis putus "dipesan" */
-  --hatch: repeating-linear-gradient(135deg, #9E9B92 0 4px, #E4E1DA 4px 8px); /* paket tertahan */
-  --ok: #15803D;          /* lengkap, lunas */
-  --err: #B91C1C;         /* border field error */
-  --err-ink: #A11B1B;     /* teks pesan error */
+  /* Status: telat dan error selalu merah */
+  --late: light-dark(#B91C1C, #F97066);
+  --on-late: light-dark(#FFFFFF, #1A0706);
+  --late-ink: light-dark(#A11B1B, #FCA19B);
+  --late-line: light-dark(#EBB4B4, #5C2A2A);
+  --late-soft: light-dark(#FDE4E4, #2A1517);
+  --rent: light-dark(#3A3833, #B8BABD);
+  --on-rent: light-dark(#FFFFFF, #0E0F11);
+  --book: light-dark(#8C8980, #6B6E73);
+  --hatch-a: light-dark(#9E9B92, #5A5E65);
+  --hatch-b: light-dark(#E4E1DA, #24272B);
+  --ok: light-dark(#15803D, #4ADE80);
+  --ok-soft: light-dark(#E3F4E8, #12261A);
+  --err: light-dark(#B91C1C, #F97066);
+  --err-ink: light-dark(#A11B1B, #FCA19B);
 
-  /* Chip / tag aktif */
-  --chip-on: #1B1A18;
-  --chip-on-tx: #FFFFFF;
+  --chip-on: light-dark(#1B1A18, #EDECE9);
+  --chip-on-tx: light-dark(#FFFFFF, #0E0F11);
+  --tip-bg: light-dark(#1B1A18, #EDECE9);
+  --tip-tx: light-dark(#FFFFFF, #0E0F11);
 
-  /* Tooltip */
-  --tip-bg: #1B1A18;
-  --tip-tx: #FFFFFF;
+  /* Material lapisan navigasi (sidebar, navigasi bawah, header, menu, sheet, toast) */
+  --latar: none;                       /* wallpaper di belakang aplikasi */
+  --panel: var(--board);               /* sidebar dan navigasi */
+  --panel-2: var(--sf);                /* menu, sheet, toast */
+  --kaca-filter: none;
+  --kaca-tepi: 0 0 0 0 transparent;    /* sorot tepi (inset) */
+  --kaca-bayang: 0 0 0 0 transparent;  /* bayangan melayang */
+  --kaca-kilau: transparent;           /* gradien kilau tepi */
+  --lekuk: 0px;                        /* jarak panel melayang dari tepi layar */
 
   /* Tipografi */
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-merek: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif; /* wordmark, sama di semua gaya */
+  --display-stretch: 100%;
+  --display-opsz: auto;
+  --berat-judul: 800;
 
   /* Sudut */
-  --r-xs: 3px;            /* stempel, kode unit */
-  --r-sm: 6px;            /* tombol kecil, bar kalender */
-  --r-md: 8px;            /* tombol, field */
-  --r-lg: 10px;           /* kartu, tiket */
-  --r-xl: 12px;           /* panel ilustrasi */
-  --r-tag: 3px 10px 10px 3px; /* chip berbentuk label gantung */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 10px;
+  --r-xl: 12px;
+  --r-tag: 3px 10px 10px 3px;
+  --r-btn: 8px;
+  --r-panel: 0px;
 
   /* Ukuran sentuh */
   --tap: 44px;
@@ -78,30 +105,195 @@
   --btn-h: 52px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --bg: #0E0F11; --sf: #17191C; --board: #16181B; --slot: #1F2226; --slot-2: #2A2D32;
-    --ln: #2B2E33; --ln-2: #3A3D43; --ln-soft: #202327; --perf: #33363B; --perf-board: #3A3D43; --string: #4A4E55; --rail: #6B6E73;
-    --tx: #EDECE9; --tx-2: #C9CACC; --mu: #A3A5A8;
-    --pri: #FF8A3D; --pri-btn: #FF8A3D; --on-pri: #1F0E03; --pri-ink: #FFB27F; --link: #FFB27F; --stamp: #FF8A3D; --nav-tag: #3A2617; --today: rgba(255, 138, 61, 0.07);
-    --late: #F97066; --on-late: #1A0706; --late-ink: #FCA19B; --late-line: #5C2A2A; --late-soft: #2A1517;
-    --rent: #B8BABD; --on-rent: #0E0F11; --book: #6B6E73; --hatch: repeating-linear-gradient(135deg, #5A5E65 0 4px, #24272B 4px 8px);
-    --ok: #4ADE80; --err: #F97066; --err-ink: #FCA19B;
-    --chip-on: #EDECE9; --chip-on-tx: #0E0F11;
-    --tip-bg: #EDECE9; --tip-tx: #0E0F11;
-  }
+/* ───────────── Gaya: Studio · grafit dingin, kuning sinyal, sudut tegas ───────────── */
+:root[data-gaya="studio"],
+[data-gaya-mini="studio"] {
+  --bg: light-dark(#F1F2F4, #0B0C0E);
+  --sf: light-dark(#FFFFFF, #141619);
+  --sf-2: light-dark(#F7F8F9, #181A1E);
+  --board: light-dark(#E4E6EA, #101215);
+  --slot: light-dark(#E8EAEE, #1C1F23);
+  --slot-2: light-dark(#DADDE3, #262A30);
+  --ln: light-dark(#DADDE2, #23262B);
+  --ln-2: light-dark(#8E949D, #61656E);
+  --ln-soft: light-dark(#E8EAED, #1A1D21);
+  --perf: light-dark(#D2D6DC, #2C3036);
+  --perf-board: light-dark(#BCC1C9, #343840);
+  --string: light-dark(#A3A9B3, #474C55);
+  --rail: light-dark(#7A818C, #6A707A);
+  --tx: light-dark(#111318, #ECEEF1);
+  --tx-2: light-dark(#2D3139, #C5C9CF);
+  --mu: light-dark(#555B66, #9CA2AC);
+  --pri: light-dark(#A16207, #FACC15);
+  --pri-btn: light-dark(#FACC15, #FACC15);
+  --on-pri: light-dark(#1A1500, #1A1500);
+  --pri-ink: light-dark(#854D0E, #FDE68A);
+  --link: light-dark(#7C4A0C, #FDE68A);
+  --stamp: light-dark(#A16207, #FACC15);
+  --nav-tag: light-dark(#FEF3C7, #3A3110);
+  --today: light-dark(rgba(250, 204, 21, 0.13), rgba(250, 204, 21, 0.07));
+  --fokus: light-dark(#111318, #FACC15);
+  --late: light-dark(#C0261F, #FF7A70);
+  --on-late: light-dark(#FFFFFF, #1A0706);
+  --late-ink: light-dark(#A4201A, #FFA59E);
+  --late-line: light-dark(#EDB5B2, #5A2725);
+  --late-soft: light-dark(#FCE5E4, #281314);
+  --rent: light-dark(#2D3139, #B6BBC3);
+  --on-rent: light-dark(#FFFFFF, #0B0C0E);
+  --book: light-dark(#868C96, #666C76);
+  --hatch-a: light-dark(#9AA0AA, #575C64);
+  --hatch-b: light-dark(#E2E5E9, #22252A);
+  --ok: light-dark(#147A3A, #4ADE80);
+  --ok-soft: light-dark(#E1F3E7, #10241A);
+  --err: light-dark(#C0261F, #FF7A70);
+  --err-ink: light-dark(#A4201A, #FFA59E);
+  --chip-on: light-dark(#111318, #ECEEF1);
+  --chip-on-tx: light-dark(#FFFFFF, #0B0C0E);
+  --tip-bg: light-dark(#111318, #ECEEF1);
+  --tip-tx: light-dark(#FFFFFF, #0B0C0E);
+
+  --font-display: "Instrument Sans Variable", system-ui, sans-serif;
+  --display-stretch: 82%;
+  --berat-judul: 700;
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --r-tag: 2px 8px 8px 2px;
+  --r-btn: 6px;
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0E0F11; --sf: #17191C; --board: #16181B; --slot: #1F2226; --slot-2: #2A2D32;
-  --ln: #2B2E33; --ln-2: #3A3D43; --ln-soft: #202327; --perf: #33363B; --perf-board: #3A3D43; --string: #4A4E55; --rail: #6B6E73;
-  --tx: #EDECE9; --tx-2: #C9CACC; --mu: #A3A5A8;
-  --pri: #FF8A3D; --pri-btn: #FF8A3D; --on-pri: #1F0E03; --pri-ink: #FFB27F; --link: #FFB27F; --stamp: #FF8A3D; --nav-tag: #3A2617; --today: rgba(255, 138, 61, 0.07);
-  --late: #F97066; --on-late: #1A0706; --late-ink: #FCA19B; --late-line: #5C2A2A; --late-soft: #2A1517;
-  --rent: #B8BABD; --on-rent: #0E0F11; --book: #6B6E73; --hatch: repeating-linear-gradient(135deg, #5A5E65 0 4px, #24272B 4px 8px);
-  --ok: #4ADE80; --err: #F97066; --err-ink: #FCA19B;
-  --chip-on: #EDECE9; --chip-on-tx: #0E0F11;
-  --tip-bg: #EDECE9; --tip-tx: #0E0F11;
+/* ───────────── Gaya: Kaca · material kaca cair ala macOS 26 ───────────── */
+:root[data-gaya="kaca"],
+[data-gaya-mini="kaca"] {
+  --bg: light-dark(#EEF0F4, #0B0D12);
+  --sf: light-dark(rgba(255, 255, 255, 0.78), rgba(36, 37, 42, 0.72));
+  --sf-2: light-dark(rgba(255, 255, 255, 0.6), rgba(48, 49, 55, 0.6));
+  --board: light-dark(rgba(255, 255, 255, 0.5), rgba(30, 31, 36, 0.55));
+  --slot: light-dark(rgba(120, 120, 128, 0.12), rgba(120, 120, 128, 0.22));
+  --slot-2: light-dark(rgba(120, 120, 128, 0.2), rgba(120, 120, 128, 0.32));
+  --ln: light-dark(rgba(60, 60, 67, 0.13), rgba(235, 235, 245, 0.12));
+  --ln-2: light-dark(rgba(60, 60, 67, 0.58), rgba(235, 235, 245, 0.4));
+  --ln-soft: light-dark(rgba(60, 60, 67, 0.08), rgba(235, 235, 245, 0.07));
+  --perf: light-dark(rgba(60, 60, 67, 0.2), rgba(235, 235, 245, 0.18));
+  --perf-board: light-dark(rgba(60, 60, 67, 0.24), rgba(235, 235, 245, 0.2));
+  --string: light-dark(rgba(60, 60, 67, 0.3), rgba(235, 235, 245, 0.26));
+  --rail: light-dark(rgba(60, 60, 67, 0.5), rgba(235, 235, 245, 0.42));
+  --tx: light-dark(#1D1D1F, #F5F5F7);
+  --tx-2: light-dark(#3A3A3E, #D6D6DB);
+  --mu: light-dark(#56565C, #A8A8AF);
+  --pri: light-dark(#E2620A, #FF9F0A);
+  --pri-btn: light-dark(#C94A0A, #FF9F0A);
+  --on-pri: light-dark(#FFFFFF, #1F0E03);
+  --pri-ink: light-dark(#A53A06, #FFC069);
+  --link: light-dark(#A53A06, #FFC069);
+  --stamp: light-dark(#C94A0A, #FF9F0A);
+  --nav-tag: light-dark(rgba(255, 149, 0, 0.18), rgba(255, 159, 10, 0.22));
+  --today: light-dark(rgba(255, 149, 0, 0.08), rgba(255, 159, 10, 0.08));
+  --fokus: light-dark(#C94A0A, #FF9F0A);
+  --late: light-dark(#D70015, #FF6961);
+  --on-late: light-dark(#FFFFFF, #1A0706);
+  --late-ink: light-dark(#B0000F, #FF9B95);
+  --late-line: light-dark(rgba(215, 0, 21, 0.3), rgba(255, 105, 97, 0.36));
+  --late-soft: light-dark(rgba(255, 59, 48, 0.1), rgba(255, 69, 58, 0.16));
+  --rent: light-dark(#3A3A3E, #C7C7CC);
+  --on-rent: light-dark(#FFFFFF, #0B0D12);
+  --book: light-dark(#8E8E93, #7C7C82);
+  --hatch-a: light-dark(rgba(60, 60, 67, 0.4), rgba(235, 235, 245, 0.32));
+  --hatch-b: light-dark(rgba(255, 255, 255, 0.4), rgba(0, 0, 0, 0.2));
+  --ok: light-dark(#1E7B34, #32D74B);
+  --ok-soft: light-dark(rgba(52, 199, 89, 0.14), rgba(48, 209, 88, 0.16));
+  --err: light-dark(#D70015, #FF6961);
+  --err-ink: light-dark(#B0000F, #FF9B95);
+  --chip-on: light-dark(#1D1D1F, #F5F5F7);
+  --chip-on-tx: light-dark(#FFFFFF, #0B0D12);
+  --tip-bg: light-dark(rgba(29, 29, 31, 0.92), rgba(245, 245, 247, 0.94));
+  --tip-tx: light-dark(#FFFFFF, #0B0D12);
+
+  /* Wallpaper buatan sendiri: tiga cahaya lembut di atas dasar netral */
+  --latar:
+    radial-gradient(60% 50% at 12% 8%, light-dark(rgba(255, 166, 102, 0.55), rgba(255, 122, 40, 0.3)), transparent 70%),
+    radial-gradient(55% 55% at 92% 18%, light-dark(rgba(120, 178, 255, 0.5), rgba(48, 98, 210, 0.36)), transparent 72%),
+    radial-gradient(70% 55% at 55% 100%, light-dark(rgba(132, 214, 190, 0.45), rgba(22, 140, 128, 0.28)), transparent 72%),
+    radial-gradient(40% 35% at 30% 60%, light-dark(rgba(255, 214, 170, 0.35), rgba(120, 60, 30, 0.18)), transparent 70%);
+  --panel: light-dark(rgba(250, 250, 252, 0.42), rgba(40, 40, 46, 0.42));
+  --panel-2: light-dark(rgba(252, 252, 254, 0.62), rgba(44, 44, 50, 0.6));
+  --kaca-filter: blur(22px) saturate(185%);
+  --kaca-tepi:
+    inset 0 1px 0 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.22)),
+    inset 0 -1px 0 0 light-dark(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.06)),
+    inset 0 0 0 1px light-dark(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08));
+  --kaca-bayang:
+    0 1px 2px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.3)),
+    0 10px 36px -6px light-dark(rgba(20, 24, 40, 0.18), rgba(0, 0, 0, 0.55));
+  --kaca-kilau: linear-gradient(
+    135deg,
+    light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4)) 0%,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0) 68%,
+    light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.18)) 100%
+  );
+  --lekuk: 10px;
+
+  /* Font sistem Apple bila ada (tidak dibundel), selain itu Instrument Sans */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Instrument Sans Variable", system-ui, sans-serif;
+  --berat-judul: 700;
+  --r-xs: 5px;
+  --r-sm: 9px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-tag: 999px;
+  --r-btn: 999px;
+  --r-panel: 26px;
+}
+
+/* ───────────── Gaya: Kontras · teks utama AAA, garis tegas, tanpa transparansi ───────────── */
+:root[data-gaya="kontras"],
+[data-gaya-mini="kontras"] {
+  --bg: light-dark(#FFFFFF, #000000);
+  --sf: light-dark(#FFFFFF, #0A0A0A);
+  --sf-2: light-dark(#F4F4F4, #141414);
+  --board: light-dark(#F0F0F0, #101010);
+  --slot: light-dark(#E6E6E6, #1E1E1E);
+  --slot-2: light-dark(#D4D4D4, #2C2C2C);
+  --ln: light-dark(#767676, #8A8A8A);
+  --ln-2: light-dark(#1A1A1A, #E6E6E6);
+  --ln-soft: light-dark(#BDBDBD, #3D3D3D);
+  --perf: light-dark(#767676, #8A8A8A);
+  --perf-board: light-dark(#5C5C5C, #9E9E9E);
+  --string: light-dark(#5C5C5C, #9E9E9E);
+  --rail: light-dark(#1A1A1A, #E6E6E6);
+  --tx: light-dark(#000000, #FFFFFF);
+  --tx-2: light-dark(#111111, #F0F0F0);
+  --mu: light-dark(#333333, #D0D0D0);
+  --pri: light-dark(#A33600, #FFB000);
+  --pri-btn: light-dark(#A33600, #FFB000);
+  --on-pri: light-dark(#FFFFFF, #000000);
+  --pri-ink: light-dark(#7A2800, #FFC94D);
+  --link: light-dark(#7A2800, #FFC94D);
+  --stamp: light-dark(#A33600, #FFB000);
+  --nav-tag: light-dark(#FFE0CC, #3D2A00);
+  --today: light-dark(rgba(163, 54, 0, 0.1), rgba(255, 176, 0, 0.12));
+  --fokus: light-dark(#000000, #FFFFFF);
+  --late: light-dark(#B00000, #FF6B6B);
+  --on-late: light-dark(#FFFFFF, #000000);
+  --late-ink: light-dark(#8F0000, #FF9C9C);
+  --late-line: light-dark(#B00000, #FF6B6B);
+  --late-soft: light-dark(#FFE5E5, #2A0000);
+  --rent: light-dark(#000000, #FFFFFF);
+  --on-rent: light-dark(#FFFFFF, #000000);
+  --book: light-dark(#444444, #BBBBBB);
+  --hatch-a: light-dark(#444444, #BBBBBB);
+  --hatch-b: light-dark(#FFFFFF, #000000);
+  --ok: light-dark(#006B1F, #5CFF8A);
+  --ok-soft: light-dark(#DDF5E3, #002A0D);
+  --err: light-dark(#B00000, #FF6B6B);
+  --err-ink: light-dark(#8F0000, #FF9C9C);
+  --chip-on: light-dark(#000000, #FFFFFF);
+  --chip-on-tx: light-dark(#FFFFFF, #000000);
+  --tip-bg: light-dark(#000000, #FFFFFF);
+  --tip-tx: light-dark(#FFFFFF, #000000);
 }

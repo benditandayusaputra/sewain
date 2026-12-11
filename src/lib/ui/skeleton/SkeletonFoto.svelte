@@ -7,5 +7,5 @@
 	{#each ['top-2 left-2 border-t-2 border-l-2', 'top-2 right-2 border-t-2 border-r-2', 'bottom-2 left-2 border-b-2 border-l-2', 'right-2 bottom-2 border-r-2 border-b-2'] as s (s)}
 		<span aria-hidden="true" class="absolute size-2.5 border-book {s}"></span>
 	{/each}
-	{#if teks}<span class="relative z-1 text-xs font-semibold text-mu">{teks}</span>{/if}
+	{#if teks}<span class="relative z-1 text-ket font-semibold text-mu">{teks}</span>{/if}
 </div>

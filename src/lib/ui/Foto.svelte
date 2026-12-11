@@ -64,7 +64,7 @@
 	{:else if status === 'gagal'}
 		<div
 			use:fadeMasuk
-			class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[11px] text-mu"
+			class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-seksi text-mu"
 		>
 			<Ikon nama="kamera" ukuran={20} />
 			<span>Foto belum ada</span>

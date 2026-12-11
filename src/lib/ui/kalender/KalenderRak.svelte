@@ -143,7 +143,7 @@
 			>
 				<Ikon nama="kiri" ukuran={16} tebal={2} />
 			</button>
-			<h2 class="m-0 text-sm font-bold" aria-live="polite">
+			<h2 class="m-0 text-kecil font-bold" aria-live="polite">
 				{rentangTanggal(awalHari(hariAwal) + 43_200_000, awalHari(hariAwal + jumlah - 1) + 43_200_000)}
 			</h2>
 			<button
@@ -158,13 +158,13 @@
 				<button
 					type="button"
 					onclick={keHariIni}
-					class="ml-1 h-[34px] rounded-sm px-2 text-xs font-semibold text-link hover:underline"
+					class="ml-1 h-[34px] rounded-sm px-2 text-ket font-semibold text-link hover:underline"
 				>
 					Hari ini
 				</button>
 			{/if}
 		</div>
-		<ul class="m-0 flex list-none flex-wrap gap-3.5 p-0 text-xs text-mu" aria-label="Keterangan warna">
+		<ul class="m-0 flex list-none flex-wrap gap-3.5 p-0 text-ket text-mu" aria-label="Keterangan warna">
 			<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-[2px] bg-rent"></span>Di luar</li>
 			<li class="flex items-center gap-1.5">
 				<span class="h-2 w-3.5 rounded-[2px] border-[1.5px] border-dashed border-book"></span>Dipesan
@@ -190,7 +190,7 @@
 				></div>
 			{/if}
 			<div
-				class="grid h-[34px] grid-cols-[200px_1fr] items-center font-mono text-[11px] text-mu"
+				class="grid h-[34px] grid-cols-[200px_1fr] items-center font-mono text-seksi text-mu"
 				aria-hidden="true"
 			>
 				<span></span>
@@ -207,7 +207,7 @@
 
 			{#each grup as [rak, daftar] (rak)}
 				<div
-					class="flex h-7 items-end border-b border-ln pb-1 font-mono text-[10px] tracking-[0.08em] text-mu uppercase"
+					class="flex h-7 items-end border-b border-ln pb-1 font-mono text-mikro tracking-caps text-mu uppercase"
 				>
 					{RAK_LABEL[rak] ?? rak}
 				</div>
@@ -216,8 +216,8 @@
 						<div class="flex min-w-0 items-center gap-2">
 							<KodeUnit kode={r.kode} />
 							<div class="flex min-w-0 flex-col">
-								<span class="truncate text-[13px] font-semibold">{r.nama}</span>
-								<span class="flex items-center gap-1.5 font-mono text-[10px] text-mu">
+								<span class="truncate text-label font-semibold">{r.nama}</span>
+								<span class="flex items-center gap-1.5 font-mono text-mikro text-mu">
 									{ribu(r.tarifHarian)}
 									{#if r.jenis === 'unit'}
 										<span
@@ -254,7 +254,7 @@
 									onblur={() => (tip = null)}
 									onclick={() => buka(b)}
 									use:tumbuh={!!b.tiket && baru.has(b.tiket.id)}
-									class="group absolute top-3 bottom-3 flex min-w-7 items-center overflow-hidden rounded-[3px] px-1.5 text-[11px] font-semibold whitespace-nowrap hover:brightness-110 {gayaBar[
+									class="group absolute top-3 bottom-3 flex min-w-7 items-center overflow-hidden rounded-[3px] px-1.5 text-seksi font-semibold whitespace-nowrap hover:brightness-110 {gayaBar[
 										b.jenis
 									]}"
 									style="left: calc({(b.dari / jumlah) * 100}% + 1px); width: calc({((b.sampai - b.dari + 1) /
@@ -273,7 +273,7 @@
 	{#if tip}
 		<div
 			aria-hidden="true"
-			class="pointer-events-none fixed z-40 max-w-[280px] -translate-x-1/2 -translate-y-full rounded-sm bg-tip-bg px-2 py-1 text-[11px] font-semibold text-tip-tx"
+			class="pointer-events-none fixed z-40 max-w-[280px] -translate-x-1/2 -translate-y-full rounded-sm bg-tip-bg px-2 py-1 text-seksi font-semibold text-tip-tx"
 			style="left: {tip.x}px; top: {tip.y - 6}px"
 		>
 			{tip.teks}
