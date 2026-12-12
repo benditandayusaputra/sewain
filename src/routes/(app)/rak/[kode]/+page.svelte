@@ -33,7 +33,7 @@
 
 <svelte:head><title>{judul} · Sewain</title></svelte:head>
 
-<div class="halaman max-w-[720px]! lg:mx-0!">
+<div class="halaman max-w-[720px]! lg:mx-0! {!baru && x ? 'lg:max-w-none!' : ''}">
 	<header class="flex items-center gap-2">
 		<a
 			href="/rak"
@@ -44,33 +44,35 @@
 		</a>
 		<h1 class="m-0 flex-1 text-h2">{judul}</h1>
 	</header>
-	{#if !baru && x}
-		<section aria-label="Model 3D" class="flex flex-col gap-2.5">
-			<Penampil3D
-				{benda}
-				mode={mode3d}
-				kode={x.kode}
-				foto={x.foto[0]}
-				label="Model 3D {x.nama}{mode3d === 'isi' ? ', semua komponen dijajarkan di meja' : ''}"
-				class="h-[300px] md:h-[380px]"
-			/>
-			<div class="flex items-center justify-between gap-3">
-				<p class="m-0 text-ket text-mu">
-					{mode3d === 'isi' ? ` barang yang harus kembali lengkap` : 'Bentuk barang, tanpa merek'}
-				</p>
-				<SakelarMode3D bind:mode={mode3d} />
-			</div>
-		</section>
-	{/if}
-	{#if baru}
-		<FormBarang jenis={jenisBaru} />
-	{:else if unit}
-		<FormBarang jenis="unit" {unit} />
-	{:else if paket}
-		<FormBarang jenis="paket" {paket} />
-	{:else}
-		<EmptyState judul="Barang tidak ditemukan" teks="Kode {kode} tidak ada di rak toko ini.">
-			{#snippet aksi()}<Button ukuran="sedang" href="/rak">Ke daftar barang</Button>{/snippet}
-		</EmptyState>
-	{/if}
+	<div class="flex flex-col gap-[18px] {!baru && x ? 'lg:grid lg:grid-cols-2 lg:items-start lg:gap-8' : ''}">
+		{#if !baru && x}
+			<section aria-label="Model 3D" class="flex flex-col gap-2.5 lg:sticky lg:top-6">
+				<Penampil3D
+					{benda}
+					mode={mode3d}
+					kode={x.kode}
+					foto={x.foto[0]}
+					label="Model 3D {x.nama}{mode3d === 'isi' ? ', semua komponen dijajarkan di meja' : ''}"
+					class="h-[300px] md:h-[380px] lg:h-[480px]"
+				/>
+				<div class="flex items-center justify-between gap-3">
+					<p class="m-0 text-ket text-mu">
+						{mode3d === 'isi' ? ` barang yang harus kembali lengkap` : 'Bentuk barang, tanpa merek'}
+					</p>
+					<SakelarMode3D bind:mode={mode3d} />
+				</div>
+			</section>
+		{/if}
+		{#if baru}
+			<FormBarang jenis={jenisBaru} />
+		{:else if unit}
+			<FormBarang jenis="unit" {unit} />
+		{:else if paket}
+			<FormBarang jenis="paket" {paket} />
+		{:else}
+			<EmptyState judul="Barang tidak ditemukan" teks="Kode {kode} tidak ada di rak toko ini.">
+				{#snippet aksi()}<Button ukuran="sedang" href="/rak">Ke daftar barang</Button>{/snippet}
+			</EmptyState>
+		{/if}
+	</div>
 </div>
