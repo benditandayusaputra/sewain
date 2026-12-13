@@ -83,71 +83,76 @@
 
 <svelte:head><title>Pengaturan · Sewain</title></svelte:head>
 
-<div class="halaman max-w-[720px]! lg:mx-0!">
+<div class="halaman max-w-[720px]! lg:mx-0! lg:max-w-none!">
 	<KepalaDesktop />
 	<h1 class="m-0 text-h1">Pengaturan</h1>
 
 	{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
-	<form novalidate onsubmit={simpan} class="flex flex-col gap-3">
-		<h2 class="label-seksi m-0 font-normal">Profil toko</h2>
-		<Field id="nama" label="Nama toko" bind:value={nama} error={galat.nama} />
-		<div class="grid gap-3 md:grid-cols-2">
-			<Field id="area" label="Area" bind:value={area} placeholder="Kemanggisan, Jakarta Barat" />
-			<Field id="wa" label="Nomor WA toko" type="tel" mono bind:value={wa} error={galat.wa} />
-		</div>
-		<h2 class="label-seksi m-0 pt-2 font-normal">Jam buka dan denda</h2>
-		<div class="grid grid-cols-2 gap-3 md:grid-cols-4">
-			<Field id="jamBuka" label="Jam buka" mono bind:value={jamBuka} error={galat.jamBuka} />
-			<Field id="jamTutup" label="Jam tutup" mono bind:value={jamTutup} error={galat.jamTutup} />
-			<Field
-				id="denda"
-				label="Denda per jam (Rp)"
-				mono
-				inputmode="numeric"
-				bind:value={denda}
-				error={galat.denda}
-			/>
-			<Field
-				id="toleransi"
-				label="Toleransi (menit)"
-				mono
-				inputmode="numeric"
-				bind:value={toleransi}
-				error={galat.toleransi}
-			/>
-		</div>
-		<p class="m-0 text-ket text-mu">
-			Telat lebih dari 12 jam otomatis dihitung 1 hari sewa tambahan per 24 jam.
-		</p>
-		<Button type="submit" class="self-start">Simpan pengaturan</Button>
-	</form>
+	<div class="flex flex-col gap-[18px] lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
+		<form novalidate onsubmit={simpan} class="flex flex-col gap-3">
+			<h2 class="label-seksi m-0 font-normal">Profil toko</h2>
+			<Field id="nama" label="Nama toko" bind:value={nama} error={galat.nama} />
+			<div class="grid gap-3 md:grid-cols-2">
+				<Field id="area" label="Area" bind:value={area} placeholder="Kemanggisan, Jakarta Barat" />
+				<Field id="wa" label="Nomor WA toko" type="tel" mono bind:value={wa} error={galat.wa} />
+			</div>
+			<h2 class="label-seksi m-0 pt-2 font-normal">Jam buka dan denda</h2>
+			<div class="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4">
+				<Field id="jamBuka" label="Jam buka" mono bind:value={jamBuka} error={galat.jamBuka} />
+				<Field id="jamTutup" label="Jam tutup" mono bind:value={jamTutup} error={galat.jamTutup} />
+				<Field
+					id="denda"
+					label="Denda per jam (Rp)"
+					mono
+					inputmode="numeric"
+					bind:value={denda}
+					error={galat.denda}
+				/>
+				<Field
+					id="toleransi"
+					label="Toleransi (menit)"
+					mono
+					inputmode="numeric"
+					bind:value={toleransi}
+					error={galat.toleransi}
+				/>
+			</div>
+			<p class="m-0 text-ket text-mu">
+				Telat lebih dari 12 jam otomatis dihitung 1 hari sewa tambahan per 24 jam.
+			</p>
+			<Button type="submit" class="self-start">Simpan pengaturan</Button>
+		</form>
 
-	<section aria-labelledby="judul-tema" class="flex flex-col gap-2">
-		<h2 id="judul-tema" class="label-seksi m-0 font-normal">Tampilan</h2>
-		<p class="m-0 text-label font-semibold">Terang atau gelap</p>
-		<div class="max-w-[360px] rounded-md bg-board p-1.5"><PilihTema ringkas={false} /></div>
-		<p class="m-0 mt-2 text-label font-semibold">Gaya</p>
-		<PilihGaya varian="kartu" />
-		<p class="m-0 text-ket text-mu">
-			Gaya Kaca otomatis jadi padat bila sistem meminta transparansi dikurangi.
-		</p>
-	</section>
+		<div class="flex flex-col gap-[18px]">
+			<section aria-labelledby="judul-tema" class="flex flex-col gap-2">
+				<h2 id="judul-tema" class="label-seksi m-0 font-normal">Tampilan</h2>
+				<p class="m-0 text-label font-semibold">Terang atau gelap</p>
+				<div class="max-w-[360px] rounded-md bg-board p-1.5"><PilihTema ringkas={false} /></div>
+				<p class="m-0 mt-2 text-label font-semibold">Gaya</p>
+				<PilihGaya varian="kartu" />
+				<p class="m-0 text-ket text-mu">
+					Gaya Kaca otomatis jadi padat bila sistem meminta transparansi dikurangi.
+				</p>
+			</section>
 
-	<section aria-labelledby="judul-akun" class="flex flex-col gap-2">
-		<h2 id="judul-akun" class="label-seksi m-0 font-normal">Akun</h2>
-		<p class="m-0 text-kecil">Masuk sebagai <strong>{sesi.akun?.nama}</strong> ({sesi.akun?.login}).</p>
-		<div class="flex flex-wrap gap-2">
-			{#if toko.demo}<Button varian="sekunder" ukuran="sedang" onclick={() => (konfirmasiReset = true)}>
-					Reset data contoh
-				</Button>{/if}
-			<Button varian="bahaya" ukuran="sedang" onclick={() => (konfirmasiKeluar = true)}>Keluar</Button>
-			<Button varian="teks" ukuran="sedang" href="/tentang">Tentang dan kredit foto</Button>
+			<section aria-labelledby="judul-akun" class="flex flex-col gap-2">
+				<h2 id="judul-akun" class="label-seksi m-0 font-normal">Akun</h2>
+				<p class="m-0 text-kecil">Masuk sebagai <strong>{sesi.akun?.nama}</strong> ({sesi.akun?.login}).</p>
+				<div class="flex flex-wrap gap-2">
+					{#if toko.demo}<Button varian="sekunder" ukuran="sedang" onclick={() => (konfirmasiReset = true)}>
+							Reset data contoh
+						</Button>{/if}
+					<Button varian="bahaya" ukuran="sedang" onclick={() => (konfirmasiKeluar = true)}>Keluar</Button>
+					<Button varian="teks" ukuran="sedang" href="/tentang">Tentang dan kredit foto</Button>
+				</div>
+				<p class="m-0 text-ket text-mu">
+					Semua data tersimpan di browser ini saja (localStorage). Akun dan kata sandi hanya simulasi untuk
+					demo.
+				</p>
+			</section>
 		</div>
-		<p class="m-0 text-ket text-mu">
-			Semua data tersimpan di browser ini saja (localStorage). Akun dan kata sandi hanya simulasi untuk demo.
-		</p>
-	</section>
+	</div>
 </div>
 
 <Sheet bind:buka={konfirmasiReset} judul="Reset data contoh?">

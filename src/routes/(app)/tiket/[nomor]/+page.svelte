@@ -86,7 +86,7 @@
 		</EmptyState>
 	{:else}
 		<div
-			class="flex flex-col gap-[18px] lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-8"
+			class="flex flex-col gap-[18px] lg:grid lg:grid-cols-2 lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
 		>
 			<div class="flex flex-col gap-[18px]">
 				<TiketCard telat={status === 'telat'}>

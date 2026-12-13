@@ -176,186 +176,195 @@
 
 {#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
 
-<form novalidate onsubmit={simpan} class="flex flex-col gap-4">
-	<div class="grid gap-3 md:grid-cols-[1fr_140px]">
-		<Field
-			id="nama"
-			label={j0 === 'unit' ? 'Nama unit' : 'Nama paket'}
-			bind:value={nama}
-			error={galat.nama}
-			placeholder={j0 === 'unit' ? 'Sony A6400 #3' : 'Paket Vlog'}
-		/>
-		<Field
-			id="kode"
-			label="Kode"
-			mono
-			bind:value={kode}
-			error={galat.kode}
-			oninput={() => (kode = kode.toUpperCase())}
-		/>
-	</div>
-	{#if j0 === 'unit'}
-		<Field
-			id="namaPendek"
-			label="Nama ringkas (boleh kosong)"
-			bind:value={namaPendek}
-			bantuan="Dipakai di baris jadwal, misalnya A6400 #3."
-		/>
-		<PilihanRadio
-			nama="rak"
-			legend="Rak"
-			bind:value={rak}
-			pilihan={[
-				{ nilai: 'kamera', label: 'Kamera' },
-				{ nilai: 'lensa', label: 'Lensa' },
-				{ nilai: 'audio-gimbal', label: 'Audio & gimbal' }
-			]}
-		/>
-	{/if}
-	<div class="grid grid-cols-2 gap-3">
-		<Field
-			id="tarif"
-			label="Tarif per hari (Rp)"
-			mono
-			inputmode="numeric"
-			bind:value={tarif}
-			error={galat.tarif}
-			placeholder="85000"
-		/>
-		{#if j0 === 'unit'}<Field
-				id="hargaBeli"
-				label="Harga beli (Rp)"
-				mono
-				inputmode="numeric"
-				bind:value={hargaBeli}
-				error={galat.hargaBeli}
-				placeholder="9800000"
-			/>{/if}
-	</div>
-	{#if j0 === 'unit'}
-		<div class="grid grid-cols-2 gap-3">
-			<Field id="tanggalBeli" label="Tanggal beli" type="date" bind:value={tanggalBeli} />
-			<div data-field="status">
-				<PilihanRadio
-					nama="status"
-					legend="Status"
-					bind:value={status}
-					error={galat.status}
-					pilihan={[
-						{ nilai: 'aktif', label: 'Aktif' },
-						{ nilai: 'servis', label: 'Servis' },
-						{ nilai: 'nonaktif', label: 'Nonaktif' }
-					]}
+<!-- Wadah lebar (Unit baru di desktop): data barang di kiri, komponen dan foto di kanan. -->
+<form novalidate onsubmit={simpan} class="@container">
+	<div class="grid items-start gap-4 @4xl:grid-cols-2 @4xl:gap-8">
+		<div class="flex flex-col gap-4">
+			<div class="grid gap-3 md:grid-cols-[1fr_140px]">
+				<Field
+					id="nama"
+					label={j0 === 'unit' ? 'Nama unit' : 'Nama paket'}
+					bind:value={nama}
+					error={galat.nama}
+					placeholder={j0 === 'unit' ? 'Sony A6400 #3' : 'Paket Vlog'}
+				/>
+				<Field
+					id="kode"
+					label="Kode"
+					mono
+					bind:value={kode}
+					error={galat.kode}
+					oninput={() => (kode = kode.toUpperCase())}
 				/>
 			</div>
-		</div>
-	{:else}
-		<fieldset class="m-0 flex flex-col gap-1.5 border-0 p-0" data-field="anggota">
-			<legend class="pb-1.5 text-label font-semibold">Isi paket (unit)</legend>
-			<div class="grid gap-1.5 md:grid-cols-2">
-				{#each d.units.filter((u) => u.status !== 'nonaktif') as u (u.id)}
-					<label class="flex min-h-11 items-center gap-2.5 rounded-md border border-ln bg-sf px-3 text-kecil">
-						<Centang
-							checked={anggota.includes(u.id)}
-							onchange={(e) =>
-								(anggota = (e.currentTarget as HTMLInputElement).checked
-									? [...anggota, u.id]
-									: anggota.filter((x) => x !== u.id))}
+			{#if j0 === 'unit'}
+				<Field
+					id="namaPendek"
+					label="Nama ringkas (boleh kosong)"
+					bind:value={namaPendek}
+					bantuan="Dipakai di baris jadwal, misalnya A6400 #3."
+				/>
+				<PilihanRadio
+					nama="rak"
+					legend="Rak"
+					bind:value={rak}
+					pilihan={[
+						{ nilai: 'kamera', label: 'Kamera' },
+						{ nilai: 'lensa', label: 'Lensa' },
+						{ nilai: 'audio-gimbal', label: 'Audio & gimbal' }
+					]}
+				/>
+			{/if}
+			<div class="grid grid-cols-2 gap-3">
+				<Field
+					id="tarif"
+					label="Tarif per hari (Rp)"
+					mono
+					inputmode="numeric"
+					bind:value={tarif}
+					error={galat.tarif}
+					placeholder="85000"
+				/>
+				{#if j0 === 'unit'}<Field
+						id="hargaBeli"
+						label="Harga beli (Rp)"
+						mono
+						inputmode="numeric"
+						bind:value={hargaBeli}
+						error={galat.hargaBeli}
+						placeholder="9800000"
+					/>{/if}
+			</div>
+			{#if j0 === 'unit'}
+				<div class="grid gap-3 @md:grid-cols-2">
+					<Field id="tanggalBeli" label="Tanggal beli" type="date" bind:value={tanggalBeli} />
+					<div data-field="status">
+						<PilihanRadio
+							nama="status"
+							legend="Status"
+							bind:value={status}
+							error={galat.status}
+							pilihan={[
+								{ nilai: 'aktif', label: 'Aktif' },
+								{ nilai: 'servis', label: 'Servis' },
+								{ nilai: 'nonaktif', label: 'Nonaktif' }
+							]}
 						/>
-						<span class="font-mono text-ket text-mu">{u.kode}</span>{u.nama}
-					</label>
-				{/each}
-			</div>
-			{#if galat.anggota}<span class="text-ket font-semibold text-err-ink">{galat.anggota}</span>{/if}
-		</fieldset>
-	{/if}
-
-	<fieldset class="m-0 flex flex-col gap-2 border-0 p-0" data-field="komponen">
-		<legend class="pb-1.5 text-label font-semibold">
-			{j0 === 'unit' ? 'Komponen' : 'Isi tambahan (bukan unit)'}
-		</legend>
-		<p class="m-0 text-ket text-mu">
-			Dicek saat serah terima dan saat kembali. Yang kurang langsung jadi tagihan sebesar harga ganti.
-		</p>
-		{#each komponen as k, i (k.id)}
-			<div class="grid grid-cols-[minmax(0,1fr)_56px_96px_44px] items-end gap-2">
-				<label class="flex flex-col gap-1 text-ket font-semibold">
-					Nama<input
-						bind:value={k.nama}
-						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 text-kecil font-medium"
-					/>
-				</label>
-				<label class="flex flex-col gap-1 text-ket font-semibold">
-					Jumlah<input
-						bind:value={k.jumlah}
-						inputmode="numeric"
-						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-kecil"
-					/>
-				</label>
-				<label class="flex flex-col gap-1 text-ket font-semibold">
-					Harga ganti<input
-						bind:value={k.hargaGanti}
-						inputmode="numeric"
-						class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-kecil"
-					/>
-				</label>
-				<button
-					type="button"
-					aria-label="Hapus komponen {k.nama || i + 1}"
-					onclick={() => (komponen = komponen.filter((x) => x.id !== k.id))}
-					class="flex size-11 items-center justify-center rounded-md border border-ln text-mu hover:text-late-ink"
-				>
-					<Ikon nama="tutup" ukuran={16} />
-				</button>
-			</div>
-		{/each}
-		{#if galat.komponen}<span class="text-ket font-semibold text-err-ink">{galat.komponen}</span>{/if}
-		<Button
-			varian="sekunder"
-			ukuran="sedang"
-			class="self-start"
-			onclick={() =>
-				(komponen = [
-					...komponen,
-					{ id: `k-${Math.random().toString(36).slice(2, 8)}`, nama: '', jumlah: '1', hargaGanti: '0' }
-				])}
-		>
-			<Ikon nama="tambah" ukuran={16} />Tambah komponen
-		</Button>
-	</fieldset>
-
-	<fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
-		<legend class="pb-1.5 text-label font-semibold">Foto (maksimal 3)</legend>
-		<div class="grid grid-cols-3 gap-2">
-			{#each foto as f, i (i)}
-				<div class="relative">
-					<Foto src={f} alt="Foto {i + 1} {nama}" class="aspect-[4/5] rounded-sm" sizes="30vw" />
-					<button
-						type="button"
-						aria-label="Hapus foto {i + 1}"
-						onclick={() => (foto = foto.filter((_, j) => j !== i))}
-						class="absolute top-1 right-1 flex size-9 items-center justify-center rounded-sm bg-sf/90 text-tx"
-					>
-						<Ikon nama="tutup" ukuran={14} />
-					</button>
+					</div>
 				</div>
-			{/each}
-			{#if prosesFoto}<div class="aspect-[4/5]">
-					<SkeletonFoto teks="Memproses foto…" tinggi={140} />
-				</div>{/if}
-			{#if foto.length < 3 && !prosesFoto}
-				<label
-					class="flex aspect-[4/5] cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border-[1.5px] border-dashed border-ln-2 text-ket font-semibold text-mu hover:bg-slot has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-pri"
-				>
-					<Ikon nama="kamera" />Tambah foto
-					<input type="file" accept="image/*" multiple class="sr-only" onchange={tambahFoto} />
-				</label>
+			{:else}
+				<fieldset class="m-0 flex flex-col gap-1.5 border-0 p-0" data-field="anggota">
+					<legend class="pb-1.5 text-label font-semibold">Isi paket (unit)</legend>
+					<div class="grid gap-1.5 md:grid-cols-2">
+						{#each d.units.filter((u) => u.status !== 'nonaktif') as u (u.id)}
+							<label
+								class="flex min-h-11 items-center gap-2.5 rounded-md border border-ln bg-sf px-3 text-kecil"
+							>
+								<Centang
+									checked={anggota.includes(u.id)}
+									onchange={(e) =>
+										(anggota = (e.currentTarget as HTMLInputElement).checked
+											? [...anggota, u.id]
+											: anggota.filter((x) => x !== u.id))}
+								/>
+								<span class="font-mono text-ket text-mu">{u.kode}</span>{u.nama}
+							</label>
+						{/each}
+					</div>
+					{#if galat.anggota}<span class="text-ket font-semibold text-err-ink">{galat.anggota}</span>{/if}
+				</fieldset>
 			{/if}
 		</div>
-	</fieldset>
 
-	<div class="flex gap-2">
-		<Button varian="sekunder" href="/rak">Batal</Button>
-		<Button type="submit" class="flex-1">Simpan</Button>
+		<div class="flex flex-col gap-4">
+			<fieldset class="m-0 flex flex-col gap-2 border-0 p-0" data-field="komponen">
+				<legend class="pb-1.5 text-label font-semibold">
+					{j0 === 'unit' ? 'Komponen' : 'Isi tambahan (bukan unit)'}
+				</legend>
+				<p class="m-0 text-ket text-mu">
+					Dicek saat serah terima dan saat kembali. Yang kurang langsung jadi tagihan sebesar harga ganti.
+				</p>
+				{#each komponen as k, i (k.id)}
+					<div class="grid grid-cols-[minmax(0,1fr)_56px_96px_44px] items-end gap-2">
+						<label class="flex flex-col gap-1 text-ket font-semibold">
+							Nama<input
+								bind:value={k.nama}
+								class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 text-kecil font-medium"
+							/>
+						</label>
+						<label class="flex flex-col gap-1 text-ket font-semibold">
+							Jumlah<input
+								bind:value={k.jumlah}
+								inputmode="numeric"
+								class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-kecil"
+							/>
+						</label>
+						<label class="flex flex-col gap-1 text-ket font-semibold">
+							Harga ganti<input
+								bind:value={k.hargaGanti}
+								inputmode="numeric"
+								class="h-11 w-full min-w-0 rounded-md border-[1.5px] border-ln-2 bg-sf px-2.5 font-mono text-kecil"
+							/>
+						</label>
+						<button
+							type="button"
+							aria-label="Hapus komponen {k.nama || i + 1}"
+							onclick={() => (komponen = komponen.filter((x) => x.id !== k.id))}
+							class="flex size-11 items-center justify-center rounded-md border border-ln text-mu hover:text-late-ink"
+						>
+							<Ikon nama="tutup" ukuran={16} />
+						</button>
+					</div>
+				{/each}
+				{#if galat.komponen}<span class="text-ket font-semibold text-err-ink">{galat.komponen}</span>{/if}
+				<Button
+					varian="sekunder"
+					ukuran="sedang"
+					class="self-start"
+					onclick={() =>
+						(komponen = [
+							...komponen,
+							{ id: `k-${Math.random().toString(36).slice(2, 8)}`, nama: '', jumlah: '1', hargaGanti: '0' }
+						])}
+				>
+					<Ikon nama="tambah" ukuran={16} />Tambah komponen
+				</Button>
+			</fieldset>
+
+			<fieldset class="m-0 flex flex-col gap-2 border-0 p-0">
+				<legend class="pb-1.5 text-label font-semibold">Foto (maksimal 3)</legend>
+				<div class="grid max-w-[480px] grid-cols-3 gap-2">
+					{#each foto as f, i (i)}
+						<div class="relative">
+							<Foto src={f} alt="Foto {i + 1} {nama}" class="aspect-[4/5] rounded-sm" sizes="30vw" />
+							<button
+								type="button"
+								aria-label="Hapus foto {i + 1}"
+								onclick={() => (foto = foto.filter((_, j) => j !== i))}
+								class="absolute top-1 right-1 flex size-9 items-center justify-center rounded-sm bg-sf/90 text-tx"
+							>
+								<Ikon nama="tutup" ukuran={14} />
+							</button>
+						</div>
+					{/each}
+					{#if prosesFoto}<div class="aspect-[4/5]">
+							<SkeletonFoto teks="Memproses foto…" tinggi={140} />
+						</div>{/if}
+					{#if foto.length < 3 && !prosesFoto}
+						<label
+							class="flex aspect-[4/5] cursor-pointer flex-col items-center justify-center gap-1 rounded-sm border-[1.5px] border-dashed border-ln-2 text-ket font-semibold text-mu hover:bg-slot has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-pri"
+						>
+							<Ikon nama="kamera" />Tambah foto
+							<input type="file" accept="image/*" multiple class="sr-only" onchange={tambahFoto} />
+						</label>
+					{/if}
+				</div>
+			</fieldset>
+
+			<div class="flex gap-2">
+				<Button varian="sekunder" href="/rak">Batal</Button>
+				<Button type="submit" class="flex-1">Simpan</Button>
+			</div>
+		</div>
 	</div>
 </form>

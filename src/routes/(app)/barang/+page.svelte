@@ -164,7 +164,7 @@
 <svelte:head><title>Barang · Sewain</title></svelte:head>
 
 <div class="halaman gap-3! pb-[90px] lg:pb-0">
-	<header class="flex items-center gap-2">
+	<header class="flex items-center gap-1.5 min-[380px]:gap-2">
 		<h1 class="m-0 flex-1 text-h1">
 			Barang<span class="sr-only">: pilih untuk tiket sewa</span>
 		</h1>
@@ -194,11 +194,11 @@
 			type="button"
 			onclick={bukaTanggal}
 			aria-label="Ubah tanggal sewa, sekarang {labelTgl.panjang}"
-			class="flex h-10 items-center gap-1.5 rounded-md border border-dashed border-ln bg-sf px-2.5 text-tx"
+			class="flex h-10 items-center gap-1.5 rounded-md border border-dashed border-ln bg-sf px-2 text-tx min-[380px]:px-2.5"
 		>
 			<span class="text-mu"><Ikon nama="jadwal" ukuran={16} /></span>
 			<span class="font-mono text-ket whitespace-nowrap">{labelTgl.pendek}</span>
-			<span class="text-mu"><Ikon nama="bawah" ukuran={14} tebal={2} /></span>
+			<span class="text-mu max-[379px]:hidden"><Ikon nama="bawah" ukuran={14} tebal={2} /></span>
 		</button>
 		<button
 			type="button"

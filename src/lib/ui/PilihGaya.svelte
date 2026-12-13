@@ -16,7 +16,7 @@
 		role="radiogroup"
 		use:radioGrup
 		aria-label="Gaya tampilan"
-		class="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+		class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2"
 	>
 		{#each DAFTAR_GAYA as g (g.id)}
 			{@const aktif = tema.gaya === g.id}

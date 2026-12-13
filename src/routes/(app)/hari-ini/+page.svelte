@@ -39,7 +39,11 @@
 	<KepalaHp>
 		{#snippet kiri()}
 			<Logo />
-			<Stempel class="ml-1">Buka s.d. {toko.data?.toko.jamTutup}</Stempel>
+			<!-- HP sempit (< 380): "Buka 21.00" supaya stempel tidak menimpa ikon. -->
+			<Stempel class="ml-1">
+				<span class="max-[379px]:hidden">Buka s.d. {toko.data?.toko.jamTutup}</span>
+				<span class="min-[380px]:hidden">Buka {toko.data?.toko.jamTutup}</span>
+			</Stempel>
 		{/snippet}
 	</KepalaHp>
 	<KepalaDesktop />
