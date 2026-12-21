@@ -1,5 +1,6 @@
 // Teks tampilan dari data tiket. Tidak menghitung aturan bisnis (itu di domain/).
 import { hitungTagihan, unitIdsTiket, type Alasan } from './domain/aturan';
+import type { Kabar } from './domain/pengingat';
 import type { DataToko, Komponen, Tiket, Unit } from './domain/types';
 import { angka, jam, rupiah, tanggal, tanggalSingkat } from './format';
 
@@ -112,6 +113,28 @@ export function teksAlasan(a: Alasan, d: DataToko, mulai: number): { teks: strin
 		}
 		case 'diajukan':
 			return { teks: `Diajukan ${a.permintaan.nama} ${tanggalSingkat(a.permintaan.ambil)}` };
+	}
+}
+
+/** (M9) Satu kalimat untuk kabar dan toast, dipakai sisi toko maupun penyewa. */
+export function teksKabar(k: Kabar): string {
+	switch (k.jenis) {
+		case 'booking-masuk':
+			return `Booking baru dari ${k.nama} (${k.kode}).`;
+		case 'booking-dibatalkan':
+			return `${k.nama} membatalkan booking ${k.kode}.`;
+		case 'booking-diterima':
+			return `Booking ${k.kode} diterima. Cek jam ambilnya di Sewaku.`;
+		case 'booking-ditolak':
+			return `Booking ${k.kode} ditolak: ${(k.alasan ?? 'tanpa alasan').replace(/[.!]+$/, '')}.`;
+		case 'diambil':
+			return `${k.kode} sudah kamu ambil. Ingat jam baliknya.`;
+		case 'balik-segera':
+			return `${k.kode} kembali paling lambat 2 jam lagi.`;
+		case 'telat':
+			return `${k.kode} lewat jam balik. Dendanya berjalan.`;
+		case 'selesai':
+			return `${k.kode} selesai. Terima kasih sudah menyewa.`;
 	}
 }
 

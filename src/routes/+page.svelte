@@ -16,12 +16,18 @@
 	import TombolTema from '$lib/ui/TombolTema.svelte';
 
 	// Halaman depan: memancing penasaran (hero), menunjukkan masalahnya, alur menyewakan, pembeda,
-	// lalu ajakan daftar. Yang sudah masuk tetap bisa membaca halaman ini; tombolnya membuka meja sewa.
+	// lalu ajakan daftar. Yang sudah masuk tetap bisa membaca halaman ini; tombolnya membuka meja sewa (toko) atau Sewaku (penyewa).
 	let akar = $state<HTMLElement>();
 	let gulir = $state(0);
 	let tinggi = $state(800);
 	const diAtasHero = $derived(gulir < tinggi - 72);
-	const masuk = $derived(!!sesi.akun);
+	const buka = $derived(
+		sesi.akun
+			? { href: '/hari-ini', teks: 'Buka meja sewa' }
+			: sesi.penyewa
+				? { href: '/sewa', teks: 'Buka Sewaku' }
+				: null
+	);
 	// Bagian yang selalu gelap: scheme-dark saja tidak cukup karena build mengubah light-dark() jadi
 	// variabel yang dihitung di :root. data-gaya-mini={tema.gaya} membuat token gaya aktif dihitung ulang di elemen itu.
 
@@ -108,8 +114,8 @@
 				{/each}
 			</nav>
 			<TombolTema />
-			{#if masuk}
-				<Button href="/hari-ini" ukuran="sedang">Buka meja sewa</Button>
+			{#if buka}
+				<Button href={buka.href} ukuran="sedang">{buka.teks}</Button>
 			{:else}
 				<a
 					href="/masuk"
@@ -166,8 +172,8 @@
 						jam telat tercatat, jadi barang pulang lengkap dan dendanya tertagih.
 					</p>
 					<div data-intro="naik" class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-						{#if masuk}
-							<Button href="/hari-ini">Buka meja sewa <Ikon nama="kanan" ukuran={18} /></Button>
+						{#if buka}
+							<Button href={buka.href}>{buka.teks} <Ikon nama="kanan" ukuran={18} /></Button>
 						{:else}
 							<Button onclick={coba}>Coba dengan data contoh <Ikon nama="kanan" ukuran={18} /></Button>
 						{/if}
@@ -426,8 +432,8 @@
 					di browser kamu.
 				</p>
 				<div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-					{#if masuk}
-						<Button href="/hari-ini">Buka meja sewa <Ikon nama="kanan" ukuran={18} /></Button>
+					{#if buka}
+						<Button href={buka.href}>{buka.teks} <Ikon nama="kanan" ukuran={18} /></Button>
 					{:else}
 						<Button href="/daftar">Daftarkan toko <Ikon nama="kanan" ukuran={18} /></Button>
 						<Button varian="sekunder" onclick={coba}>Coba dengan data contoh</Button>

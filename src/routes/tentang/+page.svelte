@@ -32,12 +32,14 @@
 
 <main id="konten" class="mx-auto flex max-w-[880px] flex-col gap-6 px-5 pt-4 pb-16 lg:pt-10">
 	<header class="flex items-center justify-between">
-		<a href={sesi.akun ? '/hari-ini' : '/masuk'} class="text-tx no-underline"><Logo /></a>
+		<a href={sesi.akun ? '/hari-ini' : sesi.penyewa ? '/sewa' : '/masuk'} class="text-tx no-underline">
+			<Logo />
+		</a>
 		<TombolTema />
 	</header>
 	<div class="flex flex-col gap-2">
 		<a
-			href={sesi.akun ? '/pengaturan' : '/masuk'}
+			href={sesi.akun ? '/pengaturan' : sesi.penyewa ? '/sewa' : '/masuk'}
 			class="flex items-center gap-1 self-start text-label font-semibold text-link no-underline hover:underline"
 		>
 			<Ikon nama="kiri" ukuran={16} tebal={2} />Kembali

@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const RUTE_LUAR = ['/', '/masuk', '/daftar', '/tentang', '/tidak-ada'];
+const RUTE_LUAR = ['/', '/masuk', '/daftar', '/daftar/penyewa', '/tentang', '/tidak-ada'];
 const RUTE_DALAM = [
 	'/hari-ini',
 	'/barang',

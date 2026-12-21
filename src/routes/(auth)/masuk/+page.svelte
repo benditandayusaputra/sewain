@@ -26,9 +26,12 @@
 	let lupa = $state(false);
 
 	const LABEL = { login: 'Email atau nomor WA', sandi: 'Kata sandi' };
+	// Tujuan setelah masuk mengikuti peran: penyewa ke /sewa, toko ke meja sewa.
 	const tujuan = () => {
 		const ke = page.url.searchParams.get('ke');
-		return ke?.startsWith('/') && !ke.startsWith('//') ? ke : '/hari-ini';
+		const aman = ke?.startsWith('/') && !ke.startsWith('//') ? ke : null;
+		if (sesi.penyewa) return aman?.startsWith('/sewa') ? aman : '/sewa';
+		return aman && !aman.startsWith('/sewa') ? aman : '/hari-ini';
 	};
 	const validasi = () => ({ login: cekLogin(login), sandi: wajib(sandi, 'Isi kata sandi akunmu.') });
 
@@ -63,6 +66,12 @@
 		toast.tampil('Masuk ke toko demo Rana Kamera.', 'ok');
 		goto(tujuan(), { replaceState: true });
 	}
+
+	function cobaPenyewa() {
+		if (!sesi.masukPenyewaContoh()) return;
+		toast.tampil('Masuk sebagai Dimas, penyewa di Rana Kamera.', 'ok');
+		goto(tujuan(), { replaceState: true });
+	}
 </script>
 
 <svelte:head><title>Masuk · Sewain</title></svelte:head>
@@ -81,8 +90,8 @@
 		/>
 	</div>
 	<div>
-		<h1 class="m-0 text-h1">Masuk ke meja sewa</h1>
-		<p class="m-0 mt-1.5 hidden text-kecil text-mu lg:block">Untuk pemilik dan petugas toko.</p>
+		<h1 class="m-0 text-h1">Masuk ke Sewain</h1>
+		<p class="m-0 mt-1.5 hidden text-kecil text-mu lg:block">Untuk pemilik, petugas, dan penyewa.</p>
 	</div>
 
 	{#if ringkasan}<RingkasanGalat galat={ringkasan} label={LABEL} />{/if}
@@ -161,12 +170,31 @@
 		</span>
 		<span class="text-mu"><Ikon nama="kanan" ukuran={16} tebal={2} /></span>
 	</button>
+	<button
+		type="button"
+		onclick={cobaPenyewa}
+		class="-mt-1.5 flex items-center gap-3 rounded-lg border-[1.5px] border-dashed border-ln-2 px-3.5 py-3 text-left text-tx hover:bg-sf lg:mt-0"
+	>
+		<span class="text-pri"><Ikon nama="kamera" ukuran={22} /></span>
+		<span class="flex flex-1 flex-col">
+			<span class="text-kecil font-bold">Coba sebagai penyewa</span>
+			<span class="text-ket text-mu">Dimas, sedang menyewa di Rana Kamera</span>
+		</span>
+		<span class="text-mu"><Ikon nama="kanan" ukuran={16} tebal={2} /></span>
+	</button>
 
-	<p class="m-0 mt-auto text-center text-kecil text-mu lg:mt-1.5 lg:text-left">
-		Belum punya toko di Sewain? <a href="/daftar" class="font-bold text-link no-underline hover:underline">
-			Daftarkan toko
-		</a>
-	</p>
+	<div class="m-0 mt-auto flex flex-col gap-1 text-center text-kecil text-mu lg:mt-1.5 lg:text-left">
+		<p class="m-0">
+			Belum punya toko di Sewain? <a href="/daftar" class="font-bold text-link no-underline hover:underline">
+				Daftarkan toko
+			</a>
+		</p>
+		<p class="m-0">
+			Mau menyewa barang? <a href="/daftar/penyewa" class="font-bold text-link no-underline hover:underline">
+				Daftar sebagai penyewa
+			</a>
+		</p>
+	</div>
 </AuthShell>
 
 <Sheet bind:buka={lupa} judul="Lupa kata sandi">

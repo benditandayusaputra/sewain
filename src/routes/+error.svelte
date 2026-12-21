@@ -23,5 +23,7 @@
 			? 'Alamatnya mungkin salah ketik atau sudah dipindah. Kembali ke meja sewa untuk melanjutkan.'
 			: `${page.error?.message ?? 'Coba muat ulang halaman.'} Kalau masih terjadi, reset data contoh di Pengaturan.`}
 	</p>
-	<Button href={sesi.akun ? '/hari-ini' : '/masuk'}>{sesi.akun ? 'Ke meja sewa' : 'Ke halaman masuk'}</Button>
+	<Button href={sesi.akun ? '/hari-ini' : sesi.penyewa ? '/sewa' : '/masuk'}>
+		{sesi.akun ? 'Ke meja sewa' : sesi.penyewa ? 'Ke Sewaku' : 'Ke halaman masuk'}
+	</Button>
 </main>

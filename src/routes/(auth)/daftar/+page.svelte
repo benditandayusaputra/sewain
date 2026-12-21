@@ -390,7 +390,14 @@
 		</form>
 	{/if}
 
-	<p class="m-0 mt-auto text-center text-kecil text-mu lg:mt-0 lg:text-left">
-		Sudah punya akun? <a href="/masuk" class="font-bold text-link no-underline hover:underline">Masuk</a>
-	</p>
+	<div class="m-0 mt-auto flex flex-col gap-1 text-center text-kecil text-mu lg:mt-0 lg:text-left">
+		<p class="m-0">
+			Sudah punya akun? <a href="/masuk" class="font-bold text-link no-underline hover:underline">Masuk</a>
+		</p>
+		<p class="m-0">
+			Mau menyewa barang? <a href="/daftar/penyewa" class="font-bold text-link no-underline hover:underline">
+				Daftar sebagai penyewa
+			</a>
+		</p>
+	</div>
 </AuthShell>

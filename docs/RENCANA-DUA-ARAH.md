@@ -102,6 +102,8 @@ interface Tiket { /* ...seperti sekarang */ permintaanId?: ID; } // asal dari ap
 - **Dengar perubahan.** Store mendengar event `storage` untuk `sewain:toko:*` dan `sewain:permintaan:*`, memuat ulang data, lalu menampilkan kabar baru sebagai toast.
 - **Baca, ubah, simpan.** `toko.ubah()` saat ini menulis salinan data di memori secara utuh, sehingga tab yang datanya basi bisa menimpa perubahan tab lain. Diganti menjadi: baca data terbaru dari penyimpanan, terapkan perubahan, baru simpan. Berlaku juga untuk permintaan.
 - **Data contoh tidak direset.** "Coba sebagai penyewa" tidak mengisi ulang data contoh kalau sudah ada, supaya perubahan di tab toko tidak hilang.
+- **Tab kedua.** Tab baru mewarisi sesi yang diingat (biasanya toko), jadi halaman Masuk menerima `?ganti=1` supaya tab itu bisa masuk sebagai penyewa. Menu akun toko punya tombol "Buka tab untuk penyewa" ke alamat itu.
+- **Kabar hanya yang baru.** Sewa yang selesai lebih dari 7 hari lalu tidak lagi menjadi kabar (`KABAR_HARI`), cukup di riwayat.
 
 ## 8. Akun contoh
 

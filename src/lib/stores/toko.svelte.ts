@@ -1,7 +1,9 @@
 // Store data toko di atas repositori localStorage.
 import type { Konteks } from '$lib/domain/aturan';
+import { kabarToko } from '$lib/domain/pengingat';
 import type { DataToko, Permintaan } from '$lib/domain/types';
-import { GalatSimpan, buatRepo, penyimpananBrowser, type Repo } from '$lib/data/repo';
+import { GalatSimpan, KUNCI, buatRepo, penyimpananBrowser, type Repo } from '$lib/data/repo';
+import { teksKabar } from '$lib/tampil';
 import { toast } from './toast.svelte';
 
 let repoCache: Repo | null = null;
@@ -101,9 +103,30 @@ class TokoStore {
 	pelanggan = (id: string) => this.data?.pelanggan.find((p) => p.id === id);
 	tiket = (nomor: string) => this.data?.tiket.find((t) => t.nomor === nomor);
 
+	/** (M9) Tab lain mengubah data toko ini atau booking-nya: muat ulang, umumkan booking yang baru masuk. */
+	segarkan(kunci: string) {
+		const id = this.data?.toko.id;
+		if (!id) return;
+		try {
+			if (kunci === KUNCI.toko(id)) this.data = repo().muatToko(id) ?? this.data;
+		} catch {
+			// data dari tab lain tidak terbaca: tetap pakai yang ada
+		}
+		if (kunci !== KUNCI.permintaan(id)) return;
+		const lama = new Set(kabarToko(this.permintaan, this.sekarang, 0).map((k) => k.id));
+		this.permintaan = repo().muatPermintaan(id);
+		for (const k of kabarToko(this.permintaan, this.sekarang, 0)
+			.filter((x) => !lama.has(x.id))
+			.slice(0, 2))
+			toast.tampil(teksKabar(k), 'info');
+	}
+
 	kosongkan() {
 		this.data = null;
+		this.permintaan = [];
 	}
 }
 
 export const toko = new TokoStore();
+
+if (typeof window !== 'undefined') window.addEventListener('storage', (e) => e.key && toko.segarkan(e.key));

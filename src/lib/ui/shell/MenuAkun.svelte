@@ -57,6 +57,16 @@
 			<Button varian="sekunder" ukuran="sedang" href="/tentang" onclick={() => (buka = false)}>
 				<Ikon nama="info" ukuran={16} />Tentang dan kredit foto
 			</Button>
+			<Button
+				varian="sekunder"
+				ukuran="sedang"
+				href="/masuk?ganti=1"
+				target="_blank"
+				rel="noopener"
+				onclick={() => (buka = false)}
+			>
+				<Ikon nama="kamera" ukuran={16} />Buka tab untuk penyewa
+			</Button>
 			<Button varian="bahaya" ukuran="sedang" onclick={keluar}>
 				<Ikon nama="keluar" ukuran={16} />Keluar
 			</Button>

@@ -1,8 +1,13 @@
 // Sesi masuk. Autentikasi hanya simulasi di browser: kata sandi disimpan sebagai hash SHA-256
 // lewat Web Crypto. Ini demo, bukan keamanan sungguhan (lihat README).
-import type { Akun, DataToko } from '$lib/domain/types';
-import { KUNCI } from '$lib/data/repo';
-import { AKUN_DEMO, buatDataContoh } from '$lib/data/seed';
+// M9: dua peran. `akun` untuk toko (pemilik, petugas), `penyewa` untuk penyewa; satu tab memegang satu
+// peran. Sesi tab dibaca lebih dulu daripada sesi yang diingat, jadi tab toko dan tab penyewa bisa
+// terbuka bersamaan di satu browser.
+import type { Akun, AkunPenyewa, DataToko } from '$lib/domain/types';
+import { GalatSimpan, KUNCI } from '$lib/data/repo';
+import { AKUN_DEMO, AKUN_PENYEWA_DEMO, TOKO_DEMO_ID, buatDataContoh } from '$lib/data/seed';
+import { penyewa } from './penyewa.svelte';
+import { toast } from './toast.svelte';
 import { repo, toko } from './toko.svelte';
 
 export async function hashSandi(sandi: string): Promise<string> {
@@ -22,14 +27,17 @@ export const normalLogin = (s: string) => {
 
 const bacaSesi = (): string | null => {
 	try {
-		return localStorage.getItem(KUNCI.sesi) ?? sessionStorage.getItem(KUNCI.sesi);
+		return sessionStorage.getItem(KUNCI.sesi) ?? localStorage.getItem(KUNCI.sesi);
 	} catch {
 		return null;
 	}
 };
 
+const penyewaContoh = (id: string) => AKUN_PENYEWA_DEMO.find((a) => a.id === id);
+
 class Sesi {
 	akun = $state<Akun | null>(null);
+	penyewa = $state<AkunPenyewa | null>(null);
 	siap = $state(false);
 
 	/** Pulihkan sesi dari penyimpanan saat aplikasi dibuka. */
@@ -42,13 +50,26 @@ class Sesi {
 			: null;
 		if (akun && toko.muat(akun.tokoId)) this.akun = akun;
 		else if (akun?.id === AKUN_DEMO.id) this.#isiContoh(akun);
+		else if (id) {
+			const p = this.#cariPenyewa((a) => a.id === id);
+			if (p && (!penyewaContoh(p.id) || this.#pastikanContoh())) this.#jadiPenyewa(p);
+		}
+		// Kunci sesi ke tab ini, supaya tab lain yang masuk dengan akun berbeda tidak mengubahnya.
+		if (id && (this.akun || this.penyewa))
+			try {
+				sessionStorage.setItem(KUNCI.sesi, id);
+			} catch {
+				// abaikan
+			}
 		this.siap = true;
 	}
 
 	#simpanSesi(id: string, ingat: boolean) {
 		try {
-			(ingat ? localStorage : sessionStorage).setItem(KUNCI.sesi, id);
-			(ingat ? sessionStorage : localStorage).removeItem(KUNCI.sesi);
+			// Tab ini selalu memegang sesinya sendiri; "ingat" juga menjadi sesi bawaan tab baru.
+			sessionStorage.setItem(KUNCI.sesi, id);
+			if (ingat) localStorage.setItem(KUNCI.sesi, id);
+			else localStorage.removeItem(KUNCI.sesi);
 		} catch {
 			// Tanpa penyimpanan, sesi hanya hidup selama tab terbuka.
 		}
@@ -61,11 +82,54 @@ class Sesi {
 		repo().simpanAkun([...semua, akun]);
 	}
 
+	#daftarkanPenyewa(akun: AkunPenyewa) {
+		const semua = repo()
+			.daftarAkunPenyewa()
+			.filter((a) => a.id !== akun.id);
+		repo().simpanAkunPenyewa([...semua, akun]);
+	}
+
+	/** Akun penyewa yang terdaftar di browser ini, atau akun penyewa contoh. */
+	#cariPenyewa(cocok: (a: AkunPenyewa) => boolean) {
+		return repo().daftarAkunPenyewa().find(cocok) ?? AKUN_PENYEWA_DEMO.find(cocok);
+	}
+
 	#isiContoh(akun: Akun) {
 		const { data, permintaan } = buatDataContoh();
 		if (!toko.pasang(data, permintaan)) return false;
-		this.akun = akun;
+		this.#jadiToko(akun);
 		return true;
+	}
+
+	/** Penyewa contoh butuh toko contoh. Data yang sudah ada tidak direset (tab toko mungkin sedang memakainya). */
+	#pastikanContoh(): boolean {
+		try {
+			if (repo().muatToko(TOKO_DEMO_ID)) return true;
+		} catch {
+			// data contoh rusak: isi ulang di bawah
+		}
+		const { data, permintaan } = buatDataContoh();
+		try {
+			repo().simpanToko(data);
+			repo().simpanPermintaan(data.toko.id, permintaan);
+			return true;
+		} catch (e) {
+			toast.tampil(e instanceof GalatSimpan ? e.message : 'Data contoh gagal disimpan.', 'galat');
+			return false;
+		}
+	}
+
+	#jadiToko(akun: Akun) {
+		this.penyewa = null;
+		penyewa.kosongkan();
+		this.akun = akun;
+	}
+
+	#jadiPenyewa(akun: AkunPenyewa) {
+		this.akun = null;
+		toko.kosongkan();
+		this.penyewa = akun;
+		penyewa.muat(akun);
 	}
 
 	/** "Coba dengan data contoh": selalu mulai dari data contoh yang segar. */
@@ -80,22 +144,50 @@ class Sesi {
 		return true;
 	}
 
+	/** (M9) "Coba sebagai penyewa": masuk sebagai Dimas (atau penyewa contoh lain) tanpa kata sandi. */
+	masukPenyewaContoh(id = 'p-dimas'): boolean {
+		const akun = penyewaContoh(id);
+		if (!akun || !this.#pastikanContoh()) return false;
+		try {
+			this.#daftarkanPenyewa(akun);
+		} catch {
+			// tetap bisa dipakai di sesi ini
+		}
+		this.#jadiPenyewa(akun);
+		this.#simpanSesi(akun.id, true);
+		return true;
+	}
+
 	resetContoh(): boolean {
 		return this.akun ? this.#isiContoh(this.akun) : false;
 	}
 
 	async masuk(login: string, sandi: string, ingat: boolean): Promise<'ok' | 'tidak-ada' | 'sandi-salah'> {
+		const n = normalLogin(login);
 		const akun = repo()
 			.daftarAkun()
-			.find((a) => normalLogin(a.login) === normalLogin(login));
-		const demo = normalLogin(login) === normalLogin(AKUN_DEMO.login);
-		if (!akun && !demo) return 'tidak-ada';
+			.find((a) => normalLogin(a.login) === n);
+		const demo = n === normalLogin(AKUN_DEMO.login);
+		if (!akun && !demo) return this.#masukPenyewa(n, sandi, ingat);
 		const target = akun ?? AKUN_DEMO;
 		if ((await hashSandi(sandi)) !== target.sandiHash) return 'sandi-salah';
 		if (demo && !akun) this.#daftarkanAkun(AKUN_DEMO);
 		if (!toko.muat(target.tokoId) && !(demo && this.#isiContoh(target))) return 'tidak-ada';
-		this.akun = target;
+		this.#jadiToko(target);
 		this.#simpanSesi(target.id, ingat);
+		return 'ok';
+	}
+
+	async #masukPenyewa(n: string, sandi: string, ingat: boolean): Promise<'ok' | 'tidak-ada' | 'sandi-salah'> {
+		const akun = this.#cariPenyewa((a) => normalLogin(a.login) === n);
+		if (!akun) return 'tidak-ada';
+		if ((await hashSandi(sandi)) !== akun.sandiHash) return 'sandi-salah';
+		if (penyewaContoh(akun.id)) {
+			if (!this.#pastikanContoh()) return 'tidak-ada';
+			this.#daftarkanPenyewa(akun);
+		}
+		this.#jadiPenyewa(akun);
+		this.#simpanSesi(akun.id, ingat);
 		return 'ok';
 	}
 
@@ -105,7 +197,8 @@ class Sesi {
 			n === normalLogin(AKUN_DEMO.login) ||
 			repo()
 				.daftarAkun()
-				.some((a) => normalLogin(a.login) === n)
+				.some((a) => normalLogin(a.login) === n) ||
+			!!this.#cariPenyewa((a) => normalLogin(a.login) === n)
 		);
 	}
 
@@ -117,8 +210,29 @@ class Sesi {
 		} catch {
 			return false;
 		}
-		this.akun = lengkap;
+		this.#jadiToko(lengkap);
 		this.#simpanSesi(lengkap.id, true);
+		return true;
+	}
+
+	/** (M9) Daftar sebagai penyewa: login dengan nomor WA, supaya tiket di toko langsung terhubung. */
+	async daftarPenyewa(isian: { nama: string; wa: string }, sandi: string): Promise<boolean> {
+		const akun: AkunPenyewa = {
+			id: `p-${Date.now().toString(36)}`,
+			nama: isian.nama.trim(),
+			login: normalLogin(isian.wa),
+			wa: isian.wa.trim(),
+			peran: 'penyewa',
+			sandiHash: await hashSandi(sandi)
+		};
+		try {
+			this.#daftarkanPenyewa(akun);
+		} catch (e) {
+			toast.tampil(e instanceof GalatSimpan ? e.message : 'Akun gagal disimpan.', 'galat');
+			return false;
+		}
+		this.#jadiPenyewa(akun);
+		this.#simpanSesi(akun.id, true);
 		return true;
 	}
 
@@ -130,7 +244,9 @@ class Sesi {
 			// abaikan
 		}
 		this.akun = null;
+		this.penyewa = null;
 		toko.kosongkan();
+		penyewa.kosongkan();
 	}
 }
 

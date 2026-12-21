@@ -3,7 +3,7 @@
 import { hitungDendaTelat, isTelat, statusPermintaan, type Denda } from './aturan';
 import { tiketPenyewa } from './permintaan';
 import type { DataToko, ID, Permintaan, Rupiah, Tiket, Toko } from './types';
-import { JAM, MENIT, ms } from './waktu';
+import { HARI, JAM, MENIT, ms } from './waktu';
 
 /** Kapan pengingat mulai tampil, dihitung mundur dari jam ambil atau janji balik. */
 export const AMBANG = { ambil: 24 * JAM, balikDekat: 24 * JAM, balikSegera: 2 * JAM } as const;
@@ -48,6 +48,9 @@ export function pengingatTiket(
 		return { jenis: 'balik-dekat', tiket: t, tenggat, mendesak: false };
 	return null;
 }
+
+/** Sewa yang sudah selesai lebih lama dari ini tidak lagi menghasilkan kabar (cukup di riwayat). */
+export const KABAR_HARI = 7;
 
 export type JenisKabar =
 	| 'booking-masuk'
@@ -99,6 +102,9 @@ export function kabarPenyewa(
 			});
 	}
 	for (const t of tiketPenyewa(akun.wa, d)) {
+		if (t.status === 'selesai' && (!t.kembaliPada || sekarang - ms(t.kembaliPada) > KABAR_HARI * HARI))
+			continue;
+		if (t.status === 'batal') continue;
 		if (t.kondisiKeluar)
 			k.push({
 				id: `diambil:${t.nomor}`,

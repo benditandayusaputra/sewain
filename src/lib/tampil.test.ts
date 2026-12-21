@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Alasan } from './domain/aturan';
 import type { Paket, Permintaan, Tiket, Unit } from './domain/types';
-import { teksAlasanPenyewa } from './tampil';
+import { teksAlasanPenyewa, teksKabar } from './tampil';
 
 const tiket = {
 	id: 't',
@@ -32,6 +32,21 @@ describe('alasan tidak tersedia untuk penyewa', () => {
 	it('pilihan sendiri disapa dengan "kamu"', () => {
 		expect(teksAlasanPenyewa({ jenis: 'di-paket', paket: { nama: 'Paket Vlog' } as Paket })).toBe(
 			'Sudah masuk Paket Vlog yang kamu pilih'
+		);
+	});
+});
+
+describe('teks kabar', () => {
+	it('satu kalimat per kabar, alasan tolak tanpa titik ganda', () => {
+		const k = { id: 'x', pada: 0, baru: true };
+		expect(teksKabar({ ...k, jenis: 'booking-masuk', kode: 'BK-0002', nama: 'Dimas' })).toBe(
+			'Booking baru dari Dimas (BK-0002).'
+		);
+		expect(
+			teksKabar({ ...k, jenis: 'booking-ditolak', kode: 'BK-0002', alasan: 'Unit sedang servis.' })
+		).toBe('Booking BK-0002 ditolak: Unit sedang servis.');
+		expect(teksKabar({ ...k, jenis: 'selesai', kode: 'SW-1207' })).toBe(
+			'SW-1207 selesai. Terima kasih sudah menyewa.'
 		);
 	});
 });

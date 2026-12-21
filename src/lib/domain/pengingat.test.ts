@@ -107,6 +107,26 @@ describe('kabar', () => {
 		expect(k.every((x) => x.kode !== 'SW-1210' && x.kode !== 'BK-0002')).toBe(true);
 	});
 
+	it('sewa yang selesai lebih dari 7 hari lalu tidak lagi menjadi kabar', () => {
+		const selesai = (hari: number, nomor: string) =>
+			tiket({
+				nomor,
+				id: nomor,
+				status: 'selesai',
+				kembaliPada: t(-hari, '16.00'),
+				janjiBalik: t(-hari, '17.00')
+			});
+		const k = kabarPenyewa(
+			{ id: 'p-dimas', wa: '081298765432' },
+			{ tiket: [selesai(3, 'SW-1201'), selesai(30, 'SW-1150')], pelanggan, toleransiMenit: 15 },
+			[],
+			SEKARANG,
+			0
+		);
+		expect(k.filter((x) => x.jenis === 'selesai').map((x) => x.kode)).toEqual(['SW-1201']);
+		expect(k.some((x) => x.kode === 'SW-1150')).toBe(false);
+	});
+
 	it('kabar yang waktunya belum tiba tidak tampil', () => {
 		const besok = tiket({ janjiBalik: t(1, '17.00'), kondisiKeluar: undefined });
 		const k = kabarPenyewa(

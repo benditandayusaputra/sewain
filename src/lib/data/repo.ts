@@ -1,11 +1,13 @@
 // Repositori localStorage per toko, dengan versi skema dan migrasi.
-import type { Akun, DataToko, Permintaan } from '$lib/domain/types';
+import type { Akun, AkunPenyewa, DataToko, Permintaan } from '$lib/domain/types';
 import { VERSI_SKEMA } from './seed';
 
 export type PenyimpananLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 export const KUNCI = {
 	akun: 'sewain:akun',
+	/** (M9) akun penyewa, terpisah dari akun toko */
+	akunPenyewa: 'sewain:akun-penyewa',
 	sesi: 'sewain:sesi',
 	tema: 'sewain:tema',
 	toko: (id: string) => `sewain:toko:${id}`,
@@ -96,6 +98,13 @@ export function buatRepo(s: PenyimpananLike) {
 		},
 		simpanAkun(akun: Akun[]) {
 			tulis(KUNCI.akun, akun);
+		},
+		daftarAkunPenyewa(): AkunPenyewa[] {
+			const d = baca<unknown>(KUNCI.akunPenyewa);
+			return Array.isArray(d) ? (d as AkunPenyewa[]) : [];
+		},
+		simpanAkunPenyewa(akun: AkunPenyewa[]) {
+			tulis(KUNCI.akunPenyewa, akun);
 		},
 		muatPermintaan,
 		simpanPermintaan,
