@@ -110,6 +110,7 @@ Rencana dan alasan: `docs/RENCANA-DUA-ARAH.md`.
 ## M8 · Halaman depan (21 Des)
 
 - [x] **L01 Halaman depan.** `/` berisi hero, masalah, alur menyewakan 4 langkah, pembeda, pita kode, dan ajakan akhir (DESIGN.md bagian 13), gerak ScrollTrigger L1 sampai L8 (MOTION.md bagian 6), 4 foto latar Unsplash lewat `pnpm foto`, e2e halaman depan + axe + penjaga spasi.
+- [x] **L02 Hero dua arah.** Hero tidak lagi hanya bicara ke pemilik toko: judul "Toko tahu. Penyewa juga.", dua pintu setara (toko demo dan penyewa Dimas) menggantikan tombol oranye khusus toko, tiket meja toko berdampingan dengan kabar di HP penyewa, tombol header "Coba demo" ke pilihan peran (DESIGN.md bagian 13).
 
 ## M7 · Desain v2 (12 Des)
 

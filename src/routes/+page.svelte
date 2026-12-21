@@ -47,6 +47,12 @@
 		goto('/sewa');
 	}
 
+	// Hero: dua pintu yang setara, satu untuk tiap sisi.
+	const PERAN = [
+		{ ikon: 'meja', judul: 'Punya toko rental?', ket: 'Coba dengan data contoh Rana Kamera', aksi: coba },
+		{ ikon: 'kamera', judul: 'Mau sewa kamera?', ket: 'Coba sebagai penyewa, akun Dimas', aksi: cobaPenyewa }
+	] as const;
+
 	const CATATAN = [
 		{
 			tanda: 'Dobel',
@@ -85,7 +91,7 @@
 	];
 </script>
 
-<svelte:head><title>Sewain · meja sewa untuk toko rental kamera</title></svelte:head>
+<svelte:head><title>Sewain · sewa kamera, toko dan penyewa saling tahu</title></svelte:head>
 <svelte:window bind:scrollY={gulir} bind:innerHeight={tinggi} />
 
 <div bind:this={akar} class="gerak-tunda">
@@ -130,7 +136,7 @@
 				>
 					Masuk
 				</a>
-				<span class="hidden sm:block"><Button ukuran="sedang" onclick={coba}>Coba data contoh</Button></span>
+				<span class="hidden sm:block"><Button ukuran="sedang" href="#coba">Coba demo</Button></span>
 			{/if}
 		</div>
 	</header>
@@ -165,41 +171,71 @@
 			>
 				<div data-hero-isi class="flex flex-col items-start gap-6">
 					<span data-intro="naik">
-						<Stempel putar={-4} ukuran={11}>Meja sewa untuk toko rental kamera</Stempel>
+						<Stempel putar={-4} ukuran={11}>Untuk toko rental kamera dan penyewanya</Stempel>
 					</span>
 					<h1 id="judul-hero" class="m-0 text-raksasa text-tx">
-						<span class="kata"><span data-intro="kata" class="inline-block">Kameranya pulang.</span></span>
+						<span class="kata"><span data-intro="kata" class="inline-block">Toko tahu.</span></span>
 						<br />
 						<span class="kata">
-							<span data-intro="kata" class="inline-block text-late-ink">Baterainya?</span>
+							<span data-intro="kata" class="inline-block text-tx-2">Penyewa juga.</span>
 						</span>
 					</h1>
 					<p data-intro="naik" class="m-0 max-w-[520px] text-pengantar text-tx-2">
-						Sewain menghubungkan toko rental kamera dan penyewanya. Setiap unit, setiap baterai, dan setiap
-						jam telat tercatat, penyewa diingatkan sebelum jam balik, jadi barang pulang lengkap.
+						Jam balik, baterai yang ikut, jaminan, sampai dendanya. Sewain mencatatnya di meja toko dan
+						mengingatkannya di HP penyewa, dari satu tiket yang sama.
 					</p>
-					<div data-intro="naik" class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-						{#if buka}
+					{#if buka}
+						<div data-intro="naik">
 							<Button href={buka.href}>{buka.teks} <Ikon nama="kanan" ukuran={18} /></Button>
-						{:else}
-							<Button onclick={coba}>Coba dengan data contoh <Ikon nama="kanan" ukuran={18} /></Button>
-						{/if}
-						<Button varian="sekunder" href="#alur">Lihat cara menyewakan</Button>
-					</div>
-					{#if !buka}
-						<button
-							type="button"
+						</div>
+					{:else}
+						<div
+							id="coba"
 							data-intro="naik"
-							onclick={cobaPenyewa}
-							class="-mt-2 flex items-center gap-1 text-kecil font-semibold text-link hover:underline"
+							role="group"
+							aria-labelledby="judul-coba"
+							class="flex w-full max-w-[560px] scroll-mt-24 flex-col gap-3"
 						>
-							Kamu penyewa? Coba sebagai penyewa <Ikon nama="kanan" ukuran={15} tebal={2} />
-						</button>
+							<p id="judul-coba" class="m-0 font-mono text-mikro tracking-caps text-mu uppercase">
+								Coba tanpa daftar, pilih peranmu
+							</p>
+							<div class="grid gap-3 sm:grid-cols-2">
+								{#each PERAN as p (p.ikon)}
+									<button
+										type="button"
+										onclick={p.aksi}
+										class="flex min-h-[76px] items-center gap-3 rounded-xl border border-ln-2 bg-sf p-3.5 text-left hover:bg-slot"
+									>
+										<span
+											aria-hidden="true"
+											class="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-pri text-tx"
+										>
+											<Ikon nama={p.ikon} ukuran={19} />
+										</span>
+										<span class="flex min-w-0 flex-1 flex-col gap-0.5">
+											<span class="text-sedang font-bold text-tx">{p.judul}</span>
+											<span class="text-kecil text-tx-2">{p.ket}</span>
+										</span>
+										<Ikon nama="kanan" ukuran={18} />
+									</button>
+								{/each}
+							</div>
+						</div>
 					{/if}
 				</div>
 
-				<!-- Tiket Dimas: jawaban dari pertanyaan di judul -->
-				<div data-hero-tiket aria-hidden="true" class="relative mx-auto w-full max-w-[380px] lg:mr-0">
+				<!-- Satu sewa dari dua sisi: tiket di meja toko, kabar di HP penyewa -->
+				<div
+					data-hero-tiket
+					aria-hidden="true"
+					class="relative mx-auto mt-8 mb-32 w-full max-w-[380px] lg:mt-0 lg:mr-0 lg:mb-24"
+				>
+					<span
+						data-intro="naik"
+						class="absolute -top-8 left-1 font-mono text-mikro tracking-caps text-mu uppercase"
+					>
+						Meja Rana Kamera
+					</span>
 					<div data-intro="tiket" class="relative rotate-[-3deg]">
 						<article
 							class="relative rounded-xl border border-late-line bg-sf shadow-[0_50px_90px_-40px_color-mix(in_oklab,var(--bg)_90%,transparent)]"
@@ -269,6 +305,26 @@
 						>
 							+ Rp 75.000 baterai
 						</span>
+					</div>
+					<!-- Kabar yang sama di HP penyewa (teks mengikuti kartu telat di Sewaku) -->
+					<div
+						data-intro="cip"
+						class="absolute top-full right-0 mt-6 w-[min(272px,72%)] rotate-[2deg] rounded-xl border border-ln-2 bg-sf p-3.5 shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--bg)_90%,transparent)] sm:-right-8"
+					>
+						<div class="flex items-center gap-2">
+							<span class="flex size-6 items-center justify-center rounded-md bg-slot text-tx">
+								<Ikon nama="lonceng" ukuran={14} />
+							</span>
+							<span class="font-mono text-mikro tracking-caps text-mu uppercase">Sewaku · HP Dimas</span>
+							<span class="ml-auto font-mono text-mikro text-mu">18.55</span>
+						</div>
+						<p class="m-0 mt-2 text-ket font-semibold text-late-ink">
+							<span class="font-mono">SW-1207</span> lewat jam balik
+						</p>
+						<p class="m-0 mt-0.5 text-ket text-tx-2">
+							Telat <span class="font-mono">2 j 10 m</span>, denda saat ini
+							<span class="font-mono">Rp 30.000</span>. Cek sebelum berangkat: baterai ×2.
+						</p>
 					</div>
 				</div>
 			</div>
@@ -474,7 +530,7 @@
 			<div class="flex max-w-[420px] flex-col gap-2">
 				<Logo />
 				<p class="m-0 text-kecil text-tx-2">
-					Meja sewa untuk toko rental kamera. Dibuat untuk AXIS 2026, Kategori A.
+					Meja sewa kamera untuk toko rental dan penyewanya. Dibuat untuk AXIS 2026, Kategori A.
 				</p>
 				<p class="m-0 text-ket text-mu">
 					Foto latar dari Unsplash: Egor Komarov, Annie Spratt, Jeff Hopper, dan Roger Erdvig.

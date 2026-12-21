@@ -116,7 +116,7 @@ Tanpa GSAP (reduced motion, atau GSAP gagal dimuat) tata letak statis tetap utuh
 
 | ID | Bagian | Apa |
 |---|---|---|
-| L1 | Hero | Dua baris judul naik dari balik garis (stagger 0,12), teks dan tombol naik 28 px, tiket Dimas jatuh dan berputar ke -3°, label CAM-02 berayun (`ease.pegas`), cip denda muncul dengan pantulan |
+| L1 | Hero | Dua baris judul naik dari balik garis (stagger 0,12), teks dan tombol naik 28 px, tiket Dimas jatuh dan berputar ke -3°, label CAM-02 berayun (`ease.pegas`), cip denda dan kabar HP penyewa muncul dengan pantulan |
 | L2 | Hero | Saat digulir: foto latar turun pelan dan membesar 8%, isi naik 90 px dan memudar, tiket naik lebih cepat (paralaks) |
 | L3 | Masalah | Desktop: bagian disematkan 160%, lima catatan dan foto nota masuk berserakan, lalu terbang ke tengah dan mengecil menjadi satu tiket SW-1218, cap TERCATAT jatuh. HP: catatan muncul berurutan saat terlihat |
 | L4 | Alur menyewakan | Desktop: bagian disematkan (kelas `pin`), empat layar berganti mengikuti gulir dengan snap ke tiap langkah, langkah aktif menyala (yang lain 45%), baris, centang, dan cap di tiap layar muncul berurutan. HP: setiap layar naik saat terlihat |

@@ -122,16 +122,16 @@ test('rute tanpa login diarahkan ke Masuk dan kembali setelah masuk', async ({ p
 	await expect(page).toHaveURL(/\/modal$/);
 });
 
-test('halaman depan: alur menyewakan terbaca, tombol hero membuka toko demo', async ({ page }) => {
+test('halaman depan: hero untuk toko dan penyewa, alur menyewakan terbaca', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Kameranya pulang\.\s*Baterainya\?/);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Toko tahu\.\s*Penyewa juga\./);
+	const peran = page.getByRole('group', { name: /pilih peranmu/i });
+	await expect(peran.getByRole('button')).toHaveCount(2);
+	await expect(peran.getByRole('button', { name: /Coba sebagai penyewa/ })).toBeVisible();
 	const alur = page.getByRole('region', { name: /Dari rak ke tangan penyewa/ });
 	await expect(alur.getByRole('heading', { level: 3, name: /^Langkah \d/ })).toHaveCount(4);
 	await expect(alur.getByRole('img', { name: /total Rp 105\.000/ })).toBeAttached();
-	await page
-		.getByRole('button', { name: /Coba dengan data contoh/ })
-		.first()
-		.click();
+	await peran.getByRole('button', { name: /Coba dengan data contoh/ }).click();
 	await expect(page).toHaveURL(/\/hari-ini$/);
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: /Buka meja sewa/ }).first()).toBeVisible();
