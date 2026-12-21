@@ -127,6 +127,12 @@ describe('kabar', () => {
 		expect(k.some((x) => x.kode === 'SW-1150')).toBe(false);
 	});
 
+	it('tanda belum dibaca juga bisa dari daftar id (jam data contoh beku)', () => {
+		const k = kabarToko([booking()], SEKARANG, new Set(['masuk:BK-0001']));
+		expect(k[0].baru).toBe(false);
+		expect(kabarToko([booking()], SEKARANG, new Set())[0].baru).toBe(true);
+	});
+
 	it('kabar yang waktunya belum tiba tidak tampil', () => {
 		const besok = tiket({ janjiBalik: t(1, '17.00'), kondisiKeluar: undefined });
 		const k = kabarPenyewa(

@@ -5,6 +5,9 @@
 		jadwal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
 		barang: '<path d="M3 10 10.5 2.5H21v10.5L13.5 20.5z"/><circle cx="16.5" cy="7" r="1.5"/>',
 		modal: '<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+		// Lucide "bell" (ISC), untuk menu Kabar penyewa.
+		lonceng:
+			'<path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/>',
 		tiket: '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2M15 11v2M15 15v2"/>',
 		servis:
 			'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',

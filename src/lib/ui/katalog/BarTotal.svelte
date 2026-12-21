@@ -4,7 +4,13 @@
 	import Ikon from '../Ikon.svelte';
 
 	// Bar total berbentuk tiket (A8): angka dihitung, bar memantul saat item bertambah.
-	let { jumlah, hari, total, href }: { jumlah: number; hari: number; total: number; href: string } = $props();
+	let {
+		jumlah,
+		hari,
+		total,
+		href,
+		aksi = 'Buat tiket'
+	}: { jumlah: number; hari: number; total: number; href: string; aksi?: string } = $props();
 	let bar = $state<HTMLElement>();
 	let sebelum = 0;
 	$effect(() => {
@@ -30,6 +36,6 @@
 		{href}
 		class="flex h-11 items-center gap-1.5 rounded-sm bg-sf px-4 text-kecil font-bold text-pri-ink no-underline"
 	>
-		Buat tiket<Ikon nama="panah" ukuran={16} tebal={2.2} />
+		{aksi}<Ikon nama="panah" ukuran={16} tebal={2.2} />
 	</a>
 </div>

@@ -75,11 +75,17 @@ export interface Kabar {
 	nama?: string;
 }
 
-const susun = (k: Omit<Kabar, 'baru'>[], sekarang: number, dilihat: number): Kabar[] =>
+/**
+ * `dilihat`: waktu Kabar terakhir dibuka, atau daftar id kabar yang sudah dilihat. Daftar id dipakai di
+ * aplikasi karena jam data contoh dibekukan, jadi kabar baru bisa punya waktu yang sama dengan saat dibuka.
+ */
+export type Dilihat = number | ReadonlySet<string>;
+
+const susun = (k: Omit<Kabar, 'baru'>[], sekarang: number, dilihat: Dilihat): Kabar[] =>
 	k
 		.filter((x) => x.pada <= sekarang)
 		.sort((a, b) => b.pada - a.pada)
-		.map((x) => ({ ...x, baru: x.pada > dilihat }));
+		.map((x) => ({ ...x, baru: typeof dilihat === 'number' ? x.pada > dilihat : !dilihat.has(x.id) }));
 
 /** Kabar untuk penyewa: tanggapan booking dan perjalanan tiket miliknya sendiri. */
 export function kabarPenyewa(
@@ -87,7 +93,7 @@ export function kabarPenyewa(
 	d: Pick<DataToko, 'tiket' | 'pelanggan'> & { toleransiMenit: number },
 	permintaan: Permintaan[],
 	sekarang: number,
-	dilihat: number
+	dilihat: Dilihat
 ): Kabar[] {
 	const k: Omit<Kabar, 'baru'>[] = [];
 	for (const p of permintaan) {
@@ -134,7 +140,7 @@ export function kabarPenyewa(
 }
 
 /** Kabar untuk toko: booking yang masuk dan yang dibatalkan penyewa. */
-export function kabarToko(permintaan: Permintaan[], sekarang: number, dilihat: number): Kabar[] {
+export function kabarToko(permintaan: Permintaan[], sekarang: number, dilihat: Dilihat): Kabar[] {
 	const k: Omit<Kabar, 'baru'>[] = [];
 	for (const p of permintaan) {
 		k.push({

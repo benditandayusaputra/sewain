@@ -3,7 +3,9 @@
 import { KUNCI } from '$lib/data/repo';
 import { TOKO_DEMO_ID } from '$lib/data/seed';
 import { kabarPenyewa, type Kabar } from '$lib/domain/pengingat';
-import type { AkunPenyewa, DataToko, Permintaan } from '$lib/domain/types';
+import { tiketPenyewa } from '$lib/domain/permintaan';
+import type { AkunPenyewa, DataToko, Permintaan, Tiket } from '$lib/domain/types';
+import { ms } from '$lib/domain/waktu';
 import { teksKabar } from '$lib/tampil';
 import { toast } from './toast.svelte';
 import { repo } from './toko.svelte';
@@ -37,7 +39,7 @@ let timer: ReturnType<typeof setInterval> | null = null;
 class PenyewaStore {
 	akun = $state<AkunPenyewa | null>(null);
 	toko = $state<TokoPenyewa[]>([]);
-	dilihat = $state(0);
+	dilihat = $state<Set<string>>(new Set());
 	#detak = $state(Date.now());
 
 	/** Sama dengan toko: kalau ada toko contoh, jam dibekukan di jam demonya. */
@@ -61,6 +63,50 @@ class PenyewaStore {
 				)
 			)
 			.sort((x, y) => y.pada - x.pada);
+	}
+
+	/** Tiket milik penyewa ini di semua toko, terbaru dulu. */
+	get sewa(): { t: Tiket; toko: TokoPenyewa }[] {
+		const a = this.akun;
+		if (!a) return [];
+		return this.toko
+			.flatMap((toko) => tiketPenyewa(a.wa, toko.data).map((t) => ({ t, toko })))
+			.sort((x, y) => ms(y.t.ambil) - ms(x.t.ambil));
+	}
+
+	/** Booking milik penyewa ini di semua toko, terbaru dulu. */
+	get booking(): { p: Permintaan; toko: TokoPenyewa }[] {
+		const a = this.akun;
+		if (!a) return [];
+		return this.toko
+			.flatMap((toko) => toko.permintaan.filter((p) => p.akunPenyewaId === a.id).map((p) => ({ p, toko })))
+			.sort((x, y) => ms(y.p.dibuatPada) - ms(x.p.dibuatPada));
+	}
+
+	/** Cari tiket (SW-...) atau booking (BK-...) milik penyewa ini. Milik orang lain tidak pernah ditemukan. */
+	cari(kode: string) {
+		const t = this.sewa.find((x) => x.t.nomor === kode);
+		if (t) return { jenis: 'tiket' as const, ...t };
+		const p = this.booking.find((x) => x.p.kode === kode);
+		return p ? { jenis: 'booking' as const, ...p } : null;
+	}
+
+	tokoDari = (id: string) => this.toko.find((t) => t.data.toko.id === id);
+
+	/** Setelah tab ini sendiri menulis (booking, batal): muat ulang tanpa toast. */
+	muatUlang() {
+		this.toko = bacaSemuaToko();
+	}
+
+	/** Kabar dibuka: semua kabar sampai sekarang dianggap sudah dibaca. */
+	tandaiDilihat() {
+		if (!this.akun) return;
+		this.dilihat = new Set([...this.dilihat, ...this.kabar.map((k) => k.id)]);
+		try {
+			repo().simpanDilihat(this.akun.id, this.dilihat);
+		} catch {
+			// tanda baca tidak penting untuk disimpan
+		}
 	}
 
 	muat(akun: AkunPenyewa) {

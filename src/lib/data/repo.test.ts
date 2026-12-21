@@ -55,13 +55,13 @@ describe('repositori localStorage', () => {
 		expect(hasil.map((p) => p.kode)).toEqual(['BK-0001', 'BK-0002']);
 		expect(tabPenyewa.muatPermintaan('t-rana')).toHaveLength(2);
 	});
-	it('booking rusak atau bukan daftar dianggap kosong; tanda dilihat bawaan 0', () => {
+	it('booking rusak atau bukan daftar dianggap kosong; tanda dilihat bawaan kosong', () => {
 		const s = penyimpananMemori();
 		s.setItem('sewain:permintaan:x', '{"bukan":"daftar"}');
 		expect(buatRepo(s).muatPermintaan('x')).toEqual([]);
-		expect(buatRepo(s).muatDilihat('p-dimas')).toBe(0);
-		buatRepo(s).simpanDilihat('p-dimas', 1234);
-		expect(buatRepo(s).muatDilihat('p-dimas')).toBe(1234);
+		expect(buatRepo(s).muatDilihat('p-dimas').size).toBe(0);
+		buatRepo(s).simpanDilihat('p-dimas', ['telat:SW-1207']);
+		expect([...buatRepo(s).muatDilihat('p-dimas')]).toEqual(['telat:SW-1207']);
 	});
 	it('kuota penuh saat aplikasi dibuka tetap memakai data lama (tidak keluar sendiri)', () => {
 		const asli = penyimpananMemori();

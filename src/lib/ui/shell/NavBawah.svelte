@@ -2,13 +2,20 @@
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { mainkanFlip, rekamFlip } from '$lib/motion';
-	import { NAV_BAWAH, aktifDi } from '$lib/nav';
+	import { NAV_BAWAH, aktifDi, type ItemNav } from '$lib/nav';
 	import Ikon from '../Ikon.svelte';
 
-	// A4: label aktif bergeser ke menu baru (Flip), lalu berayun kecil.
+	// A4: label aktif bergeser ke menu baru (Flip), lalu berayun kecil. Dipakai toko (4 menu) dan penyewa (3 menu).
+	let {
+		menu = NAV_BAWAH,
+		lencana = {}
+	}: {
+		menu?: ItemNav[];
+		/** angka kecil per href, misalnya kabar belum dibaca */ lencana?: Record<string, number>;
+	} = $props();
 	const PILIH = '[data-flip-id="nav-tag"]';
 	// Layar tugas (Terima, Serahkan, Buat tiket) tanpa navigasi bawah, seperti export desain 05.
-	const fokus = $derived(/^\/(terima|serahkan)\/|^\/tiket\/baru/.test(page.url.pathname));
+	const fokus = $derived(/^\/(terima|serahkan)\/|^\/tiket\/baru|\/booking$/.test(page.url.pathname));
 	let rekaman: unknown = null;
 	beforeNavigate(() => (rekaman = rekamFlip(PILIH)));
 	afterNavigate(() => {
@@ -31,9 +38,10 @@
 			class="absolute inset-x-0 top-3 border-t-[1.5px] border-dashed border-perf kaca:hidden"
 		></span>
 		<ul
-			class="absolute inset-0 m-0 mx-auto grid max-w-[720px] list-none grid-cols-4 items-end p-0 pb-2.5 text-seksi font-semibold kaca:items-center kaca:px-1.5 kaca:pb-0"
+			class="absolute inset-0 m-0 mx-auto grid max-w-[720px] list-none items-end p-0 pb-2.5 text-seksi font-semibold kaca:items-center kaca:px-1.5 kaca:pb-0"
+			style="grid-template-columns: repeat({menu.length}, minmax(0, 1fr))"
 		>
-			{#each NAV_BAWAH as item, i (item.href)}
+			{#each menu as item, i (item.href)}
 				{@const aktif = aktifDi(item, page.url.pathname)}
 				<li class="flex justify-center">
 					<a
@@ -62,8 +70,13 @@
 								? '-translate-y-1 kaca:translate-y-0'
 								: ''}"
 						>
-							<span class={aktif ? 'text-pri' : ''}>
+							<span class="relative {aktif ? 'text-pri' : ''}">
 								<Ikon nama={item.ikon} ukuran={22} tebal={aktif ? 2 : 1.8} />
+								{#if lencana[item.href]}<span
+										class="absolute -top-1 -right-2 min-w-4 rounded-full bg-chip-on px-1 text-center font-mono text-mikro leading-4 text-chip-on-tx"
+									>
+										{lencana[item.href]}<span class="sr-only"> baru</span>
+									</span>{/if}
 							</span>
 							{item.label}
 						</span>

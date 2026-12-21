@@ -13,7 +13,7 @@ export const KUNCI = {
 	toko: (id: string) => `sewain:toko:${id}`,
 	/** (M9) booking penyewa per toko. Hanya kunci ini yang ditulis tab penyewa. */
 	permintaan: (tokoId: string) => `sewain:permintaan:${tokoId}`,
-	/** (M9) waktu terakhir Kabar dibuka, untuk tanda belum dibaca */
+	/** (M9) id kabar yang sudah dilihat, untuk tanda belum dibaca */
 	dilihat: (akunId: string) => `sewain:dilihat:${akunId}`
 };
 
@@ -118,11 +118,13 @@ export function buatRepo(s: PenyimpananLike) {
 			simpanPermintaan(tokoId, p);
 			return p;
 		},
-		muatDilihat(akunId: string): number {
-			return Number(baca<number>(KUNCI.dilihat(akunId))) || 0;
+		muatDilihat(akunId: string): Set<string> {
+			const d = baca<unknown>(KUNCI.dilihat(akunId));
+			return new Set(Array.isArray(d) ? d.filter((x): x is string => typeof x === 'string') : []);
 		},
-		simpanDilihat(akunId: string, pada: number) {
-			tulis(KUNCI.dilihat(akunId), pada);
+		/** Disimpan paling banyak 300 id terakhir supaya tidak tumbuh tanpa batas. */
+		simpanDilihat(akunId: string, ids: Iterable<string>) {
+			tulis(KUNCI.dilihat(akunId), [...ids].slice(-300));
 		}
 	};
 }

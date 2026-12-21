@@ -1,17 +1,21 @@
 // Teks tampilan dari data tiket. Tidak menghitung aturan bisnis (itu di domain/).
-import { hitungTagihan, unitIdsTiket, type Alasan } from './domain/aturan';
+import { hitungTagihan, isTelat, statusPermintaan, unitIdsTiket, type Alasan } from './domain/aturan';
 import type { Kabar } from './domain/pengingat';
-import type { DataToko, Komponen, Tiket, Unit } from './domain/types';
+import type { DataToko, Komponen, Permintaan, StatusPermintaan, Tiket, Unit } from './domain/types';
 import { angka, jam, rupiah, tanggal, tanggalSingkat } from './format';
+import type { Acara } from './ics';
 
-export function unitTiket(t: Tiket, d: DataToko): Unit[] {
+/** Tiket atau booking: keduanya punya daftar item. */
+type Berisi = Pick<Tiket, 'item'>;
+
+export function unitTiket(t: Berisi, d: DataToko): Unit[] {
 	return unitIdsTiket(t, d.paket)
 		.map((id) => d.units.find((u) => u.id === id))
 		.filter((u): u is Unit => !!u);
 }
 
 /** "Sony A6400 #2", "Paket Vlog", atau "Sony A6400 #1 + Sigma 30mm f1.4" */
-export function namaBarang(t: Tiket, d: DataToko, pendek = false): string {
+export function namaBarang(t: Berisi, d: DataToko, pendek = false): string {
 	return t.item
 		.map((it) => {
 			if (it.paketId) return d.paket.find((p) => p.id === it.paketId)?.nama ?? 'Paket';
@@ -21,7 +25,7 @@ export function namaBarang(t: Tiket, d: DataToko, pendek = false): string {
 		.join(' + ');
 }
 
-export function kodeBarang(t: Tiket, d: DataToko): string {
+export function kodeBarang(t: Berisi, d: DataToko): string {
 	return t.item
 		.map((it) =>
 			it.paketId
@@ -32,7 +36,10 @@ export function kodeBarang(t: Tiket, d: DataToko): string {
 }
 
 /** Semua komponen yang harus dicek di tiket, termasuk isi paket yang bukan unit. */
-export function komponenTiket(t: Tiket, d: DataToko): { unit?: Unit; label: string; komponen: Komponen[] }[] {
+export function komponenTiket(
+	t: Berisi,
+	d: DataToko
+): { unit?: Unit; label: string; komponen: Komponen[] }[] {
 	const grup: { unit?: Unit; label: string; komponen: Komponen[] }[] = [];
 	for (const it of t.item) {
 		if (it.paketId) {
@@ -50,10 +57,10 @@ export function komponenTiket(t: Tiket, d: DataToko): { unit?: Unit; label: stri
 	return grup;
 }
 
-export const jumlahKomponen = (t: Tiket, d: DataToko) =>
+export const jumlahKomponen = (t: Berisi, d: DataToko) =>
 	komponenTiket(t, d).reduce((s, g) => s + g.komponen.length, 0);
 
-export function fotoTiket(t: Tiket, d: DataToko): string | undefined {
+export function fotoTiket(t: Berisi, d: DataToko): string | undefined {
 	const it = t.item[0];
 	if (!it) return undefined;
 	if (it.paketId) return d.paket.find((p) => p.id === it.paketId)?.foto[0];
@@ -163,6 +170,60 @@ export function teksAlasanPenyewa(a: Alasan): string {
 			return `${singkat(a.unit)}: ${x.charAt(0).toLowerCase()}${x.slice(1)}`;
 		}
 	}
+}
+
+export type Nada = 'netral' | 'aktif' | 'merah' | 'ok';
+
+/** (M9) Status tiket dari sudut pandang penyewa. */
+export function statusSewa(
+	t: Tiket,
+	sekarang: number,
+	toleransiMenit: number
+): { label: string; nada: Nada } {
+	if (isTelat(t, sekarang, toleransiMenit)) return { label: 'Telat', nada: 'merah' };
+	if (t.status === 'di-luar') return { label: 'Di tanganmu', nada: 'aktif' };
+	if (t.status === 'dipesan') return { label: 'Siap diambil', nada: 'aktif' };
+	if (t.status === 'selesai') return { label: 'Selesai', nada: 'ok' };
+	return { label: 'Batal', nada: 'netral' };
+}
+
+const LABEL_BOOKING: Record<StatusPermintaan, { label: string; nada: Nada }> = {
+	menunggu: { label: 'Menunggu konfirmasi', nada: 'aktif' },
+	diterima: { label: 'Diterima', nada: 'ok' },
+	ditolak: { label: 'Ditolak', nada: 'netral' },
+	dibatalkan: { label: 'Dibatalkan', nada: 'netral' },
+	kedaluwarsa: { label: 'Kedaluwarsa', nada: 'netral' }
+};
+export const statusBooking = (p: Permintaan, sekarang: number) =>
+	LABEL_BOOKING[statusPermintaan(p, sekarang)];
+
+/** (M9) Acara kalender untuk tiket: ambil (alarm 1 hari) dan pengembalian (alarm 1 hari dan 2 jam). */
+export function acaraTiket(t: Tiket, d: DataToko): Acara[] {
+	const barang = namaBarang(t, d);
+	const lokasi = [d.toko.nama, d.toko.area].filter(Boolean).join(', ');
+	const isi = komponenTiket(t, d)
+		.flatMap((g) => g.komponen.map((k) => (k.jumlah > 1 ? `${k.nama} ×${k.jumlah}` : k.nama)))
+		.join(', ');
+	const acara: Acara[] = [];
+	if (t.status === 'dipesan')
+		acara.push({
+			uid: `${t.id}-ambil`,
+			judul: `Ambil ${barang} di ${d.toko.nama}`,
+			mulai: Date.parse(t.ambil),
+			lokasi,
+			catatan: `Tiket ${t.nomor}. Bawa ${t.jaminan.jenis} untuk jaminan.`,
+			alarmMenit: [1440]
+		});
+	if (t.status === 'dipesan' || t.status === 'di-luar')
+		acara.push({
+			uid: `${t.id}-balik`,
+			judul: `Kembalikan ${barang} ke ${d.toko.nama}`,
+			mulai: Date.parse(t.janjiBalik),
+			lokasi,
+			catatan: `Tiket ${t.nomor}. Cek sebelum berangkat: ${isi}. Lewat ${d.toko.toleransiMenit} menit kena denda ${rupiah(d.toko.dendaPerJam)} per jam.`,
+			alarmMenit: [1440, 120]
+		});
+	return acara;
 }
 
 export const RAK_PENDEK: Record<string, string> = {
