@@ -217,3 +217,13 @@ test('kalender rak menampilkan booking yang diajukan', async ({ page }) => {
 	await bar.click();
 	await expect(page).toHaveURL(/\/permintaan\/BK-0001$/);
 });
+
+test('halaman depan: bagian dua arah dan tombol coba sebagai penyewa', async ({ page }) => {
+	await page.goto('/');
+	const dua = page.getByRole('region', { name: 'Toko dan penyewa melihat tiket yang sama.' });
+	await expect(dua.getByRole('heading', { level: 3 })).toHaveCount(4);
+	await dua.getByRole('button', { name: /Coba sebagai penyewa/ }).click();
+	await expect(page).toHaveURL(/\/sewa$/);
+	await page.goto('/');
+	await expect(page.getByRole('link', { name: /Buka Sewaku/ }).first()).toBeVisible();
+});

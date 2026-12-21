@@ -72,7 +72,7 @@
 <section id="fitur" aria-labelledby="judul-fitur" class="relative scroll-mt-16 bg-bg">
 	<div class="mx-auto max-w-[1200px] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
 		<div data-muncul class="max-w-[640px]">
-			<p class="label-seksi m-0">03 · Yang buku nota tidak bisa</p>
+			<p class="label-seksi m-0">04 · Yang buku nota tidak bisa</p>
 			<h2 id="judul-fitur" class="m-0 mt-3 text-layar text-tx">
 				Hal-hal yang selama ini kamu ingat sendiri.
 			</h2>

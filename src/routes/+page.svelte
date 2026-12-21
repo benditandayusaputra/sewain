@@ -10,6 +10,7 @@
 	import Foto from '$lib/ui/Foto.svelte';
 	import Ikon from '$lib/ui/Ikon.svelte';
 	import Alur from '$lib/ui/landing/Alur.svelte';
+	import DuaArah from '$lib/ui/landing/DuaArah.svelte';
 	import Fitur from '$lib/ui/landing/Fitur.svelte';
 	import Logo from '$lib/ui/Logo.svelte';
 	import Stempel from '$lib/ui/Stempel.svelte';
@@ -38,6 +39,12 @@
 		muat.picu();
 		toast.tampil('Masuk ke toko demo Rana Kamera.', 'ok');
 		goto('/hari-ini');
+	}
+
+	function cobaPenyewa() {
+		if (!sesi.masukPenyewaContoh()) return;
+		toast.tampil('Masuk sebagai Dimas, penyewa di Rana Kamera.', 'ok');
+		goto('/sewa');
 	}
 
 	const CATATAN = [
@@ -104,7 +111,7 @@
 				<Logo ukuran={28} teks={20} />
 			</a>
 			<nav aria-label="Bagian halaman" class="hidden items-center gap-1 lg:flex">
-				{#each [['#masalah', 'Masalahnya'], ['#alur', 'Cara menyewakan'], ['#fitur', 'Fitur']] as [href, teks] (href)}
+				{#each [['#masalah', 'Masalahnya'], ['#alur', 'Cara menyewakan'], ['#dua-arah', 'Untuk penyewa'], ['#fitur', 'Fitur']] as [href, teks] (href)}
 					<a
 						{href}
 						class="rounded-md px-3 py-2 text-kecil font-semibold text-tx-2 no-underline hover:text-tx"
@@ -168,8 +175,8 @@
 						</span>
 					</h1>
 					<p data-intro="naik" class="m-0 max-w-[520px] text-pengantar text-tx-2">
-						Sewain adalah meja sewa digital untuk toko rental kamera. Setiap unit, setiap baterai, dan setiap
-						jam telat tercatat, jadi barang pulang lengkap dan dendanya tertagih.
+						Sewain menghubungkan toko rental kamera dan penyewanya. Setiap unit, setiap baterai, dan setiap
+						jam telat tercatat, penyewa diingatkan sebelum jam balik, jadi barang pulang lengkap.
 					</p>
 					<div data-intro="naik" class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 						{#if buka}
@@ -179,6 +186,16 @@
 						{/if}
 						<Button varian="sekunder" href="#alur">Lihat cara menyewakan</Button>
 					</div>
+					{#if !buka}
+						<button
+							type="button"
+							data-intro="naik"
+							onclick={cobaPenyewa}
+							class="-mt-2 flex items-center gap-1 text-kecil font-semibold text-link hover:underline"
+						>
+							Kamu penyewa? Coba sebagai penyewa <Ikon nama="kanan" ukuran={15} tebal={2} />
+						</button>
+					{/if}
 				</div>
 
 				<!-- Tiket Dimas: jawaban dari pertanyaan di judul -->
@@ -378,7 +395,10 @@
 		<!-- ───────── 02 Alur menyewakan ───────── -->
 		<Alur />
 
-		<!-- ───────── 03 Pembeda ───────── -->
+		<!-- ───────── 03 Dua arah ───────── -->
+		<DuaArah oncoba={cobaPenyewa} />
+
+		<!-- ───────── 04 Pembeda ───────── -->
 		<Fitur />
 
 		<!-- ───────── Pita kode ───────── -->
@@ -439,6 +459,10 @@
 						<Button varian="sekunder" onclick={coba}>Coba dengan data contoh</Button>
 					{/if}
 				</div>
+				<p class="m-0 text-kecil text-tx-2">
+					Kamu penyewa? <a href="/daftar/penyewa" class="font-semibold text-link">Daftar sebagai penyewa</a> untuk
+					booking dan pengingat jam balik.
+				</p>
 			</div>
 		</section>
 	</main>

@@ -198,6 +198,24 @@ export function pasangLanding(root: HTMLElement): () => void {
 						}
 					}
 
+					// L9: dua arah. Booking muncul di HP penyewa, titik sinkron menyeberang, kabar muncul di HP toko.
+					const kartuPenyewa = satu('[data-sinkron-penyewa]');
+					if (kartuPenyewa)
+						gsap
+							.timeline({ scrollTrigger: { trigger: kartuPenyewa, start: 'top 75%' } })
+							.from(kartuPenyewa, { y: 24, opacity: 0, duration: 0.5, ease: 'power3.out' })
+							.fromTo(
+								q('[data-sinkron-titik]'),
+								{ x: -48, opacity: 0 },
+								{ x: 48, opacity: 1, duration: 0.6, ease: 'power2.inOut' }
+							)
+							.to(q('[data-sinkron-titik]'), { opacity: 0, duration: 0.2 })
+							.from(
+								q('[data-sinkron-toko]'),
+								{ scale: 0.85, opacity: 0, duration: 0.45, ease: 'back.out(1.8)' },
+								'-=0.15'
+							);
+
 					// L5: blok muncul berkelompok saat masuk layar.
 					const muncul = q('[data-muncul]');
 					if (muncul.length) gsap.set(muncul, { y: 48, opacity: 0 });
