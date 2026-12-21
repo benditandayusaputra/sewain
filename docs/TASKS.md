@@ -90,6 +90,22 @@ Setiap layar di milestone ini wajib punya versi skeleton (T15) dan animasi yang 
 - [ ] **T37 Pemeriksaan akhir (24 Des).** (Perlu dilakukan tim: kirim akun demo `demo@ranakamera.id` lewat kanal resmi.) Semua tautan publik bisa dibuka di jendela incognito, checklist guidebook sudah dicentang, kredit foto lengkap, dan akun demo dikirim lewat kanal resmi.
 - [ ] **T38 Submit** sebelum 25 Des 23.59 WIB.
 
+## M9 · Dua arah: toko dan penyewa (22 sampai 24 Des)
+
+Rencana dan alasan: `docs/RENCANA-DUA-ARAH.md`.
+
+- [ ] **P01 Domain.** Tipe `Permintaan` dan `AkunPenyewa`, alasan `diajukan` di `cekUnit`/`cekPaket`, `statusPermintaan` (kedaluwarsa dihitung), `terimaPermintaan` (tiket baru, nomor SW berikutnya, pelanggan dicocokkan lewat WA), `pengingat`, `kabarUntuk`, dan pembuat berkas `.ics`.
+  Terima: unit test untuk tahan unit, bentrok saat terima, kedaluwarsa, pengingat 24 jam dan 2 jam, telat Dimas Rp 30.000 di sisi penyewa, dan alasan tanpa nama penyewa lain.
+- [ ] **P02 Data.** Skema v2 dengan migrasi, kunci `sewain:permintaan:<tokoId>` dan `sewain:dilihat:<akunId>`, tulis dengan pola baca, ubah, simpan, akun penyewa Dimas dan Rara, pelanggan Rara, dan BK-0001.
+  Terima: tes seed membuktikan angka PRD bagian 9 tidak berubah.
+- [ ] **P03 Sesi dan sinkron.** Sesi per tab (`sessionStorage` dulu), masuk diarahkan sesuai peran, "Coba sebagai penyewa" tanpa mereset data contoh, daftar sebagai penyewa, dan event `storage` yang memuat ulang data dan memunculkan toast.
+- [ ] **P04 Layar penyewa.** Sewaku, Cari barang dan form booking, detail sewa (garis waktu, komponen yang harus kembali, Tambah ke kalender, Chat toko, Batalkan), Kabar, dan navigasi bawah 3 menu.
+- [ ] **P05 Sisi toko.** Seksi Permintaan booking di Hari ini, detail permintaan dengan Terima/Tolak, bar diajukan di kalender rak, lencana di navigasi, dan label "Dari aplikasi penyewa" di tiket.
+- [ ] **P06 Pengingat.** Kartu pengingat, toast antartab, berkas kalender dengan alarm, dan Notification API (opsional).
+- [ ] **P07 Halaman depan.** Bagian Dua arah dan tombol "Coba sebagai penyewa".
+- [ ] **P08 Uji.** E2E dua tab untuk alur juri 8 dan 9, axe untuk rute baru di empat gaya x dua mode, dan penjaga spasi.
+- [ ] **P09 Dokumen dan luaran.** PRD bagian 3, 5, 6, 7, 8, dan 9, DESIGN, MOTION, README (fitur, alur, batas sinkron satu browser), PDF dan video ulang, serta akun penyewa dikirim ke juri bersama akun toko.
+
 ## M8 · Halaman depan (21 Des)
 
 - [x] **L01 Halaman depan.** `/` berisi hero, masalah, alur menyewakan 4 langkah, pembeda, pita kode, dan ajakan akhir (DESIGN.md bagian 13), gerak ScrollTrigger L1 sampai L8 (MOTION.md bagian 6), 4 foto latar Unsplash lewat `pnpm foto`, e2e halaman depan + axe + penjaga spasi.

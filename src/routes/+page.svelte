@@ -173,9 +173,6 @@
 						{/if}
 						<Button varian="sekunder" href="#alur">Lihat cara menyewakan</Button>
 					</div>
-					<p data-intro="naik" class="m-0 font-mono text-ket tracking-caps text-mu uppercase">
-						Tanpa instal · HP dan laptop · Data di browser kamu
-					</p>
 				</div>
 
 				<!-- Tiket Dimas: jawaban dari pertanyaan di judul -->
