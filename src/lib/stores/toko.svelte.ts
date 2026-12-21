@@ -3,6 +3,7 @@ import type { Konteks } from '$lib/domain/aturan';
 import { kabarToko } from '$lib/domain/pengingat';
 import type { DataToko, Permintaan } from '$lib/domain/types';
 import { GalatSimpan, KUNCI, buatRepo, penyimpananBrowser, type Repo } from '$lib/data/repo';
+import { beritahu } from '$lib/notifikasi';
 import { teksKabar } from '$lib/tampil';
 import { toast } from './toast.svelte';
 
@@ -117,8 +118,10 @@ class TokoStore {
 		this.permintaan = repo().muatPermintaan(id);
 		for (const k of kabarToko(this.permintaan, this.sekarang, 0)
 			.filter((x) => !lama.has(x.id))
-			.slice(0, 2))
+			.slice(0, 2)) {
 			toast.tampil(teksKabar(k), 'info');
+			beritahu(teksKabar(k));
+		}
 	}
 
 	kosongkan() {

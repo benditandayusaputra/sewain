@@ -6,6 +6,7 @@ import { kabarPenyewa, type Kabar } from '$lib/domain/pengingat';
 import { tiketPenyewa } from '$lib/domain/permintaan';
 import type { AkunPenyewa, DataToko, Permintaan, Tiket } from '$lib/domain/types';
 import { ms } from '$lib/domain/waktu';
+import { beritahu } from '$lib/notifikasi';
 import { teksKabar } from '$lib/tampil';
 import { toast } from './toast.svelte';
 import { repo } from './toko.svelte';
@@ -122,6 +123,7 @@ class PenyewaStore {
 		const lama = new Set(this.kabar.map((k) => k.id));
 		this.toko = bacaSemuaToko();
 		const baru = this.kabar.filter((k) => !lama.has(k.id)).slice(0, 2);
+		for (const k of baru) beritahu(teksKabar(k));
 		for (const k of baru)
 			toast.tampil(
 				teksKabar(k),

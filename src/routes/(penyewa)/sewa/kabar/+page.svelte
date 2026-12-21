@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { jam, tanggalSingkat } from '$lib/format';
+	import { izinNotifikasi, mintaIzinNotifikasi } from '$lib/notifikasi';
 	import { penyewa } from '$lib/stores/penyewa.svelte';
 	import { teksKabar } from '$lib/tampil';
 	import Button from '$lib/ui/Button.svelte';
@@ -12,6 +13,11 @@
 	onMount(() => penyewa.tandaiDilihat());
 	const kabar = $derived(penyewa.kabar);
 	const tautan = (kode: string) => `/sewa/${kode}`;
+
+	let izin = $state(izinNotifikasi());
+	async function nyalakan() {
+		izin = await mintaIzinNotifikasi();
+	}
 </script>
 
 <svelte:head><title>Kabar · Sewain</title></svelte:head>
@@ -26,6 +32,28 @@
 			Jawaban toko, barang diambil, pengingat jam balik, dan nota selesai.
 		</p>
 	</div>
+
+	{#if izin !== 'tidak-didukung'}
+		<div
+			class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-sf-2 px-4 py-3"
+			aria-live="polite"
+		>
+			<p class="m-0 min-w-0 flex-1 text-ket text-tx-2">
+				{#if izin === 'granted'}
+					Notifikasi browser aktif. Kabar baru muncul walaupun tab ini ada di belakang, selama Sewain masih
+					terbuka.
+				{:else if izin === 'denied'}
+					Notifikasi browser diblokir. Izinkan dari pengaturan situs di browser kalau ingin menyalakannya.
+				{:else}
+					Mau diberi tahu walaupun sedang membuka tab lain? Notifikasi hanya bekerja selama Sewain terbuka;
+					untuk pengingat saat tertutup, pakai Tambah ke kalender di detail sewa.
+				{/if}
+			</p>
+			{#if izin === 'default'}
+				<Button varian="sekunder" ukuran="sedang" onclick={nyalakan}>Nyalakan notifikasi</Button>
+			{/if}
+		</div>
+	{/if}
 
 	{#if kabar.length}
 		<ul class="m-0 flex list-none flex-col gap-2 p-0" aria-live="polite">
