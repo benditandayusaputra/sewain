@@ -26,7 +26,7 @@ Kedua sisi memakai fungsi domain yang sama (`statusTiket`, `hitungDendaTelat`, `
 
 ## 3. Pengingat
 
-**Aturan** (fungsi murni `pengingat(tiket, sekarang, toko)`, dengan unit test):
+**Aturan** (fungsi murni `pengingatTiket(tiket, sekarang, aturan, tarifHarian)`, dengan unit test):
 - 24 jam sebelum jam ambil: "Besok ambil Fujifilm X-T30 #2 di Rana Kamera jam 10.00. Bawa KTM."
 - 24 jam dan 2 jam sebelum janji balik: "Kembalikan sebelum Sab 17.00. Cek: baterai 2, charger, kartu SD, strap." Daftar komponen diambil dari kondisi keluar, jadi pengingat sekaligus menjadi checklist pengembalian.
 - Lewat toleransi: telat, denda berjalan, dan tombol Chat toko.
@@ -73,7 +73,7 @@ interface Tiket { /* ...seperti sekarang */ permintaanId?: ID; } // asal dari ap
 - **Batal oleh penyewa** hanya saat status masih menunggu. Setelah diterima, pembatalan lewat chat toko.
 - **Privasi.** Alasan tidak tersedia yang tampil di sisi penyewa tidak menyebut nama penyewa lain ("Sudah dipesan sampai 12 Des"). Penyewa hanya melihat tiket dan permintaan miliknya.
 - **Permintaan tidak dihitung** di pemakaian rak, pendapatan, dan balik modal.
-- **Kabar** (pemberitahuan) diturunkan dari data lewat fungsi murni `kabarUntuk(akun, data, dilihat)`, bukan disimpan sebagai log terpisah.
+- **Kabar** (pemberitahuan) diturunkan dari data lewat fungsi murni `kabarPenyewa` dan `kabarToko`, bukan disimpan sebagai log terpisah.
 
 ## 6. Layar
 

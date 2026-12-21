@@ -110,6 +110,35 @@ export function teksAlasan(a: Alasan, d: DataToko, mulai: number): { teks: strin
 				merah: x.merah
 			};
 		}
+		case 'diajukan':
+			return { teks: `Diajukan ${a.permintaan.nama} ${tanggalSingkat(a.permintaan.ambil)}` };
+	}
+}
+
+/**
+ * (M9) Alasan untuk penyewa: tidak pernah menyebut penyewa lain, hanya kapan unit bisa dipakai lagi.
+ * `merah` tidak dipakai di sini karena telatnya bukan urusan penyewa ini.
+ */
+export function teksAlasanPenyewa(a: Alasan): string {
+	switch (a.jenis) {
+		case 'tiket':
+			return a.telat
+				? 'Belum kembali dari penyewa sebelumnya'
+				: `Sudah dipesan s.d. ${tanggalSingkat(a.tiket.janjiBalik)}`;
+		case 'diajukan':
+			return `Sedang diajukan s.d. ${tanggalSingkat(a.permintaan.janjiBalik)}`;
+		case 'servis':
+			return a.servis?.selesai ? `Servis s.d. ${tanggalSingkat(a.servis.selesai)}` : 'Sedang servis';
+		case 'nonaktif':
+			return 'Tidak disewakan';
+		case 'di-paket':
+			return `Sudah masuk ${a.paket.nama} yang kamu pilih`;
+		case 'dipilih-terpisah':
+			return `${singkat(a.unit)} sudah kamu pilih terpisah`;
+		case 'anggota': {
+			const x = teksAlasanPenyewa(a.alasan);
+			return `${singkat(a.unit)}: ${x.charAt(0).toLowerCase()}${x.slice(1)}`;
+		}
 	}
 }
 

@@ -6,8 +6,10 @@ import type {
 	Komponen,
 	Paket,
 	Pembayaran,
+	Permintaan,
 	Rupiah,
 	Servis,
+	StatusPermintaan,
 	StatusTiket,
 	Tiket,
 	Toko,
@@ -28,6 +30,8 @@ export interface Konteks {
 	paket: Paket[];
 	tiket: Tiket[];
 	servis: Servis[];
+	/** (M9) booking penyewa; yang masih menunggu ikut menahan unit */
+	permintaan?: Permintaan[];
 	sekarang: number;
 	toleransiMenit: number;
 }
@@ -46,8 +50,16 @@ export function statusTiket(t: Tiket, sekarang: number, toleransiMenit: number):
 	return isTelat(t, sekarang, toleransiMenit) ? 'telat' : t.status;
 }
 
-/** Semua unit yang ditahan tiket, paket dikembangkan menjadi unit anggotanya. */
-export function unitIdsTiket(t: Tiket, paket: Paket[]): ID[] {
+/** Masih menunggu saat jam ambil sudah lewat berarti kedaluwarsa (dihitung, seperti telat). */
+export function statusPermintaan(
+	p: Pick<Permintaan, 'status' | 'ambil'>,
+	sekarang: number
+): StatusPermintaan {
+	return p.status === 'menunggu' && sekarang >= ms(p.ambil) ? 'kedaluwarsa' : p.status;
+}
+
+/** Semua unit yang ditahan tiket atau booking, paket dikembangkan menjadi unit anggotanya. */
+export function unitIdsTiket(t: Pick<Tiket, 'item'>, paket: Paket[]): ID[] {
 	const ids = new Set<ID>();
 	for (const it of t.item) {
 		if (it.unitId) ids.add(it.unitId);
@@ -83,12 +95,15 @@ export type Alasan =
 	| { jenis: 'nonaktif' }
 	| { jenis: 'di-paket'; paket: Paket }
 	| { jenis: 'dipilih-terpisah'; unit: Unit }
-	| { jenis: 'anggota'; unit: Unit; alasan: Alasan };
+	| { jenis: 'anggota'; unit: Unit; alasan: Alasan }
+	| { jenis: 'diajukan'; permintaan: Permintaan };
 
 interface OpsiCek {
 	keranjang?: Keranjang;
 	/** abaikan tiket ini (misalnya saat mengubah tiket itu sendiri) */
 	kecualiTiketId?: ID;
+	/** abaikan booking ini (saat toko menimbang booking itu sendiri) */
+	kecualiPermintaanId?: ID;
 }
 
 /** `null` artinya tersedia. Kalau tidak, alasannya. */
@@ -117,7 +132,17 @@ export function cekUnit(unit: Unit, rentang: Rentang, ctx: Konteks, opsi: OpsiCe
 			telat = tTelat;
 		}
 	}
-	return bentrok ? { jenis: 'tiket', tiket: bentrok, telat } : null;
+	if (bentrok) return { jenis: 'tiket', tiket: bentrok, telat };
+
+	// Booking yang masih menunggu menahan unit sampai ditanggapi atau kedaluwarsa.
+	const diajukan = ctx.permintaan?.find(
+		(p) =>
+			p.id !== opsi.kecualiPermintaanId &&
+			statusPermintaan(p, ctx.sekarang) === 'menunggu' &&
+			unitIdsTiket(p, ctx.paket).includes(unit.id) &&
+			beririsan({ mulai: ms(p.ambil), selesai: ms(p.janjiBalik) }, rentang)
+	);
+	return diajukan ? { jenis: 'diajukan', permintaan: diajukan } : null;
 }
 
 export const isUnitTersedia = (unit: Unit, rentang: Rentang, ctx: Konteks, opsi?: OpsiCek) =>
@@ -129,7 +154,10 @@ export function cekPaket(paket: Paket, rentang: Rentang, ctx: Konteks, opsi: Ops
 	const terpisah = anggota.find((u) => opsi.keranjang?.unitIds.includes(u.id));
 	if (terpisah) return { jenis: 'dipilih-terpisah', unit: terpisah };
 	for (const u of anggota) {
-		const a = cekUnit(u, rentang, ctx, { kecualiTiketId: opsi.kecualiTiketId });
+		const a = cekUnit(u, rentang, ctx, {
+			kecualiTiketId: opsi.kecualiTiketId,
+			kecualiPermintaanId: opsi.kecualiPermintaanId
+		});
 		if (a) return { jenis: 'anggota', unit: u, alasan: a };
 	}
 	return null;

@@ -35,6 +35,17 @@ export interface Akun {
 	sandiHash: string;
 }
 
+/** (M9) Akun penyewa: tidak terikat satu toko, dicocokkan ke pelanggan toko lewat nomor WA. */
+export interface AkunPenyewa {
+	id: ID;
+	nama: string;
+	/** email atau WA */
+	login: string;
+	wa: string;
+	peran: 'penyewa';
+	sandiHash: string;
+}
+
 export interface Komponen {
 	id: ID;
 	nama: string;
@@ -144,6 +155,34 @@ export interface Tiket {
 	kembaliPada?: ISODateTime;
 	tagihan: BarisTagihan[];
 	pembayaran: Pembayaran[];
+	/** (M9) tiket ini lahir dari booking penyewa */
+	permintaanId?: ID;
+}
+
+export type StatusPermintaanSimpan = 'menunggu' | 'diterima' | 'ditolak' | 'dibatalkan';
+/** "kedaluwarsa" dihitung (masih menunggu saat jam ambil lewat), tidak disimpan. */
+export type StatusPermintaan = StatusPermintaanSimpan | 'kedaluwarsa';
+
+/** (M9) Booking dari penyewa. Disimpan di kunci terpisah per toko, bukan di DataToko. */
+export interface Permintaan {
+	id: ID;
+	/** BK-0001 */
+	kode: string;
+	tokoId: ID;
+	akunPenyewaId: ID;
+	nama: string;
+	wa: string;
+	item: ItemTiket[];
+	ambil: ISODateTime;
+	janjiBalik: ISODateTime;
+	jaminan: JenisJaminan;
+	catatan?: string;
+	status: StatusPermintaanSimpan;
+	alasanTolak?: string;
+	tiketId?: ID;
+	dibuatPada: ISODateTime;
+	/** waktu status berubah dari menunggu (diterima, ditolak, atau dibatalkan) */
+	ditanggapiPada?: ISODateTime;
 }
 
 export interface Servis {

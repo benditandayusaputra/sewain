@@ -94,7 +94,7 @@ Setiap layar di milestone ini wajib punya versi skeleton (T15) dan animasi yang 
 
 Rencana dan alasan: `docs/RENCANA-DUA-ARAH.md`.
 
-- [ ] **P01 Domain.** Tipe `Permintaan` dan `AkunPenyewa`, alasan `diajukan` di `cekUnit`/`cekPaket`, `statusPermintaan` (kedaluwarsa dihitung), `terimaPermintaan` (tiket baru, nomor SW berikutnya, pelanggan dicocokkan lewat WA), `pengingat`, `kabarUntuk`, dan pembuat berkas `.ics`.
+- [x] **P01 Domain.** Tipe `Permintaan` dan `AkunPenyewa`, alasan `diajukan` di `cekUnit`/`cekPaket`, `statusPermintaan` (kedaluwarsa dihitung), `buatPermintaan`, `terimaPermintaan` (tiket baru, nomor SW berikutnya, pelanggan dicocokkan lewat WA), `tolakPermintaan`, `batalkanPermintaan` (`domain/permintaan.ts`), `pengingatTiket`, `kabarPenyewa`, `kabarToko` (`domain/pengingat.ts`), teks alasan untuk penyewa (`tampil.ts`), dan berkas `.ics` (`ics.ts`).
   Terima: unit test untuk tahan unit, bentrok saat terima, kedaluwarsa, pengingat 24 jam dan 2 jam, telat Dimas Rp 30.000 di sisi penyewa, dan alasan tanpa nama penyewa lain.
 - [ ] **P02 Data.** Skema v2 dengan migrasi, kunci `sewain:permintaan:<tokoId>` dan `sewain:dilihat:<akunId>`, tulis dengan pola baca, ubah, simpan, akun penyewa Dimas dan Rara, pelanggan Rara, dan BK-0001.
   Terima: tes seed membuktikan angka PRD bagian 9 tidak berubah.
