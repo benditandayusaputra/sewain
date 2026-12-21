@@ -1,24 +1,29 @@
 // Data contoh harus menghasilkan angka yang sama dengan export desain (PRD bagian 9).
+import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
 	cekPaket,
 	cekUnit,
 	kalimatRingkasan,
+	nomorTiketBerikut,
 	persenBalikModal,
+	tarifTiket,
 	ringkasanHariIni,
 	type Konteks
 } from '$lib/domain/aturan';
 import { pemakaianRak, susunKalender } from '$lib/domain/kalender';
+import { kabarToko, pengingatTiket } from '$lib/domain/pengingat';
+import { cekPermintaan, samaWa, tiketPenyewa } from '$lib/domain/permintaan';
 import { hariKe, pada } from '$lib/domain/waktu';
 import { durasi } from '$lib/format';
-import { buatDataContoh } from './seed';
+import { AKUN_PENYEWA_DEMO, buatDataContoh } from './seed';
 
 // Uji di beberapa tanggal supaya relatif-ke-hari-ini benar kapan pun juri membuka.
 const TANGGAL = ['2026-12-09T08:00:00+07:00', '2027-02-28T23:30:00+07:00', '2026-12-31T01:00:00+07:00'];
 
 for (const tgl of TANGGAL) {
 	describe(`data contoh pada ${tgl}`, () => {
-		const { data } = buatDataContoh(Date.parse(tgl));
+		const { data, permintaan } = buatDataContoh(Date.parse(tgl));
 		const H = hariKe(Date.parse(tgl));
 		const sekarang = Date.parse(data.toko.demo!.tanggal);
 		const ctx: Konteks = { ...data, sekarang, toleransiMenit: data.toko.toleransiMenit };
@@ -106,7 +111,46 @@ for (const tgl of TANGGAL) {
 			]);
 		});
 
+		it('BK-0001 milik Rara menahan LNS-01 H+4 sampai H+5 tanpa mengganggu alur juri', () => {
+			const ctxP: Konteks = { ...ctx, permintaan };
+			expect(permintaan.map((p) => [p.kode, p.status, p.akunPenyewaId])).toEqual([
+				['BK-0001', 'menunggu', 'p-rara']
+			]);
+			expect(cekPermintaan(permintaan[0], ctxP)).toEqual([]);
+			const lns = data.units.find((u) => u.kode === 'LNS-01')!;
+			expect(
+				cekUnit(lns, { mulai: pada(H + 4, '12.00'), selesai: pada(H + 4, '13.00') }, ctxP)
+			).toMatchObject({
+				jenis: 'diajukan'
+			});
+			// Alur juri nomor 4 tetap: X-T30 #2, Rode, dan Paket Vlog bisa di H+1 sampai H+3.
+			const rentang = { mulai: pada(H + 1, '00.00'), selesai: pada(H + 3, '00.00') };
+			const tersedia = data.units.filter((u) => !cekUnit(u, rentang, ctxP)).map((u) => u.kode);
+			expect(tersedia.sort()).toEqual(['AUD-01', 'CAM-04', 'GMB-01']);
+			expect(Date.parse(permintaan[0].dibuatPada)).toBeLessThan(sekarang);
+			expect(kabarToko(permintaan, sekarang, 0).map((k) => k.kode)).toEqual(['BK-0001']);
+		});
+
+		it('akun penyewa contoh cocok dengan pelanggan dan melihat tiketnya sendiri', () => {
+			const hash = createHash('sha256').update('penyewa24').digest('hex');
+			for (const a of AKUN_PENYEWA_DEMO) {
+				expect(a.sandiHash).toBe(hash);
+				expect(data.pelanggan.filter((p) => samaWa(p.wa, a.wa))).toHaveLength(1);
+			}
+			const [dimas, rara] = AKUN_PENYEWA_DEMO;
+			const sw1207 = tiketPenyewa(dimas.wa, data).find((t) => t.nomor === 'SW-1207')!;
+			expect(
+				pengingatTiket(sw1207, sekarang, data.toko, tarifTiket(sw1207, data.units, data.paket))
+			).toMatchObject({
+				jenis: 'telat',
+				denda: { jumlah: 30_000 }
+			});
+			const milikRara = tiketPenyewa(rara.wa, data);
+			expect(milikRara.map((t) => [t.status, t.item[0].unitId])).toEqual([['selesai', 'u-cam-04']]);
+		});
+
 		it('nomor tiket unik, 4 angka, dan riwayat sebelum SW-1207', () => {
+			expect(nomorTiketBerikut(data.tiket)).toBe('SW-1218');
 			const nomor = data.tiket.map((t) => t.nomor);
 			expect(new Set(nomor).size).toBe(nomor.length);
 			for (const n of nomor) expect(n).toMatch(/^SW-\d{4}$/);

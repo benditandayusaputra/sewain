@@ -41,7 +41,7 @@ Kedua sisi memakai fungsi domain yang sama (`statusTiket`, `hitungDendaTelat`, `
 
 Push notification saat aplikasi tertutup tidak mungkin tanpa server. Ini ditulis terus terang di README.
 
-## 4. Model data (skema v2)
+## 4. Model data
 
 ```ts
 type Akun = AkunToko | AkunPenyewa;
@@ -62,7 +62,7 @@ interface Tiket { /* ...seperti sekarang */ permintaanId?: ID; } // asal dari ap
 ```
 
 - Status `kedaluwarsa` tidak disimpan tetapi dihitung (menunggu dan jam ambil sudah lewat), sama seperti `telat`.
-- Migrasi `VERSI_SKEMA` 1 ke 2: data toko lama tetap terbaca. Akun lama otomatis menjadi `AkunToko`.
+- Tidak perlu migrasi: `DataToko` tidak berubah bentuk (`permintaanId` opsional) dan akun lama sudah cocok dengan `AkunToko`, jadi `VERSI_SKEMA` tetap 1.
 - **Kenapa permintaan disimpan di kunci terpisah:** penyewa tidak pernah menulis `sewain:toko:<id>`. Data toko hanya ditulis tab toko, jadi peluang dua tab saling menimpa jauh lebih kecil.
 
 ## 5. Aturan bisnis baru (di `src/lib/domain/`, wajib unit test)

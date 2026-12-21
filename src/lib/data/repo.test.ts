@@ -41,6 +41,28 @@ describe('repositori localStorage', () => {
 		s.setItem('sewain:toko:x', '{rusak');
 		expect(buatRepo(s).muatToko('x')).toBeNull();
 	});
+	it('dua tab menulis booking tanpa saling menimpa (baca, ubah, simpan)', () => {
+		const s = penyimpananMemori();
+		const { permintaan } = buatDataContoh();
+		const tabToko = buatRepo(s);
+		const tabPenyewa = buatRepo(s);
+		expect(tabToko.muatPermintaan('t-rana')).toEqual([]);
+		tabPenyewa.ubahPermintaan('t-rana', (p) => void p.push(permintaan[0]));
+		const hasil = tabToko.ubahPermintaan(
+			't-rana',
+			(p) => void p.push({ ...permintaan[0], id: 'bk-2', kode: 'BK-0002' })
+		);
+		expect(hasil.map((p) => p.kode)).toEqual(['BK-0001', 'BK-0002']);
+		expect(tabPenyewa.muatPermintaan('t-rana')).toHaveLength(2);
+	});
+	it('booking rusak atau bukan daftar dianggap kosong; tanda dilihat bawaan 0', () => {
+		const s = penyimpananMemori();
+		s.setItem('sewain:permintaan:x', '{"bukan":"daftar"}');
+		expect(buatRepo(s).muatPermintaan('x')).toEqual([]);
+		expect(buatRepo(s).muatDilihat('p-dimas')).toBe(0);
+		buatRepo(s).simpanDilihat('p-dimas', 1234);
+		expect(buatRepo(s).muatDilihat('p-dimas')).toBe(1234);
+	});
 	it('kuota penuh saat aplikasi dibuka tetap memakai data lama (tidak keluar sendiri)', () => {
 		const asli = penyimpananMemori();
 		asli.setItem('sewain:sesi', 'a-demo');

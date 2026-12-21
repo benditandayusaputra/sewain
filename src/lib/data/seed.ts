@@ -4,12 +4,14 @@
 import { barisSewa, hariSewa, tarifTiket } from '$lib/domain/aturan';
 import type {
 	Akun,
+	AkunPenyewa,
 	DataToko,
 	JenisJaminan,
 	Komponen,
 	MetodeBayar,
 	Paket,
 	Pelanggan,
+	Permintaan,
 	Tiket,
 	Unit
 } from '$lib/domain/types';
@@ -27,6 +29,30 @@ export const AKUN_DEMO: Akun = {
 	// SHA-256 dari "ranakamera24" (akun demo, dikirim lewat kanal resmi lomba)
 	sandiHash: 'eebd8cf3f02309a8f22d577e5cd0beabbcbaef67f046df789166c93a71d13870'
 };
+
+/**
+ * (M9) Akun penyewa contoh. Kata sandi keduanya "penyewa24" (SHA-256 di bawah), dikirim ke juri lewat
+ * kanal resmi bersama akun toko. Nomor WA sama dengan pelanggan Rana Kamera, jadi tiketnya langsung terlihat.
+ */
+const SANDI_PENYEWA = '82ed38d89cc6450705d3380a0958ec0ff4f5bc15bdc9e0be922228b4ab545575';
+export const AKUN_PENYEWA_DEMO: AkunPenyewa[] = [
+	{
+		id: 'p-dimas',
+		nama: 'Dimas',
+		login: '081298765432',
+		wa: '081298765432',
+		peran: 'penyewa',
+		sandiHash: SANDI_PENYEWA
+	},
+	{
+		id: 'p-rara',
+		nama: 'Rara Anindita',
+		login: '081390001234',
+		wa: '081390001234',
+		peran: 'penyewa',
+		sandiHash: SANDI_PENYEWA
+	}
+];
 
 /** Foto "kembali" yang sudah disiapkan untuk demo terima barang. */
 export const FOTO_KEMBALI_CONTOH: Record<string, string> = {
@@ -222,7 +248,8 @@ const PELANGGAN_UTAMA: Pelanggan[] = [
 		wa: '02153667788',
 		catatan: 'Studio foto produk. Bayar lewat transfer.'
 	},
-	{ id: 'c-fajar', nama: 'Fajar', wa: '085600112233' }
+	{ id: 'c-fajar', nama: 'Fajar', wa: '085600112233' },
+	{ id: 'c-rara', nama: 'Rara Anindita', wa: '081390001234', catatan: 'Booking lewat aplikasi penyewa.' }
 ];
 
 const NAMA_RIWAYAT = [
@@ -284,6 +311,8 @@ const JAMINAN: JenisJaminan[] = ['KTP', 'KTM', 'SIM'];
 export interface HasilSeed {
 	data: DataToko;
 	akun: Akun;
+	/** (M9) booking penyewa, disimpan di kunci terpisah */
+	permintaan: Permintaan[];
 }
 
 /** Buat data contoh. `sekarang` hanya menentukan tanggal H; jamnya selalu 18.55. */
@@ -530,6 +559,10 @@ export function buatDataContoh(sekarang: number = Date.now()): HasilSeed {
 	}
 
 	riwayat.sort((a, b) => Date.parse(a.ambil) - Date.parse(b.ambil));
+	// Rara (akun penyewa contoh) mendapat sewa X-T30 #2 terakhir minggu ini. Hanya penyewanya yang
+	// berganti, jadi nomor tiket, pemakaian rak, dan balik modal tidak bergeser.
+	const sewaRara = riwayat.filter((r) => r.item[0].unitId === 'u-cam-04' && !r.telatMenit).at(-1);
+	if (sewaRara) sewaRara.pelangganId = 'c-rara';
 	const nomorAwal = 1207 - riwayat.length;
 	const pelangganRiwayat = NAMA_RIWAYAT.map((nama, i) => ({
 		id: `c-r${i}`,
@@ -576,8 +609,28 @@ export function buatDataContoh(sekarang: number = Date.now()): HasilSeed {
 		};
 	});
 
+	// BK-0001: Rara mengajukan Sigma 30mm, di luar unit dan tanggal yang dipakai alur juri.
+	const permintaan: Permintaan[] = [
+		{
+			id: 'bk-0001',
+			kode: 'BK-0001',
+			tokoId: TOKO_DEMO_ID,
+			akunPenyewaId: 'p-rara',
+			nama: 'Rara Anindita',
+			wa: '081390001234',
+			item: [{ unitId: 'u-lns-01' }],
+			ambil: t(4, '10.00'),
+			janjiBalik: t(5, '17.00'),
+			jaminan: 'KTM',
+			catatan: 'Untuk foto wisuda. Hood-nya ikut, ya?',
+			status: 'menunggu',
+			dibuatPada: t(0, '17.42')
+		}
+	];
+
 	return {
 		akun: AKUN_DEMO,
+		permintaan,
 		data: {
 			versi: VERSI_SKEMA,
 			toko: {

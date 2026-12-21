@@ -1,5 +1,5 @@
 // Repositori localStorage per toko, dengan versi skema dan migrasi.
-import type { Akun, DataToko } from '$lib/domain/types';
+import type { Akun, DataToko, Permintaan } from '$lib/domain/types';
 import { VERSI_SKEMA } from './seed';
 
 export type PenyimpananLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -8,7 +8,11 @@ export const KUNCI = {
 	akun: 'sewain:akun',
 	sesi: 'sewain:sesi',
 	tema: 'sewain:tema',
-	toko: (id: string) => `sewain:toko:${id}`
+	toko: (id: string) => `sewain:toko:${id}`,
+	/** (M9) booking penyewa per toko. Hanya kunci ini yang ditulis tab penyewa. */
+	permintaan: (tokoId: string) => `sewain:permintaan:${tokoId}`,
+	/** (M9) waktu terakhir Kabar dibuka, untuk tanda belum dibaca */
+	dilihat: (akunId: string) => `sewain:dilihat:${akunId}`
 };
 
 export class GalatSimpan extends Error {
@@ -71,6 +75,11 @@ export function buatRepo(s: PenyimpananLike) {
 			);
 		}
 	};
+	const muatPermintaan = (tokoId: string): Permintaan[] => {
+		const d = baca<unknown>(KUNCI.permintaan(tokoId));
+		return Array.isArray(d) ? (d as Permintaan[]) : [];
+	};
+	const simpanPermintaan = (tokoId: string, p: Permintaan[]) => tulis(KUNCI.permintaan(tokoId), p);
 	return {
 		muatToko(id: string): DataToko | null {
 			const d = baca<DataMentah>(KUNCI.toko(id));
@@ -87,6 +96,24 @@ export function buatRepo(s: PenyimpananLike) {
 		},
 		simpanAkun(akun: Akun[]) {
 			tulis(KUNCI.akun, akun);
+		},
+		muatPermintaan,
+		simpanPermintaan,
+		/**
+		 * Baca, ubah, simpan. Selalu mulai dari isi penyimpanan terbaru (bukan salinan di memori),
+		 * supaya tab toko dan tab penyewa tidak saling menimpa.
+		 */
+		ubahPermintaan(tokoId: string, fn: (p: Permintaan[]) => void): Permintaan[] {
+			const p = muatPermintaan(tokoId);
+			fn(p);
+			simpanPermintaan(tokoId, p);
+			return p;
+		},
+		muatDilihat(akunId: string): number {
+			return Number(baca<number>(KUNCI.dilihat(akunId))) || 0;
+		},
+		simpanDilihat(akunId: string, pada: number) {
+			tulis(KUNCI.dilihat(akunId), pada);
 		}
 	};
 }

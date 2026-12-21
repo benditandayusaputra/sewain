@@ -62,8 +62,8 @@ class Sesi {
 	}
 
 	#isiContoh(akun: Akun) {
-		const { data } = buatDataContoh();
-		if (!toko.pasang(data)) return false;
+		const { data, permintaan } = buatDataContoh();
+		if (!toko.pasang(data, permintaan)) return false;
 		this.akun = akun;
 		return true;
 	}
