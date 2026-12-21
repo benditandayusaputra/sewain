@@ -5,6 +5,7 @@
 	import { muat } from '$lib/stores/muat.svelte';
 	import { sesi } from '$lib/stores/sesi.svelte';
 	import { toko } from '$lib/stores/toko.svelte';
+	import { permintaanMenunggu } from '$lib/domain/pengingat';
 	import NavBawah from '$lib/ui/shell/NavBawah.svelte';
 	import Sidebar from '$lib/ui/shell/Sidebar.svelte';
 
@@ -23,6 +24,8 @@
 		// abaikan
 	}
 	muat.picuSekaliPerSesi();
+	// M9: jumlah booking penyewa yang menunggu jawaban, sebagai lencana di menu Hari ini.
+	const menunggu = $derived(toko.data ? permintaanMenunggu(toko.permintaan, toko.sekarang).length : 0);
 </script>
 
 {#if sesi.akun && toko.data}
@@ -59,5 +62,5 @@
 			{/key}
 		</div>
 	</div>
-	<NavBawah />
+	<NavBawah lencana={menunggu ? { '/hari-ini': menunggu } : {}} />
 {/if}

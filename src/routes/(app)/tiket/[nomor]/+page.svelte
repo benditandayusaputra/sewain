@@ -27,6 +27,8 @@
 
 	const d = $derived(toko.data!);
 	const t = $derived(toko.tiket(page.params.nomor ?? ''));
+	// M9: tiket yang lahir dari booking penyewa.
+	const asal = $derived(t?.permintaanId ? toko.permintaan.find((p) => p.id === t.permintaanId) : undefined);
 	const status = $derived(t ? statusTiket(t, toko.sekarang, d.toko.toleransiMenit) : null);
 	const pel = $derived(t ? toko.pelanggan(t.pelangganId) : undefined);
 	const tg = $derived(t ? hitungTagihan(t.tagihan, t.pembayaran) : null);
@@ -97,6 +99,12 @@
 								<span class="text-sedang font-bold">{namaBarang(t, d)}</span>
 								<span class="font-mono text-ket text-mu">{kodeBarang(t, d)}</span>
 								<span class="text-label text-mu">{pel?.nama} · <span class="font-mono">{pel?.wa}</span></span>
+								{#if asal}<a
+										href="/permintaan/{asal.kode}"
+										class="self-start rounded-xs border border-dotted border-tx-2 px-1.5 py-0.5 font-mono text-mikro font-semibold tracking-caps text-tx uppercase no-underline"
+									>
+										Dari aplikasi penyewa · {asal.kode}
+									</a>{/if}
 								{#if status === 'telat'}<span class="text-label font-bold text-late-ink">
 										Lewat {durasi(toko.sekarang - Date.parse(t.janjiBalik))}
 									</span>{/if}

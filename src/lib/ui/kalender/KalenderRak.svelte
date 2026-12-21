@@ -75,7 +75,8 @@
 		'di-luar': 'sedang disewa',
 		dipesan: 'dipesan',
 		telat: 'belum kembali',
-		paket: 'tertahan'
+		paket: 'tertahan',
+		diajukan: 'diajukan'
 	};
 	function labelAria(b: Bar, r: BarisKalender) {
 		const awal = awalHari(hariAwal + b.dari) + 43_200_000;
@@ -84,12 +85,17 @@
 			b.dari === b.sampai ? tglBulan(awal) : `${tglBulan(awal).split(' ')[0]} sampai ${tglBulan(akhir)}`;
 		const siapa = b.tiket ? toko.nama(b.tiket.pelangganId) : '';
 		if (b.servis) return `${r.kode} ${r.nama}, ${b.label}, ${waktu}`;
+		if (b.permintaan)
+			return `${r.kode} ${r.nama}, booking diajukan ${b.permintaan.nama}, ${waktu}, menunggu jawaban, ${b.permintaan.kode}`;
 		if (b.jenis === 'telat')
 			return `${r.kode} ${r.nama}, belum kembali dari ${siapa}, ${b.label}, tiket ${b.tiket?.nomor}`;
 		if (b.unit) return `${r.kode} ${r.nama}, tertahan karena ${b.unit.nama} disewa ${siapa}, ${waktu}`;
 		return `${r.kode} ${r.nama}, ${JENIS_TEKS[b.jenis]} ${siapa}, ${waktu}, tiket ${b.tiket?.nomor}`;
 	}
-	const buka = (b: Bar) => goto(b.servis ? '/servis' : `/tiket/${b.tiket?.nomor}`);
+	const buka = (b: Bar) =>
+		goto(
+			b.servis ? '/servis' : b.permintaan ? `/permintaan/${b.permintaan.kode}` : `/tiket/${b.tiket?.nomor}`
+		);
 
 	// Panah kiri/kanan pindah antar bar dalam baris, atas/bawah ke bar terdekat di baris lain.
 	function navigasi(e: KeyboardEvent) {
@@ -128,7 +134,8 @@
 		'di-luar': 'bg-rent text-on-rent',
 		dipesan: 'border-[1.5px] border-dashed border-book text-mu bg-transparent',
 		telat: 'bg-late text-on-late font-bold',
-		paket: 'bg-hatch text-tx'
+		paket: 'bg-hatch text-tx',
+		diajukan: 'border-[1.5px] border-dotted border-tx-2 bg-sf-2 text-tx'
 	};
 </script>
 
@@ -174,6 +181,9 @@
 			</li>
 			<li class="flex items-center gap-1.5">
 				<span class="h-2 w-3.5 rounded-xs bg-hatch"></span>Paket tertahan
+			</li>
+			<li class="flex items-center gap-1.5">
+				<span class="h-2 w-3.5 rounded-xs border-[1.5px] border-dotted border-tx-2"></span>Diajukan penyewa
 			</li>
 		</ul>
 	</div>

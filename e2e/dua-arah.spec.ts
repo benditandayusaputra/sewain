@@ -160,3 +160,60 @@ test('kabar: tanda baru hilang setelah dibuka', async ({ page }) => {
 	await page.reload();
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tidak ada kabar baru');
 });
+
+test('toko meninjau BK-0001 dari Rara dan menolaknya dengan alasan', async ({ page }) => {
+	await page.goto('/masuk');
+	await page.getByRole('button', { name: /Coba dengan data contoh/ }).click();
+	const seksi = page.getByRole('region', { name: /Permintaan booking/ });
+	await expect(seksi).toContainText('Rara Anindita');
+	await seksi.getByRole('link', { name: /Tinjau/ }).click();
+	await expect(page).toHaveURL(/\/permintaan\/BK-0001$/);
+	await expect(page.getByText('Pelanggan lama:')).toBeVisible();
+	await page.getByRole('button', { name: 'Tolak', exact: true }).click();
+	await page.getByRole('button', { name: 'Tolak booking' }).click();
+	await expect(page.locator('#alasan-err')).toContainText('Tulis alasan');
+	await page.getByRole('button', { name: 'Unit sedang diservis' }).click();
+	await page.getByRole('button', { name: 'Tolak booking' }).click();
+	await expect(page.getByText('Ditolak: Unit sedang diservis.')).toBeVisible();
+	await page.goto('/hari-ini');
+	await expect(page.getByRole('region', { name: /Permintaan booking/ })).toHaveCount(0);
+});
+
+test('dua tab: penyewa booking, toko menerima, penyewa langsung tahu', async ({ page, context }) => {
+	await page.goto('/masuk');
+	await page.getByRole('button', { name: /Coba dengan data contoh/ }).click();
+	await expect(page).toHaveURL(/\/hari-ini$/);
+	const tab2 = await context.newPage();
+	await cobaPenyewa(tab2, '/masuk?ganti=1');
+
+	await tab2.goto('/sewa/toko/t-rana');
+	await tab2.getByRole('button', { name: /^DJI Osmo Pocket 3/ }).click();
+	await tab2.getByRole('link', { name: /Ajukan booking/ }).click();
+	await tab2.getByText('KTP', { exact: true }).click();
+	await tab2.getByRole('button', { name: 'Kirim booking' }).click();
+	await expect(tab2).toHaveURL(/\/sewa\/BK-0002$/);
+
+	// Tab toko mendapat kabar tanpa dimuat ulang.
+	await expect(page.getByRole('status').getByText('Booking baru dari Dimas (BK-0002).')).toBeVisible();
+	await page.goto('/permintaan/BK-0002');
+	await expect(page.getByText('telat', { exact: false }).first()).toBeVisible();
+	await page.getByRole('button', { name: 'Terima, jadikan tiket' }).click();
+	await expect(page).toHaveURL(/\/tiket\/SW-1218$/);
+	await expect(page.getByRole('link', { name: /Dari aplikasi penyewa · BK-0002/ })).toBeVisible();
+
+	await expect(tab2.getByRole('status').getByText(/Booking BK-0002 diterima/)).toBeVisible();
+	await expect(tab2.getByText('Diterima', { exact: true })).toBeVisible();
+	await tab2.getByRole('link', { name: /Lihat tiket SW-1218/ }).click();
+	await expect(tab2.getByText('Siap diambil', { exact: true })).toBeVisible();
+});
+
+test('kalender rak menampilkan booking yang diajukan', async ({ page }) => {
+	test.skip((page.viewportSize()?.width ?? 0) < 1024, 'kalender penuh hanya di desktop');
+	await page.goto('/masuk');
+	await page.getByRole('button', { name: /Coba dengan data contoh/ }).click();
+	await page.goto('/kalender');
+	const bar = page.getByRole('button', { name: /booking diajukan Rara Anindita/ });
+	await expect(bar).toBeVisible();
+	await bar.click();
+	await expect(page).toHaveURL(/\/permintaan\/BK-0001$/);
+});

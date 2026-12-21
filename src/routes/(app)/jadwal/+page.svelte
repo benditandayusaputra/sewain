@@ -20,13 +20,15 @@
 		'di-luar': 'bg-rent',
 		dipesan: 'border-[1.5px] border-dashed border-book',
 		telat: 'bg-late',
-		paket: 'bg-hatch'
+		paket: 'bg-hatch',
+		diajukan: 'border-[1.5px] border-dotted border-tx-2'
 	} as const;
 	const TEKS = {
 		'di-luar': 'di luar',
 		dipesan: 'dipesan',
 		telat: 'belum kembali',
-		paket: 'tertahan'
+		paket: 'tertahan',
+		diajukan: 'diajukan, menunggu jawaban'
 	} as const;
 </script>
 
@@ -96,7 +98,11 @@
 									{#each r.bar as b, j (j)}
 										<li>
 											<a
-												href={b.tiket ? `/tiket/${b.tiket.nomor}` : '/servis'}
+												href={b.permintaan
+													? `/permintaan/${b.permintaan.kode}`
+													: b.tiket
+														? `/tiket/${b.tiket.nomor}`
+														: '/servis'}
 												class="flex items-center gap-2 text-tx no-underline hover:underline"
 											>
 												<span class="h-2.5 w-4 shrink-0 rounded-xs {WARNA[b.jenis]}"></span>
@@ -129,5 +135,8 @@
 			<span class="h-2 w-3.5 rounded-xs bg-late"></span>Belum kembali
 		</li>
 		<li class="flex items-center gap-1.5"><span class="h-2 w-3.5 rounded-xs bg-hatch"></span>Tertahan</li>
+		<li class="flex items-center gap-1.5">
+			<span class="h-2 w-3.5 rounded-xs border-[1.5px] border-dotted border-tx-2"></span>Diajukan
+		</li>
 	</ul>
 </div>

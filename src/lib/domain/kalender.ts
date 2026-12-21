@@ -1,9 +1,10 @@
 // Bar kalender rak dan pemakaian rak, dihitung dari tiket. Murni, tanpa UI.
-import { isTelat, rentangServis, unitIdsTiket, type Konteks } from './aturan';
-import type { Paket, Servis, Tiket, Unit } from './types';
+import { isTelat, rentangServis, statusPermintaan, unitIdsTiket, type Konteks } from './aturan';
+import type { Paket, Permintaan, Servis, Tiket, Unit } from './types';
 import { JAM, hariKe, menitDalamHari, ms } from './waktu';
 
-export type JenisBar = 'di-luar' | 'dipesan' | 'telat' | 'paket';
+/** (M9) "diajukan": booking penyewa yang masih menunggu jawaban toko. */
+export type JenisBar = 'di-luar' | 'dipesan' | 'telat' | 'paket' | 'diajukan';
 
 export interface Bar {
 	/** kolom pertama dan terakhir (inklusif), relatif ke hari awal jendela */
@@ -13,6 +14,7 @@ export interface Bar {
 	label: string;
 	tiket?: Tiket;
 	servis?: Servis;
+	permintaan?: Permintaan;
 	/** untuk bar hatch di baris paket: unit anggota yang menahan */
 	unit?: Unit;
 }
@@ -89,6 +91,12 @@ export function susunKalender(
 		return k ? { ...k, jenis: 'paket', label: `Servis: ${s.catatan}`, servis: s } : null;
 	};
 
+	const menunggu = (ctx.permintaan ?? []).filter((p) => statusPermintaan(p, ctx.sekarang) === 'menunggu');
+	const barBooking = (p: Permintaan): Bar | null => {
+		const k = potong(hariKe(p.ambil), hariAkhir(p));
+		return k ? { ...k, jenis: 'diajukan', label: `${p.kode} · ${p.nama}`, permintaan: p } : null;
+	};
+
 	const baris: BarisKalender[] = [];
 	for (const u of ctx.units.filter((x) => x.status !== 'nonaktif')) {
 		const bar: Bar[] = [];
@@ -107,6 +115,10 @@ export function susunKalender(
 		}
 		for (const s of ctx.servis.filter((x) => x.unitId === u.id)) {
 			const b = barServis(s);
+			if (b) bar.push(b);
+		}
+		for (const p of menunggu.filter((x) => unitIdsTiket(x, ctx.paket).includes(u.id))) {
+			const b = barBooking(p);
 			if (b) bar.push(b);
 		}
 		baris.push({
@@ -135,6 +147,10 @@ export function susunKalender(
 				const unit = ctx.units.find((u) => u.id === uid);
 				if (k && unit) bar.push({ ...k, jenis: 'paket', label: namaSingkat(unit), tiket: t, unit });
 			}
+		}
+		for (const pm of menunggu.filter((x) => x.item.some((it) => it.paketId === p.id))) {
+			const b = barBooking(pm);
+			if (b) bar.push(b);
 		}
 		baris.push({
 			jenis: 'paket',

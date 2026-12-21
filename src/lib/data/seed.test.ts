@@ -131,6 +131,19 @@ for (const tgl of TANGGAL) {
 			expect(kabarToko(permintaan, sekarang, 0).map((k) => k.kode)).toEqual(['BK-0001']);
 		});
 
+		it('kalender rak menampilkan BK-0001 sebagai bar diajukan tanpa menggeser bar lain', () => {
+			const k = susunKalender({ ...ctx, permintaan }, nama, H, 10);
+			expect(
+				k.find((b) => b.kode === 'LNS-01')!.bar.map((b) => [b.dari, b.sampai, b.jenis, b.label])
+			).toEqual([
+				[0, 2, 'di-luar', 'Rizky, bareng CAM-01'],
+				[4, 5, 'diajukan', 'BK-0001 · Rara Anindita']
+			]);
+			expect(
+				k.filter((b) => b.kode !== 'LNS-01').every((b) => b.bar.every((x) => x.jenis !== 'diajukan'))
+			).toBe(true);
+		});
+
 		it('akun penyewa contoh cocok dengan pelanggan dan melihat tiketnya sendiri', () => {
 			const hash = createHash('sha256').update('penyewa24').digest('hex');
 			for (const a of AKUN_PENYEWA_DEMO) {

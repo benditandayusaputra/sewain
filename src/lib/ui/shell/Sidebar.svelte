@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
+	import { permintaanMenunggu } from '$lib/domain/pengingat';
 	import { mainkanFlip, rekamFlip } from '$lib/motion';
 	import { RAK_LABEL } from '$lib/nav';
 	import { toko } from '$lib/stores/toko.svelte';
@@ -19,15 +20,25 @@
 		ikon: NamaIkon;
 		juga?: string[];
 		jumlah?: number;
+		/** dibacakan bersama jumlah, misalnya "booking menunggu" */
+		satuan?: string;
 	}
 	const servisAktif = $derived(
 		(toko.data?.servis ?? []).filter((s) => !s.selesai || Date.parse(s.selesai) > toko.sekarang).length
 	);
+	const bookingMenunggu = $derived(toko.data ? permintaanMenunggu(toko.permintaan, toko.sekarang).length : 0);
 	const grup = $derived<{ judul: string; item: Item[] }[]>([
 		{
 			judul: 'Meja',
 			item: [
-				{ href: '/hari-ini', label: 'Meja sewa', ikon: 'meja', juga: ['/terima', '/serahkan'] },
+				{
+					href: '/hari-ini',
+					label: 'Meja sewa',
+					ikon: 'meja',
+					juga: ['/terima', '/serahkan', '/permintaan'],
+					jumlah: bookingMenunggu,
+					satuan: 'booking menunggu'
+				},
 				{ href: '/tiket', label: 'Tiket sewa', ikon: 'tiket' },
 				{ href: '/kalender', label: 'Kalender', ikon: 'jadwal', juga: ['/jadwal'] }
 			]
@@ -163,7 +174,9 @@
 								></span>
 								<span class="text-pri"><Ikon nama={it.ikon} ukuran={18} tebal={1.9} /></span>
 								<span class="flex-1 whitespace-nowrap">{it.label}</span>
-								{#if it.jumlah}<span class="font-mono text-seksi text-pri-ink">{it.jumlah}</span>{/if}
+								{#if it.jumlah}<span class="font-mono text-seksi text-pri-ink">
+										{it.jumlah}<span class="sr-only"> {it.satuan ?? 'aktif'}</span>
+									</span>{/if}
 							</span>
 						</a>
 					{:else}
@@ -177,7 +190,10 @@
 							></span>
 							<Ikon nama={it.ikon} ukuran={18} />
 							<span class="flex-1 truncate">{it.label}</span>
-							{#if it.jumlah}<span class="font-mono text-seksi text-pri-ink" aria-label="{it.jumlah} aktif">
+							{#if it.jumlah}<span
+									class="font-mono text-seksi text-pri-ink"
+									aria-label="{it.jumlah} {it.satuan ?? 'aktif'}"
+								>
 									{it.jumlah}
 								</span>{/if}
 						</a>

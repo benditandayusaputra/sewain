@@ -15,6 +15,7 @@
 	import SkeletonTiket from '$lib/ui/skeleton/SkeletonTiket.svelte';
 	import Stempel from '$lib/ui/Stempel.svelte';
 	import DaftarHariIni from '$lib/ui/tiket/DaftarHariIni.svelte';
+	import DaftarPermintaan from '$lib/ui/tiket/DaftarPermintaan.svelte';
 
 	const k = $derived(kalimatRingkasan(ringkasanHariIni(toko.konteks)));
 	const pakai = $derived.by(() => {
@@ -93,6 +94,7 @@
 					</div>
 				</div>
 			{:else}
+				<DaftarPermintaan />
 				<div use:fadeMasuk class="lg:hidden"><DaftarHariIni /></div>
 				<div use:fadeMasuk class="hidden lg:block"><DaftarHariIni varian="panel" /></div>
 			{/if}
