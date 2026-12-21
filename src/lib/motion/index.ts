@@ -4,3 +4,4 @@ export { muatGerak, muatSaatSenggang, kurangGerak, type Mesin } from './inti';
 export * from './actions';
 export * from './flip';
 export * from './stempel';
+export { pasangLanding } from './landing';

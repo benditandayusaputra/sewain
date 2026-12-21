@@ -90,6 +90,10 @@ Setiap layar di milestone ini wajib punya versi skeleton (T15) dan animasi yang 
 - [ ] **T37 Pemeriksaan akhir (24 Des).** (Perlu dilakukan tim: kirim akun demo `demo@ranakamera.id` lewat kanal resmi.) Semua tautan publik bisa dibuka di jendela incognito, checklist guidebook sudah dicentang, kredit foto lengkap, dan akun demo dikirim lewat kanal resmi.
 - [ ] **T38 Submit** sebelum 25 Des 23.59 WIB.
 
+## M8 · Halaman depan (21 Des)
+
+- [x] **L01 Halaman depan.** `/` berisi hero, masalah, alur menyewakan 4 langkah, pembeda, pita kode, dan ajakan akhir (DESIGN.md bagian 13), gerak ScrollTrigger L1 sampai L8 (MOTION.md bagian 6), 4 foto latar Unsplash lewat `pnpm foto`, e2e halaman depan + axe + penjaga spasi.
+
 ## M7 · Desain v2 (12 Des)
 
 Rencana dan alasan: `docs/RENCANA-DESAIN-V2.md`.

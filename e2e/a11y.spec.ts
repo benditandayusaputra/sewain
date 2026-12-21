@@ -3,7 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const RUTE_LUAR = ['/masuk', '/daftar', '/tentang', '/tidak-ada'];
+const RUTE_LUAR = ['/', '/masuk', '/daftar', '/tentang', '/tidak-ada'];
 const RUTE_DALAM = [
 	'/hari-ini',
 	'/barang',
@@ -28,6 +28,7 @@ const RUTE_DALAM = [
 for (const gaya of ['meja', 'studio', 'kaca', 'kontras'] as const)
 	for (const tema of ['light', 'dark'] as const) {
 		test(`axe semua rute, gaya ${gaya}, tema ${tema}`, async ({ page }) => {
+			test.setTimeout(120_000);
 			await page.addInitScript((g) => {
 				if (g !== 'meja') localStorage.setItem('sewain:gaya', g);
 				if (g === 'kaca') localStorage.setItem('sewain:katalog', '3d');

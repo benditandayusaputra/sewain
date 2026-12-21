@@ -108,6 +108,23 @@ Data Sewain ada di `localStorage`, jadi bacaannya instan. Skeleton tetap dipakai
 
 Setiap layar P0 punya versi skeleton yang tata letaknya sama dengan layar aslinya.
 
+## 6. Halaman depan (ScrollTrigger)
+
+Halaman depan (`/`) bercerita lewat gulir, jadi batas 0,5 detik dan 12 px di bagian 2 tidak berlaku di sini (tetap berlaku untuk semua layar kerja). Aturan lain tetap: hanya `transform` dan `opacity`, semua lewat `src/lib/motion/landing.ts` (`pasangLanding`), dibungkus `gsap.matchMedia()` sehingga revert membersihkan semua tween dan ScrollTrigger, dan mati total saat `prefers-reduced-motion`. ScrollTrigger dimuat dinamis hanya oleh halaman ini.
+
+Tanpa GSAP (reduced motion, atau GSAP gagal dimuat) tata letak statis tetap utuh: catatan berserakan dengan tiket di atasnya, dan setiap langkah alur tampil bersama layarnya. Isi hero disembunyikan lewat kelas `gerak-tunda` hanya saat gerak aktif dan dilepas paling lambat 1,5 detik.
+
+| ID | Bagian | Apa |
+|---|---|---|
+| L1 | Hero | Dua baris judul naik dari balik garis (stagger 0,12), teks dan tombol naik 28 px, tiket Dimas jatuh dan berputar ke -3°, label CAM-02 berayun (`ease.pegas`), cip denda muncul dengan pantulan |
+| L2 | Hero | Saat digulir: foto latar turun pelan dan membesar 8%, isi naik 90 px dan memudar, tiket naik lebih cepat (paralaks) |
+| L3 | Masalah | Desktop: bagian disematkan 160%, lima catatan dan foto nota masuk berserakan, lalu terbang ke tengah dan mengecil menjadi satu tiket SW-1218, cap TERCATAT jatuh. HP: catatan muncul berurutan saat terlihat |
+| L4 | Alur menyewakan | Desktop: bagian disematkan (kelas `pin`), empat layar berganti mengikuti gulir dengan snap ke tiap langkah, langkah aktif menyala (yang lain 45%), baris, centang, dan cap di tiap layar muncul berurutan. HP: setiap layar naik saat terlihat |
+| L5 | Semua | Blok `[data-muncul]` naik 48 px + fade berkelompok (`ScrollTrigger.batch`), sekali saja |
+| L6 | Fitur | Persen balik modal dihitung naik, bar terisi (A18), bar kalender dan garis bawah merah tumbuh dari kiri. Teks akhir dipulihkan saat revert |
+| L7 | Pita kode | Dua baris teks mono bergeser berlawanan arah mengikuti gulir (scrub) |
+| L8 | Ajakan akhir | Foto senja mengecil dari 118% ke 100% mengikuti gulir, dua baris judul naik dari balik garis |
+
 ## 7. Gerak di penampil 3D (v2)
 
 Penampil 3D tidak memakai GSAP; geraknya dihitung di loop render `src/lib/tiga/penampil.ts` dan hanya berjalan saat ada perubahan.

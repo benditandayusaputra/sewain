@@ -622,6 +622,58 @@
       "fotografer": "Jakub T. Jankiewicz",
       "lisensi": "CC BY-SA 4.0",
       "mentah": "tripod-mini.jpg"
+    },
+    {
+      "file": "static/foto/landing/lensa.webp",
+      "kode": null,
+      "nama": "Latar hero halaman depan",
+      "slot": "halaman depan",
+      "cari": [],
+      "ketentuan": "lensa kamera di latar gelap, ruang kosong untuk teks",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/a-close-up-of-a-camera-HP0ncl-vIwg",
+      "fotografer": "Egor Komarov",
+      "lisensi": "Unsplash License",
+      "mentah": "landing-lensa.jpg"
+    },
+    {
+      "file": "static/foto/landing/nota.webp",
+      "kode": null,
+      "nama": "Nota tulis tangan (bagian masalah)",
+      "slot": "halaman depan",
+      "cari": [],
+      "ketentuan": "nota atau buku catatan tulis tangan, tanpa data pribadi yang terbaca jelas",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/a-receipt-sitting-on-top-of-a-wooden-table-recgFWxDO1Y",
+      "fotografer": "Annie Spratt",
+      "lisensi": "Unsplash License",
+      "mentah": "landing-nota.jpg"
+    },
+    {
+      "file": "static/foto/landing/knolling.webp",
+      "kode": null,
+      "nama": "Perlengkapan kamera tertata (bagian kelengkapan)",
+      "slot": "halaman depan",
+      "cari": [],
+      "ketentuan": "flatlay knolling kamera dan aksesori",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/photo-of-dslr-camera-iCtJF-A5hvs",
+      "fotografer": "Jeff Hopper",
+      "lisensi": "Unsplash License",
+      "mentah": "landing-knolling.jpg"
+    },
+    {
+      "file": "static/foto/landing/senja.webp",
+      "kode": null,
+      "nama": "Latar ajakan akhir halaman depan",
+      "slot": "halaman depan",
+      "cari": [],
+      "ketentuan": "siluet fotografer saat senja, wajah tidak terlihat",
+      "sumber": "Unsplash",
+      "url_halaman": "https://unsplash.com/photos/silhouette-of-man-standing-beside-camera-tripod-during-sunset-g6y5mm9Zby0",
+      "fotografer": "Roger Erdvig",
+      "lisensi": "Unsplash License",
+      "mentah": "landing-senja.jpg"
     }
   ]
 }

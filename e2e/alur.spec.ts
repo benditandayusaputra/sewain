@@ -122,6 +122,21 @@ test('rute tanpa login diarahkan ke Masuk dan kembali setelah masuk', async ({ p
 	await expect(page).toHaveURL(/\/modal$/);
 });
 
+test('halaman depan: alur menyewakan terbaca, tombol hero membuka toko demo', async ({ page }) => {
+	await page.goto('/');
+	await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Kameranya pulang\.\s*Baterainya\?/);
+	const alur = page.getByRole('region', { name: /Dari rak ke tangan penyewa/ });
+	await expect(alur.getByRole('heading', { level: 3, name: /^Langkah \d/ })).toHaveCount(4);
+	await expect(alur.getByRole('img', { name: /total Rp 105\.000/ })).toBeAttached();
+	await page
+		.getByRole('button', { name: /Coba dengan data contoh/ })
+		.first()
+		.click();
+	await expect(page).toHaveURL(/\/hari-ini$/);
+	await page.goto('/');
+	await expect(page.getByRole('link', { name: /Buka meja sewa/ }).first()).toBeVisible();
+});
+
 test('daftar toko baru 2 langkah dengan validasi', async ({ page }) => {
 	await page.goto('/daftar');
 	await page.getByRole('button', { name: /Lanjut: jam buka/ }).click();

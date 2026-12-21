@@ -169,7 +169,19 @@ Layar yang belum didesain (Daftar langkah 2, Buat tiket, Serahkan, Jadwal, Modal
 
 Komponen memakai kelas material yang sama di semua gaya; di Meja, Studio, dan Kontras kelas itu menghasilkan permukaan padat tanpa bayangan, jadi tidak ada markup ganda.
 
-## 13. Katalog 3D
+## 13. Halaman depan
+
+Halaman `/` untuk calon pengguna dan juri. Urutan: rasa penasaran, masalah, alur menyewakan, pembeda, ajakan. Yang sudah masuk tetap bisa membuka halaman ini; tombolnya berganti "Buka meja sewa". PWA dibuka langsung ke `/hari-ini`.
+
+- **Hero** (selalu gelap lewat `scheme-dark`, token tetap sama): foto lensa, butiran film (SVG `feTurbulence`), judul "Kameranya pulang. Baterainya?" dengan kata kedua `--late-ink` karena baterai yang kurang adalah status merah. Di kanan tiket Dimas (SW-1207) dengan label gantung CAM-02 dan cip denda merah.
+- **01 Masalah**: tepi atas berlubang seperti bonggol tiket, catatan tempel berserakan + foto nota lama, lalu satu tiket rapi.
+- **02 Cara menyewakan**: empat langkah (pilih unit dan tanggal, buat tiket, serahkan, terima dan tagih) dengan tali di tepi kiri dan mock layar yang memakai foto dan angka data contoh (Rp 300.000, Rp 105.000). Mock adalah `role="img"` dengan label lengkap.
+- **03 Pembeda**: bento kelengkapan (foto knolling), kalimat Hari ini, kalender rak mini, balik modal, katalog 3D (three.js dimuat saat kartu mendekati layar), paket, jaminan.
+- **Pita kode** mono besar, lalu **ajakan akhir** dengan foto senja dan dua tombol (Daftarkan toko, Coba dengan data contoh).
+- Tipe tambahan khusus halaman ini: `text-raksasa` (44 sampai 100, judul hero dan ajakan), `text-layar` (32 sampai 64, judul bagian), `text-pengantar` (17 sampai 21, paragraf pembuka).
+- Foto latar dari Unsplash (lisensi Unsplash), tercatat di `design/foto-manifest.json` dan diproses `pnpm foto` ke `static/foto/landing/`.
+
+## 14. Katalog 3D
 
 - Model dibangun prosedural di `src/lib/tiga/model.ts` (three.js, MIT): kamera mirrorless, kamera retro berdial, lensa prime (panjang mengikuti panjang fokus), gimbal saku, mic nirkabel pemancar dan penerima, case, tripod mini, baterai, charger, kartu SD, strap, tas, tutup lensa, hood, kabel. Tanpa merek atau logo.
 - Pemetaan barang dan komponen ke model ada di `src/lib/tiga/jenis.ts` (fungsi murni, diuji). Barang baru di luar kamera dan audio jatuh ke model umum.

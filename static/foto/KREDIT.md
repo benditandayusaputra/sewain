@@ -1,6 +1,6 @@
 # Kredit foto contoh
 
-Foto contoh di folder ini hanya untuk data demo Sewain. Semuanya berasal dari sumber berlisensi bebas (Wikimedia Commons dan Unsplash), sudah dipotong (sebagian diberi latar buram agar produk tampak utuh), diperkecil, dan diubah ke WebP. Foto Wikimedia Commons berlisensi CC BY atau CC BY-SA wajib mencantumkan nama pembuat dan lisensinya, seperti di tabel berikut. Foto Unsplash memakai Unsplash License (atribusi tidak wajib, tetap dicatat).
+Foto di folder ini hanya untuk data demo Sewain dan latar halaman depan. Semuanya berasal dari sumber berlisensi bebas (Wikimedia Commons dan Unsplash), sudah dipotong (sebagian diberi latar buram agar produk tampak utuh), diperkecil, dan diubah ke WebP. Foto Wikimedia Commons berlisensi CC BY atau CC BY-SA wajib mencantumkan nama pembuat dan lisensinya, seperti di tabel berikut. Foto Unsplash memakai Unsplash License (atribusi tidak wajib, tetap dicatat).
 
 File ini dibuat otomatis oleh `pnpm foto` dari `design/foto-manifest.json`. Jangan diubah manual.
 
@@ -41,3 +41,7 @@ File ini dibuat otomatis oleh `pnpm foto` dari `design/foto-manifest.json`. Jang
 | komponen/strap-kamera.webp | strap kamera | Wikimedia Commons | Forcomfort | CC BY-SA 4.0 | [halaman foto](https://commons.wikimedia.org/wiki/File:Kameragurt_Anschlussvarianten_in_Stoff_und_Leder_mit_Ring%C3%B6se.jpg) |
 | komponen/tas-kamera.webp | tas kamera | Wikimedia Commons | FASTILY | CC BY-SA 4.0 | [halaman foto](https://commons.wikimedia.org/wiki/File:Nikon_Camera_Bag_4_2019-03-07.jpg) |
 | komponen/tripod-mini.webp | tripod mini | Wikimedia Commons | Jakub T. Jankiewicz | CC BY-SA 4.0 | [halaman foto](https://commons.wikimedia.org/wiki/File:Mini_statyw_Moman.jpg) |
+| landing/lensa.webp | Latar hero halaman depan | Unsplash | Egor Komarov | Unsplash License | [halaman foto](https://unsplash.com/photos/a-close-up-of-a-camera-HP0ncl-vIwg) |
+| landing/nota.webp | Nota tulis tangan (bagian masalah) | Unsplash | Annie Spratt | Unsplash License | [halaman foto](https://unsplash.com/photos/a-receipt-sitting-on-top-of-a-wooden-table-recgFWxDO1Y) |
+| landing/knolling.webp | Perlengkapan kamera tertata (bagian kelengkapan) | Unsplash | Jeff Hopper | Unsplash License | [halaman foto](https://unsplash.com/photos/photo-of-dslr-camera-iCtJF-A5hvs) |
+| landing/senja.webp | Latar ajakan akhir halaman depan | Unsplash | Roger Erdvig | Unsplash License | [halaman foto](https://unsplash.com/photos/silhouette-of-man-standing-beside-camera-tripod-during-sunset-g6y5mm9Zby0) |

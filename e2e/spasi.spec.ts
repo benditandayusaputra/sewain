@@ -7,7 +7,7 @@ test('semua layar tanpa teks menempel', async ({ page }, info) => {
 	test.setTimeout(180_000);
 	await page.emulateMedia({ colorScheme: info.project.name === 'hp' ? 'light' : 'dark' });
 	const temuan = await pantauSpasi(page);
-	for (const r of ['/masuk', '/daftar', '/tentang']) {
+	for (const r of ['/', '/masuk', '/daftar', '/tentang']) {
 		await page.goto(r);
 		await page.locator('main').first().waitFor();
 	}

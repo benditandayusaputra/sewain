@@ -8,6 +8,7 @@
  * - unit/*      crop tengah 4:5, sisi terpanjang 1200 px
  * - kondisi/*   crop tengah 4:3, sisi terpanjang 1200 px
  * - komponen/*  crop persegi, sisi terpanjang 600 px (thumbnail)
+ * - landing/*   latar halaman depan: 16:9 sisi 1920 px, kecuali yang ada di LANDING
  * - setiap file juga punya versi kecil "-480.webp" (sisi terpanjang 480 px) untuk srcset
  * - per file maks 120 KB: kualitas turun bertahap (langkah 4) sampai muat, tidak di bawah 55
  * - total static/foto/ harus < 3 MB: kalau lewat, kualitas awal global diturunkan lalu diulang
@@ -62,6 +63,12 @@ const UTUH: Record<string, number> = {
 // Foto tinggi yang produknya tidak di tengah: posisi crop (gravity sharp), bawaan 'centre'.
 const POSISI: Record<string, string> = { 'gmb-01-3.webp': 'top', 'tas-kamera.webp': 'bottom' };
 
+// Foto halaman depan yang bukan latar penuh layar.
+const LANDING: Record<string, { rasio: number; sisi: number }> = {
+	'nota.webp': { rasio: 4 / 5, sisi: 1200 },
+	'knolling.webp': { rasio: 3 / 2, sisi: 1600 }
+};
+
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'design/foto-manifest.json'), 'utf8')) as {
 	foto: Foto[];
 };
@@ -70,6 +77,7 @@ function bentuk(file: string): { rasio: number; sisi: number } {
 	if (file.includes('/unit/')) return { rasio: 4 / 5, sisi: 1200 };
 	if (file.includes('/kondisi/')) return { rasio: 4 / 3, sisi: 1200 };
 	if (file.includes('/komponen/')) return { rasio: 1, sisi: 600 };
+	if (file.includes('/landing/')) return LANDING[path.basename(file)] ?? { rasio: 16 / 9, sisi: 1920 };
 	throw new Error(`Folder tidak dikenal untuk ${file}`);
 }
 
@@ -154,7 +162,7 @@ function kredit(foto: Foto[]) {
 	return [
 		'# Kredit foto contoh',
 		'',
-		'Foto contoh di folder ini hanya untuk data demo Sewain. Semuanya berasal dari sumber berlisensi bebas (Wikimedia Commons dan Unsplash), sudah dipotong (sebagian diberi latar buram agar produk tampak utuh), diperkecil, dan diubah ke WebP. Foto Wikimedia Commons berlisensi CC BY atau CC BY-SA wajib mencantumkan nama pembuat dan lisensinya, seperti di tabel berikut. Foto Unsplash memakai Unsplash License (atribusi tidak wajib, tetap dicatat).',
+		'Foto di folder ini hanya untuk data demo Sewain dan latar halaman depan. Semuanya berasal dari sumber berlisensi bebas (Wikimedia Commons dan Unsplash), sudah dipotong (sebagian diberi latar buram agar produk tampak utuh), diperkecil, dan diubah ke WebP. Foto Wikimedia Commons berlisensi CC BY atau CC BY-SA wajib mencantumkan nama pembuat dan lisensinya, seperti di tabel berikut. Foto Unsplash memakai Unsplash License (atribusi tidak wajib, tetap dicatat).',
 		'',
 		'File ini dibuat otomatis oleh `pnpm foto` dari `design/foto-manifest.json`. Jangan diubah manual.',
 		'',

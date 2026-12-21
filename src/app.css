@@ -108,6 +108,17 @@
 	--text-display--line-height: 1.02;
 	--text-display--letter-spacing: -0.035em;
 	--text-display--font-weight: var(--berat-judul);
+	/* Halaman depan saja: judul hero, judul bagian, dan paragraf pengantar. */
+	--text-raksasa: clamp(2.75rem, 1.2rem + 6.2vw, 6.25rem);
+	--text-raksasa--line-height: 0.94;
+	--text-raksasa--letter-spacing: -0.045em;
+	--text-raksasa--font-weight: var(--berat-judul);
+	--text-layar: clamp(2rem, 1.25rem + 3vw, 4rem);
+	--text-layar--line-height: 1;
+	--text-layar--letter-spacing: -0.04em;
+	--text-layar--font-weight: var(--berat-judul);
+	--text-pengantar: clamp(1.0625rem, 0.97rem + 0.4vw, 1.3125rem);
+	--text-pengantar--line-height: 1.5;
 }
 
 @layer base {

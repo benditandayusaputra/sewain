@@ -46,6 +46,7 @@ Toko rental kamera kecil masih mencatat sewa di buku nota dan chat WhatsApp. Aki
 | 11 | Denda & jaminan, Pelanggan | Pemilik | Jaminan yang masih ditahan, tiket belum lunas, denda terkumpul, riwayat dan catatan pelanggan |
 | 12 | Akun dan tema | Semua | Masuk, daftar toko 2 langkah, "Coba dengan data contoh", reset data contoh, mode Sistem / Terang / Gelap dan gaya Meja / Studio / Kaca (kaca cair ala macOS 26) / Kontras |
 | 13 | Katalog 3D | Petugas, pemilik | Sakelar Foto / 3D di katalog dan model 3D di detail barang. "Bentuk" untuk melihat barang dari semua sisi, "Isi tas" menjajarkan semua komponen di meja supaya jelas apa yang harus kembali. Bisa diputar dengan seret, cubit, atau keyboard; label gantung berkode unit ikut tampil |
+| 14 | Halaman depan | Calon pengguna, juri | Cerita bergulir dengan GSAP ScrollTrigger: pertanyaan pembuka, catatan berserakan yang dirapikan jadi satu tiket, alur menyewakan 4 langkah (disematkan di desktop), pembeda Sewain, lalu ajakan daftar atau coba data contoh. Tata letak tetap utuh tanpa animasi saat reduced motion |
 
 ## 4. Teknologi yang Digunakan
 
@@ -58,6 +59,7 @@ Toko rental kamera kecil masih mencatat sewa di buku nota dan chat WhatsApp. Aki
 
 Alur yang didemokan (semuanya bisa dengan keyboard saja, di HP maupun desktop):
 
+0. **Halaman depan.** Buka `/`, gulir untuk melihat alur menyewakan dalam 4 langkah, lalu tekan "Coba dengan data contoh" (atau buka `/masuk`).
 1. **Masuk.** Tekan "Coba dengan data contoh", langsung masuk ke toko demo Rana Kamera.
 2. **Hari ini.** Muncul "3 barang kembali hari ini, 1 belum datang." Tiket Dimas (Sony A6400 #2) ditandai telat 2 jam 10 menit.
 3. **Terima barang Dimas.** Bandingkan foto keluar dan kembali, centang komponen. Baterai NP-FW50 hanya kembali 1 dari 2 (tekan "Kurang"). Aplikasi menghitung telat 2 jam × Rp 15.000 = Rp 30.000 dan ganti baterai Rp 75.000. Tombol "Selesai, tagih 105.000". Nota tercap LUNAS, KTP Dimas dikembalikan, CAM-02 kembali ke rak.
@@ -134,12 +136,12 @@ Kode sumber: [pilih lisensi, misalnya MIT]. Logo, ilustrasi, dan desain antarmuk
 | SvelteKit, Svelte, Vite | MIT |
 | Tailwind CSS | MIT |
 | Lucide (`@lucide/svelte`) | ISC |
-| GSAP 3 + Flip + CustomEase | Standard "No Charge" GSAP License (gratis, tetapi bukan lisensi OSI; semua pemanggilan dibatasi di `src/lib/motion/` supaya mudah diganti Motion yang MIT) |
+| GSAP 3 + Flip + CustomEase + ScrollTrigger | Standard "No Charge" GSAP License (gratis, tetapi bukan lisensi OSI; semua pemanggilan dibatasi di `src/lib/motion/` supaya mudah diganti Motion yang MIT) |
 | Instrument Sans, Bricolage Grotesque, Geist Mono (Fontsource) | SIL Open Font License 1.1 |
 | three.js (katalog 3D) | MIT. Model 3D dibuat sendiri secara prosedural di `src/lib/tiga/model.ts`, tanpa berkas unduhan |
 | sharp (skrip foto, tidak ikut ke browser) | Apache-2.0 |
 | Vitest, Playwright, axe-core (pengujian) | MIT, Apache-2.0, MPL-2.0 |
-| Foto contoh (35 foto) | Unsplash License, CC0, CC BY, dan CC BY-SA dari Wikimedia Commons. Nama fotografer, lisensi, dan tautan setiap foto ada di [static/foto/KREDIT.md](static/foto/KREDIT.md) dan halaman Tentang di aplikasi |
+| Foto contoh (35 foto) dan latar halaman depan (4 foto) | Unsplash License, CC0, CC BY, dan CC BY-SA dari Wikimedia Commons. Nama fotografer, lisensi, dan tautan setiap foto ada di [static/foto/KREDIT.md](static/foto/KREDIT.md) dan halaman Tentang di aplikasi |
 
 Beberapa foto adalah produk sejenis, bukan model yang persis sama (misalnya RØDE Wireless GO II untuk Rode Wireless GO); keterangannya tercatat di `design/foto-manifest.json`. Dokumen perancangan ada di [docs/PRD.md](docs/PRD.md), [docs/DESIGN.md](docs/DESIGN.md), dan [docs/MOTION.md](docs/MOTION.md).
 
