@@ -2,7 +2,7 @@
 // Pakai: node scripts/video.mjs [baseURL] [folder-keluar]
 // Hasil .webm tanpa suara; narasi bisa ditambahkan di editor video sebelum diunggah.
 import { chromium } from '@playwright/test';
-import { mkdirSync, renameSync } from 'node:fs';
+import { mkdirSync, renameSync, unlinkSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const BASE = process.argv[2] ?? 'https://sewain.benditandayusaputra.io';
@@ -18,6 +18,7 @@ const ctx = await browser.newContext({
 });
 const p = await ctx.newPage();
 const tunggu = (ms) => p.waitForTimeout(ms);
+const mulai = Date.now();
 
 /** Kartu judul layar penuh, atau keterangan kecil di bawah saat aplikasi berjalan. */
 async function kartu(judul, isi, ms = 5000) {
@@ -54,11 +55,11 @@ await tunggu(800);
 await kartu(
 	'Masalah',
 	'Toko rental kamera mencatat sewa di buku nota dan WhatsApp. Barang kembali kurang komponen tanpa ketahuan, unit terpesan dobel, paket bentrok, KTP jaminan tercecer, dan pemilik tidak tahu unit mana yang sudah balik modal.',
-	9000
+	8000
 );
 await kartu(
 	'Solusi: Sewain',
-	'Meja sewa digital per unit: jadwal, cek kelengkapan per komponen saat serah terima, foto kondisi berdampingan, denda telat yang terhitung sendiri, dan balik modal per unit. Berjalan di browser, tanpa server.',
+	'Meja sewa digital per unit yang menghubungkan toko dan penyewa: jadwal, cek kelengkapan per komponen, foto kondisi berdampingan, denda yang terhitung sendiri, balik modal, plus booking dan pengingat jam balik untuk penyewa. Berjalan di browser, tanpa server.',
 	8000
 );
 
@@ -70,9 +71,9 @@ await p.waitForURL(/hari-ini/);
 await tunggu(2500);
 // 2. Hari ini
 await ket('2. Meja sewa: 3 barang kembali hari ini, 1 belum datang. Dimas telat 2 jam 10 menit');
-await tunggu(6000);
-await ket('Kalender rak 10 hari: di luar, dipesan, belum kembali (merah), dan paket yang tertahan');
 await tunggu(5000);
+await ket('Kalender rak 10 hari: di luar, dipesan, belum kembali (merah), dan paket yang tertahan');
+await tunggu(4000);
 // 3. Terima barang Dimas
 await p
 	.locator('[data-tiket="SW-1207"]:visible')
@@ -141,13 +142,52 @@ await tunggu(3500);
 // 7. Kalender dan balik modal
 await p.goto(`${BASE}/kalender`);
 await ket('7. Kalender rak: CAM-02 kembali kosong, CAM-04 dan AUD-01 terisi 10 sampai 12 Des');
-await tunggu(6000);
+await tunggu(5000);
 await p.goto(`${BASE}/modal`);
 await ket('Balik modal: pendapatan sewa tiap unit dibanding harga belinya');
+await tunggu(4500);
+// 8. Dua arah: Dimas booking dari tab lain (tidak direkam), meja sewa langsung tahu.
+await p.goto(`${BASE}/hari-ini`);
+await ket('8. Dua arah: Dimas membuka Sewain di HP-nya (di sini: tab lain di browser yang sama)');
+await tunggu(3000);
+const p2 = await ctx.newPage();
+await p2.goto(`${BASE}/masuk?ganti=1`);
+await p2.getByRole('button', { name: /Coba sebagai penyewa/ }).click();
+await p2.waitForURL(/\/sewa$/);
+await p2.goto(`${BASE}/sewa/toko/t-rana`);
+await p2.getByRole('button', { name: /^DJI Osmo Pocket 3/ }).click();
+await p2.getByRole('link', { name: /Ajukan booking/ }).click();
+await p2.getByText('KTP', { exact: true }).click();
+await p2.getByRole('button', { name: 'Kirim booking' }).click();
+await p2.waitForURL(/BK-0002/);
+await p.bringToFront();
+await ket('Dimas mengajukan booking Osmo Pocket 3: meja sewa langsung mendapat kabar, tanpa dimuat ulang');
 await tunggu(5500);
+await p
+	.getByRole('link', { name: /booking BK-0002/ })
+	.first()
+	.click();
+await p.waitForURL(/permintaan\/BK-0002/);
+await ket('Tinjau BK-0002: Dimas pelanggan lama yang pernah telat. Terima, jadi tiket');
+await tunggu(4500);
+await p.getByRole('button', { name: 'Terima, jadikan tiket' }).click();
+await p.waitForURL(/tiket\/SW-1219/);
+await ket('Tiket SW-1219 lahir dari booking. Kabarnya langsung masuk ke HP Dimas');
+await tunggu(3500);
+// 9. Sisi penyewa
+await p.goto(`${BASE}/masuk?ganti=1`);
+await p.getByRole('button', { name: /Coba sebagai penyewa/ }).click();
+await p.waitForURL(/\/sewa$/);
+await ket('9. Sisi Dimas: pengingat ambil besok, SW-1207 yang tadi diterima toko sudah selesai');
+await tunggu(5000);
+await p.goto(`${BASE}/sewa/SW-1219`);
+await ket(
+	'Detail sewa: garis waktu, yang harus kembali, Tambah ke kalender HP dengan alarm 1 hari dan 2 jam'
+);
+await tunggu(5000);
 // HP
 await p.setViewportSize({ width: 420, height: 720 });
-await p.goto(`${BASE}/hari-ini`);
+await p.goto(`${BASE}/sewa`);
 await ket('Tampilan HP dirancang terpisah, tema gelap ikut sistem');
 await p.emulateMedia({ colorScheme: 'dark' });
 await tunggu(5000);
@@ -155,15 +195,23 @@ await p.setViewportSize({ width: 1280, height: 720 });
 await p.evaluate(() => document.getElementById('__ket')?.remove());
 await kartu(
 	'Manfaat',
-	'Tidak ada lagi komponen hilang tanpa tagihan, unit dan paket tidak terpesan dobel, denda dan jaminan tercatat rapi, dan pemilik tahu unit mana yang paling menguntungkan. Bisa dipakai dengan keyboard dan pembaca layar.',
-	9000
+	'Tidak ada lagi komponen hilang tanpa tagihan, unit dan paket tidak terpesan dobel, denda dan jaminan tercatat rapi, dan pemilik tahu unit mana yang paling menguntungkan. Penyewa tahu kapan harus mengembalikan. Bisa dipakai dengan keyboard dan pembaca layar.',
+	8000
 );
-await kartu('Coba sekarang', 'sewain.benditandayusaputra.io · tekan "Coba dengan data contoh"', 4000);
+await kartu(
+	'Coba sekarang',
+	'sewain.benditandayusaputra.io · "Coba dengan data contoh" atau "Coba sebagai penyewa"',
+	4000
+);
 
 const video = p.video();
+const videoTab2 = p2.video();
+console.log('Durasi kira-kira:', Math.round((Date.now() - mulai) / 1000), 'detik');
 await ctx.close();
 await browser.close();
 const asal = await video.path();
 const tujuan = resolve(OUT, 'sewain-demo.webm');
 renameSync(asal, tujuan);
+// Rekaman tab penyewa (pembantu, tidak dipakai) dibuang.
+unlinkSync(await videoTab2.path());
 console.log('Video:', tujuan);

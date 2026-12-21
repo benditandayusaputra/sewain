@@ -85,6 +85,7 @@
 			bind:value={nama}
 			error={galat.nama}
 			autocomplete="name"
+			maxlength={60}
 			onblur={blur('nama')}
 		/>
 		<Field

@@ -1,5 +1,4 @@
 // Data contoh harus menghasilkan angka yang sama dengan export desain (PRD bagian 9).
-import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
 	cekPaket,
@@ -145,9 +144,9 @@ for (const tgl of TANGGAL) {
 		});
 
 		it('akun penyewa contoh cocok dengan pelanggan dan melihat tiketnya sendiri', () => {
-			const hash = createHash('sha256').update('penyewa24').digest('hex');
 			for (const a of AKUN_PENYEWA_DEMO) {
-				expect(a.sandiHash).toBe(hash);
+				// Kata sandi tidak ditulis di repo (panduan lomba); cukup pastikan yang tersimpan berupa hash SHA-256.
+				expect(a.sandiHash).toMatch(/^[0-9a-f]{64}$/);
 				expect(data.pelanggan.filter((p) => samaWa(p.wa, a.wa))).toHaveLength(1);
 			}
 			const [dimas, rara] = AKUN_PENYEWA_DEMO;

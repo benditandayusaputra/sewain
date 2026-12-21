@@ -59,6 +59,16 @@ describe('repositori localStorage', () => {
 		const s = penyimpananMemori();
 		s.setItem('sewain:permintaan:x', '{"bukan":"daftar"}');
 		expect(buatRepo(s).muatPermintaan('x')).toEqual([]);
+		const { permintaan } = buatDataContoh();
+		s.setItem(
+			'sewain:permintaan:y',
+			JSON.stringify([{ id: 1 }, null, permintaan[0], { ...permintaan[0], ambil: 'bukan tanggal' }])
+		);
+		expect(
+			buatRepo(s)
+				.muatPermintaan('y')
+				.map((p) => p.kode)
+		).toEqual(['BK-0001']);
 		expect(buatRepo(s).muatDilihat('p-dimas').size).toBe(0);
 		buatRepo(s).simpanDilihat('p-dimas', ['telat:SW-1207']);
 		expect([...buatRepo(s).muatDilihat('p-dimas')]).toEqual(['telat:SW-1207']);

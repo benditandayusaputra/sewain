@@ -77,9 +77,25 @@ export function buatRepo(s: PenyimpananLike) {
 			);
 		}
 	};
+	// Booking bisa ditulis tab lain (atau diubah lewat devtools); entri yang bentuknya rusak dilewati
+	// supaya satu entri tidak merusak semua layar.
+	const bentukBooking = (x: unknown): x is Permintaan => {
+		const p = x as Partial<Permintaan> | null;
+		return (
+			!!p &&
+			typeof p.id === 'string' &&
+			typeof p.kode === 'string' &&
+			typeof p.nama === 'string' &&
+			typeof p.wa === 'string' &&
+			Array.isArray(p.item) &&
+			!Number.isNaN(Date.parse(String(p.ambil))) &&
+			!Number.isNaN(Date.parse(String(p.janjiBalik))) &&
+			!Number.isNaN(Date.parse(String(p.dibuatPada)))
+		);
+	};
 	const muatPermintaan = (tokoId: string): Permintaan[] => {
 		const d = baca<unknown>(KUNCI.permintaan(tokoId));
-		return Array.isArray(d) ? (d as Permintaan[]) : [];
+		return Array.isArray(d) ? d.filter(bentukBooking) : [];
 	};
 	const simpanPermintaan = (tokoId: string, p: Permintaan[]) => tulis(KUNCI.permintaan(tokoId), p);
 	return {

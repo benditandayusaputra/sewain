@@ -26,15 +26,15 @@ export const AKUN_DEMO: Akun = {
 	nama: 'Arif Setiawan',
 	login: 'demo@ranakamera.id',
 	peran: 'pemilik',
-	// SHA-256 dari "ranakamera24" (akun demo, dikirim lewat kanal resmi lomba)
+	// SHA-256 dari kata sandi akun demo. Kata sandinya hanya dikirim lewat kanal resmi lomba.
 	sandiHash: 'eebd8cf3f02309a8f22d577e5cd0beabbcbaef67f046df789166c93a71d13870'
 };
 
 /**
- * (M9) Akun penyewa contoh. Kata sandi keduanya "penyewa24" (SHA-256 di bawah), dikirim ke juri lewat
- * kanal resmi bersama akun toko. Nomor WA sama dengan pelanggan Rana Kamera, jadi tiketnya langsung terlihat.
+ * (M9) Akun penyewa contoh. Yang disimpan hanya SHA-256 kata sandinya; kata sandi dikirim ke juri lewat kanal
+ * resmi bersama akun toko. Nomor WA sama dengan pelanggan Rana Kamera, jadi tiketnya langsung terlihat.
  */
-const SANDI_PENYEWA = '82ed38d89cc6450705d3380a0958ec0ff4f5bc15bdc9e0be922228b4ab545575';
+const SANDI_PENYEWA = '569318260fbe1a117c17a1ab7e238abe1cc96b6f8c4c4e049ba2426bb0aa6cac';
 export const AKUN_PENYEWA_DEMO: AkunPenyewa[] = [
 	{
 		id: 'p-dimas',
@@ -228,7 +228,7 @@ const PELANGGAN_UTAMA: Pelanggan[] = [
 		id: 'c-dimas',
 		nama: 'Dimas',
 		wa: '081298765432',
-		catatan: 'Pernah telat 2 kali sebelumnya. Ingatkan jam balik lewat WA.'
+		catatan: 'Langganan yang sering telat. Ingatkan jam balik lewat WA.'
 	},
 	{ id: 'c-salsa', nama: 'Mbak Salsa', wa: '085711223344' },
 	{ id: 'c-teguh', nama: 'Teguh', wa: '081377889900' },

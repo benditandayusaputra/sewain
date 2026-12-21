@@ -29,7 +29,9 @@
 	// Tujuan setelah masuk mengikuti peran: penyewa ke /sewa, toko ke meja sewa.
 	const tujuan = () => {
 		const ke = page.url.searchParams.get('ke');
-		const aman = ke?.startsWith('/') && !ke.startsWith('//') ? ke : null;
+		// Hanya alamat di situs ini, dicek sesudah diurai browser (garis miring terbalik atau tab tidak bisa mengecoh).
+		const url = ke?.startsWith('/') ? new URL(ke, location.origin) : null;
+		const aman = url && url.origin === location.origin ? url.pathname + url.search : null;
 		if (sesi.penyewa) return aman?.startsWith('/sewa') ? aman : '/sewa';
 		return aman && !aman.startsWith('/sewa') ? aman : '/hari-ini';
 	};

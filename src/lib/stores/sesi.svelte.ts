@@ -89,9 +89,12 @@ class Sesi {
 		repo().simpanAkunPenyewa([...semua, akun]);
 	}
 
-	/** Akun penyewa yang terdaftar di browser ini, atau akun penyewa contoh. */
+	/**
+	 * Akun penyewa contoh (selalu dari seed, supaya salinan lama di browser tidak memakai kata sandi lama),
+	 * atau akun penyewa yang terdaftar di browser ini.
+	 */
 	#cariPenyewa(cocok: (a: AkunPenyewa) => boolean) {
-		return repo().daftarAkunPenyewa().find(cocok) ?? AKUN_PENYEWA_DEMO.find(cocok);
+		return AKUN_PENYEWA_DEMO.find(cocok) ?? repo().daftarAkunPenyewa().find(cocok);
 	}
 
 	#isiContoh(akun: Akun) {

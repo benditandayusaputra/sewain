@@ -35,5 +35,25 @@ test('semua layar tanpa teks menempel', async ({ page }, info) => {
 		}
 	}
 	expect(dilihat.size).toBeGreaterThan(20);
+
+	// M9: layar penyewa (Dimas), termasuk form booking yang sudah berisi barang.
+	await page.goto('/masuk?ganti=1');
+	await page.getByRole('button', { name: /Coba sebagai penyewa/ }).click();
+	await expect(page).toHaveURL(/\/sewa$/);
+	for (const r of [
+		'/sewa',
+		'/sewa/cari',
+		'/sewa/toko/t-rana',
+		'/sewa/SW-1207',
+		'/sewa/kabar',
+		'/sewa/SW-9999'
+	]) {
+		await page.goto(r);
+		await page.locator('main').first().waitFor();
+	}
+	await page.goto('/sewa/toko/t-rana');
+	await page.getByRole('button', { name: /^DJI Osmo Pocket 3/ }).click();
+	await page.getByRole('link', { name: /Ajukan booking/ }).click();
+	await page.locator('main').first().waitFor();
 	expect([...temuan], 'teks menempel tanpa spasi').toEqual([]);
 });

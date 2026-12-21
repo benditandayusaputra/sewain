@@ -31,10 +31,13 @@ test('coba sebagai penyewa: Dimas melihat kabar telat, dan rute toko dialihkan k
 	await expect(page).toHaveURL(/\/masuk/);
 });
 
-test('masuk sebagai Rara dengan nomor WA', async ({ page }) => {
+// Kata sandi akun penyewa contoh tidak ditulis di repo (panduan lomba). Isi SEWAIN_SANDI_PENYEWA untuk tes ini.
+test('masuk sebagai Rara (akun penyewa contoh) dengan nomor WA', async ({ page }) => {
+	const sandi = process.env.SEWAIN_SANDI_PENYEWA;
+	test.skip(!sandi, 'SEWAIN_SANDI_PENYEWA tidak diisi');
 	await page.goto('/masuk');
 	await page.getByLabel('Email atau nomor WA').fill('+62 813 9000 1234');
-	await page.getByLabel('Kata sandi', { exact: true }).fill('penyewa24');
+	await page.getByLabel('Kata sandi', { exact: true }).fill(sandi!);
 	await page.getByRole('button', { name: 'Masuk', exact: true }).click();
 	await expect(page).toHaveURL(/\/sewa$/);
 	await expect(page.getByText('Sewaku · Rara Anindita')).toBeVisible();
@@ -57,6 +60,17 @@ test('daftar sebagai penyewa dengan validasi', async ({ page }) => {
 	await expect(page.locator('#wa-err')).toContainText('Nomor ini sudah terdaftar');
 	await page.getByLabel('Nomor WhatsApp').fill('0857 1234 5678');
 	await page.getByRole('button', { name: 'Buat akun penyewa' }).click();
+	await expect(page).toHaveURL(/\/sewa$/);
+	await expect(page.getByText('Sewaku · Sinta Lestari')).toBeVisible();
+
+	// Masuk lagi dengan nomor WA (format +62) dan kata sandi barusan.
+	await page.getByRole('button', { name: 'Keluar' }).click();
+	await page.getByLabel('Email atau nomor WA').fill('+62 857 1234 5678');
+	await page.getByLabel('Kata sandi', { exact: true }).fill('salah-sandi9');
+	await page.getByRole('button', { name: 'Masuk', exact: true }).click();
+	await expect(page.getByRole('alert').first()).toContainText('Kata sandi salah');
+	await page.getByLabel('Kata sandi', { exact: true }).fill('sintasewa9');
+	await page.getByRole('button', { name: 'Masuk', exact: true }).click();
 	await expect(page).toHaveURL(/\/sewa$/);
 	await expect(page.getByText('Sewaku · Sinta Lestari')).toBeVisible();
 });

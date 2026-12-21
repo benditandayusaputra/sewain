@@ -22,7 +22,17 @@ const RUTE_DALAM = [
 	'/pelanggan',
 	'/pelanggan/c-dimas',
 	'/pengaturan',
-	'/cari?q=sony'
+	'/cari?q=sony',
+	'/permintaan/BK-0001'
+];
+// M9: layar penyewa, dibuka sebagai Dimas di tab yang sama (lewat /masuk?ganti=1).
+const RUTE_PENYEWA = [
+	'/sewa',
+	'/sewa/cari',
+	'/sewa/toko/t-rana',
+	'/sewa/SW-1207',
+	'/sewa/kabar',
+	'/sewa/SW-9999'
 ];
 
 for (const gaya of ['meja', 'studio', 'kaca', 'kontras'] as const)
@@ -54,5 +64,12 @@ for (const gaya of ['meja', 'studio', 'kaca', 'kontras'] as const)
 			await page.getByRole('button', { name: /Coba dengan data contoh/ }).click();
 			await page.waitForURL(/hari-ini/);
 			for (const r of RUTE_DALAM) await cek(r);
+			await page.goto('/masuk?ganti=1');
+			await page.getByRole('button', { name: /Coba sebagai penyewa/ }).click();
+			await page.waitForURL(/\/sewa$/);
+			for (const r of RUTE_PENYEWA) await cek(r);
+			await page.goto('/sewa/toko/t-rana');
+			await page.getByRole('button', { name: /^DJI Osmo Pocket 3/ }).click();
+			await cek('/sewa/toko/t-rana/booking');
 		});
 	}

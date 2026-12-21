@@ -32,7 +32,7 @@ Kategori A meminta katalog produk, pencatatan transaksi, dan pergerakan persedia
 
 **Pemilik toko** (desktop dan HP). Contoh persona: Arif Setiawan, pemilik Rana Kamera di Kemanggisan, Jakarta Barat, 9 unit, buka 08.00 sampai 21.00. Butuh gambaran jadwal semua unit, uang masuk, denda, dan kapan unit balik modal.
 
-Penyewa tidak memakai aplikasi. Mereka menerima nota lewat tautan WhatsApp.
+**Penyewa** (HP, M9). Contoh persona: Dimas dan Rara Anindita, penyewa Rana Kamera. Booking dari HP, melihat kapan barang siap diambil, mendapat pengingat sebelum jam balik, dan melihat denda yang sama dengan hitungan toko. Penyewa yang tidak memakai aplikasi tetap dilayani di meja dan menerima nota lewat tautan WhatsApp.
 
 ## 4. Pembeda (nilai inovasi)
 
@@ -41,6 +41,7 @@ Penyewa tidak memakai aplikasi. Mereka menerima nota lewat tautan WhatsApp.
 3. **Paket bundling yang sadar unit.** Paket (misalnya Paket Vlog: Osmo + Rode + tripod) otomatis tidak tersedia kalau salah satu unit isinya sedang keluar atau sedang dipilih terpisah. Sebaliknya, unit yang tertahan oleh paket ditandai di kalender.
 4. **Jaminan identitas tercatat.** KTP, KTM, atau SIM yang ditahan dicatat per tiket, dan aplikasi mengingatkan untuk mengembalikannya saat lunas.
 5. **Balik modal per unit.** Pendapatan sewa setiap unit dibandingkan dengan harga belinya, jadi pemilik tahu unit mana yang paling menguntungkan dan mana yang belum.
+6. **Dua arah, tanpa server** (M9). Toko dan penyewa membaca tiket yang sama. Booking, jawaban toko, serah terima, dan pengembalian langsung terlihat di sisi lain (antartab di satu browser), lengkap dengan pengingat jam balik dan berkas kalender berisi alarm. Rencananya di `docs/RENCANA-DUA-ARAH.md`.
 
 ## 5. Lingkup fitur
 
@@ -65,8 +66,13 @@ Prioritas: **P0** wajib untuk alur utama juri, **P1** melengkapi penilaian, **P2
 | F15 | Servis & perawatan: unit keluar dari rak sementara | P2 | Servis |
 | F16 | Pencarian global (barang, penyewa, nomor tiket) dengan pintasan `/` | P2 | Desktop |
 | F17 | Reset data contoh | P0 | Pengaturan / menu akun |
+| F18 | Akun penyewa: daftar dengan nomor WA, masuk, "Coba sebagai penyewa" | P0 (M9) | Masuk, Daftar penyewa |
+| F19 | Booking dari penyewa: pilih toko, tanggal, barang, jam, jaminan; barang ditahan sampai dijawab | P0 (M9) | Cari barang, Ajukan booking |
+| F20 | Toko menjawab booking: terima jadi tiket, tolak dengan alasan; bar "diajukan" di kalender | P0 (M9) | Hari ini, Booking, Kalender |
+| F21 | Pengingat penyewa: siap diambil, 24 jam dan 2 jam sebelum balik, telat dengan denda berjalan; berkas kalender, notifikasi browser | P0 (M9) | Sewaku, Detail sewa, Kabar |
+| F22 | Sinkron antartab: kabar baru dari sisi lain muncul tanpa muat ulang | P0 (M9) | Semua layar |
 
-Di luar lingkup: pembayaran online, backend dan sinkron multi-perangkat, multi-cabang, aplikasi untuk penyewa, integrasi WhatsApp API resmi.
+Di luar lingkup: pembayaran online, backend dan sinkron multi-perangkat (toko dan penyewa saling tahu di satu browser; antarperangkat lewat WhatsApp dan berkas kalender), push notification saat aplikasi tertutup, multi-cabang, integrasi WhatsApp API resmi.
 
 ## 6. Alur utama (yang didemokan ke juri)
 
@@ -77,6 +83,9 @@ Di luar lingkup: pembayaran online, backend dan sinkron multi-perangkat, multi-c
 5. **Buat tiket.** Isi penyewa, jaminan KTM, janji balik, DP. Validasi tampil kalau nomor WA salah.
 6. **Serahkan.** Checklist komponen dan foto kondisi keluar, lalu tiket berpindah ke "di luar".
 7. **Desktop.** Kalender rak memperlihatkan perubahan tadi: CAM-02 kembali tersedia, CAM-04 dan AUD-01 terisi 10 sampai 12 Des. Buka Balik modal untuk melihat persentase per unit.
+
+8. **Saling tahu saat barang kembali** (M9). Buka dua tab. Tab 1 "Coba dengan data contoh" (toko). Tab 2 `/masuk?ganti=1` lalu "Coba sebagai penyewa" (Dimas): kartu merah telat 2 j 10 m, denda Rp 30.000. Di tab 1 terima barang Dimas (alur 3). Tab 2 langsung menampilkan "SW-1207 selesai" tanpa dimuat ulang.
+9. **Booking dari penyewa** (M9). Di tab 2 buka Cari barang, Rana Kamera, pilih DJI Osmo Pocket 3, Ajukan booking dengan jaminan KTP. Tab 1 langsung menampilkan "Booking baru dari Dimas (BK-0002)". Buka booking itu, Terima. Tab 2 mendapat kabar diterima, tiket SW-1218 berstatus Siap diambil, dan bisa ditambahkan ke kalender HP.
 
 Seluruh alur harus bisa diselesaikan dari awal sampai akhir dengan data contoh, di HP maupun desktop, dan dengan keyboard saja.
 
@@ -100,9 +109,13 @@ Seluruh alur harus bisa diselesaikan dari awal sampai akhir dengan data contoh, 
 
 **Nomor tiket.** `SW-` diikuti 4 angka berurutan per toko.
 
+**Booking penyewa (M9).** Kode `BK-` diikuti 4 angka. Booking menunggu menahan unit (dan paket yang memuatnya) sampai dijawab; tidak dijawab sampai jam ambil berarti kedaluwarsa (dihitung, tidak disimpan). Jam ambil dan janji balik harus di jam buka toko dan jam ambil belum lewat. Toko menerima hanya kalau ketersediaan masih aman (dicek ulang dari data terbaru); hasilnya tiket berstatus dipesan dengan nomor SW berikutnya dan pelanggan dicocokkan lewat nomor WA. Menolak wajib dengan alasan. Penyewa hanya bisa membatalkan selama masih menunggu. Booking tidak dihitung di pemakaian rak, pendapatan, dan balik modal. Alasan "tidak tersedia" di sisi penyewa tidak menyebut penyewa lain, dan penyewa hanya melihat tiket serta booking miliknya.
+
+**Pengingat (M9).** 24 jam sebelum jam ambil (tiket dipesan), 24 jam dan 2 jam sebelum janji balik, dan telat (lewat toleransi) dengan denda saat ini dari aturan denda yang sama. Kabar sewa yang selesai lebih dari 7 hari lalu tidak lagi ditampilkan.
+
 ## 8. Model data
 
-Disimpan di `localStorage` per toko, dengan versi skema untuk migrasi.
+Disimpan di `localStorage` per toko, dengan versi skema untuk migrasi. Tambahan M9 (tanpa naik versi skema): `AkunPenyewa` di kunci `sewain:akun-penyewa`, `Permintaan` (booking) di `sewain:permintaan:<tokoId>`, id kabar yang sudah dilihat di `sewain:dilihat:<akunId>`, dan `Tiket.permintaanId` opsional. Rinciannya di `docs/RENCANA-DUA-ARAH.md` bagian 4.
 
 ```ts
 type ID = string;
@@ -178,6 +191,8 @@ Tiket (H = hari ini):
 
 Cek hasil: di Hari ini tampil "3 barang kembali hari ini, 1 belum datang". Di Barang untuk H+1 sampai H+3, yang tersedia adalah CAM-04, AUD-01, GMB-01, dan PKT-01.
 
+Tambahan M9: pelanggan Rara Anindita (WA 0813 9000 1234) dengan satu riwayat sewa CAM-04 minggu ini, dan booking BK-0001 milik Rara (LNS-01, H+4 10.00 sampai H+5 17.00, KTM, menunggu). Akun penyewa contoh: Dimas (`0812 9876 5432`) dan Rara (`0813 9000 1234`); kata sandinya tidak ditulis di repo (hanya hash SHA-256 di seed) dan dikirim ke juri lewat kanal resmi. Angka di atas tidak berubah.
+
 ## 10. Kebutuhan non-fungsional
 
 - **Responsif** dari 360 sampai 1440 px dan lebih lebar (lihat DESIGN.md bagian 8).
@@ -219,4 +234,4 @@ Cek hasil: di Hari ini tampil "3 barang kembali hari ini, 1 belum datang". Di Ba
 | Fungsionalitas & Implementasi (35%) | Alur nomor 6 berjalan penuh, validasi lengkap, kode rapi dan teruji |
 | Analisis & Perancangan (30%) | PRD ini, alur yang berangkat dari kerja meja sewa nyata, tabel uji di README |
 | UI/UX & Responsivitas (20%) | Bahasa visual konsisten, HP dan desktop dirancang terpisah, tema gelap, animasi yang menjelaskan status, skeleton tanpa lompatan tata letak |
-| Inovasi & Kelayakan (15%) | Lima pembeda di bagian 4, langsung bisa dipakai toko kecil tanpa server |
+| Inovasi & Kelayakan (15%) | Enam pembeda di bagian 4 (termasuk dua arah toko dan penyewa), langsung bisa dipakai toko kecil tanpa server |

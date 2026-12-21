@@ -20,7 +20,8 @@ it('komponen tidak memakai ukuran huruf, sudut, atau warna hex manual', () => {
 			[/\brounded-\[\d/g, 'sudut'],
 			[/(?:class|style)="[^"]*#[0-9a-fA-F]{3,8}\b/g, 'warna hex']
 		] as const)
-			for (const m of isi.matchAll(pola)) langgar.push(`${f.slice(akar.length)}: ${nama} ${m[0].slice(0, 40)}`);
+			for (const m of isi.matchAll(pola))
+				langgar.push(`${f.slice(akar.length)}: ${nama} ${m[0].slice(0, 40)}`);
 	}
 	expect(langgar).toEqual([]);
 });

@@ -124,6 +124,7 @@ Tanpa GSAP (reduced motion, atau GSAP gagal dimuat) tata letak statis tetap utuh
 | L6 | Fitur | Persen balik modal dihitung naik, bar terisi (A18), bar kalender dan garis bawah merah tumbuh dari kiri. Teks akhir dipulihkan saat revert |
 | L7 | Pita kode | Dua baris teks mono bergeser berlawanan arah mengikuti gulir (scrub) |
 | L8 | Ajakan akhir | Foto senja mengecil dari 118% ke 100% mengikuti gulir, dua baris judul naik dari balik garis |
+| L9 | Dua arah | Saat bagian dua arah terlihat: kartu booking naik di HP penyewa, titik sinkron menyeberang ke HP toko, lalu kartu permintaan booking muncul dengan pantulan |
 
 ## 7. Gerak di penampil 3D (v2)
 

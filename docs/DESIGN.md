@@ -171,17 +171,29 @@ Komponen memakai kelas material yang sama di semua gaya; di Meja, Studio, dan Ko
 
 ## 13. Halaman depan
 
-Halaman `/` untuk calon pengguna dan juri. Urutan: rasa penasaran, masalah, alur menyewakan, pembeda, ajakan. Yang sudah masuk tetap bisa membuka halaman ini; tombolnya berganti "Buka meja sewa". PWA dibuka langsung ke `/hari-ini`.
+Halaman `/` untuk calon pengguna dan juri. Urutan: rasa penasaran, masalah, alur menyewakan, dua arah, pembeda, ajakan. Yang sudah masuk tetap bisa membuka halaman ini; tombolnya berganti "Buka meja sewa" (toko) atau "Buka Sewaku" (penyewa). PWA dibuka langsung ke `/hari-ini`.
 
 - **Hero** (selalu gelap lewat `scheme-dark`, token tetap sama): foto lensa, butiran film (SVG `feTurbulence`), judul "Kameranya pulang. Baterainya?" dengan kata kedua `--late-ink` karena baterai yang kurang adalah status merah. Di kanan tiket Dimas (SW-1207) dengan label gantung CAM-02 dan cip denda merah.
 - **01 Masalah**: tepi atas berlubang seperti bonggol tiket, catatan tempel berserakan + foto nota lama, lalu satu tiket rapi.
 - **02 Cara menyewakan**: empat langkah (pilih unit dan tanggal, buat tiket, serahkan, terima dan tagih) dengan tali di tepi kiri dan mock layar yang memakai foto dan angka data contoh (Rp 300.000, Rp 105.000). Mock adalah `role="img"` dengan label lengkap.
-- **03 Pembeda**: bento kelengkapan (foto knolling), kalimat Hari ini, kalender rak mini, balik modal, katalog 3D (three.js dimuat saat kartu mendekati layar), paket, jaminan.
+- **03 Dua arah** (M9): empat kejadian dengan label PENYEWA dan TOKO, dua HP berdampingan (Sewaku Dimas dan meja Rana Kamera) dengan titik sinkron, tombol "Coba sebagai penyewa".
+- **04 Pembeda**: bento kelengkapan (foto knolling), kalimat Hari ini, kalender rak mini, balik modal, katalog 3D (three.js dimuat saat kartu mendekati layar), paket, jaminan.
 - **Pita kode** mono besar, lalu **ajakan akhir** dengan foto senja dan dua tombol (Daftarkan toko, Coba dengan data contoh).
 - Tipe tambahan khusus halaman ini: `text-raksasa` (44 sampai 100, judul hero dan ajakan), `text-layar` (32 sampai 64, judul bagian), `text-pengantar` (17 sampai 21, paragraf pembuka).
 - Foto latar dari Unsplash (lisensi Unsplash), tercatat di `design/foto-manifest.json` dan diproses `pnpm foto` ke `static/foto/landing/`.
 
-## 14. Katalog 3D
+## 14. Layar penyewa (M9)
+
+Penyewa memakai bahasa visual yang sama dengan toko (tiket, label, stempel, angka mono), dengan menu yang lebih sedikit.
+
+- **Navigasi**: navigasi bawah 3 menu (Sewaku, Cari barang, Kabar) di HP, menu header berbentuk label di desktop. Lencana angka untuk kabar baru memakai `--chip-on` (bukan oranye dan bukan merah).
+- **Sewaku**: kalimat pembuka seperti Hari ini ("1 sewa lewat jam balik."), kartu pengingat (telat berbingkai merah dengan denda saat ini, tinggal 2 jam berbingkai tinta), sewa aktif sebagai kartu tiket, booking, riwayat.
+- **Cari barang**: daftar toko, katalog dengan kartu yang sama seperti toko. Alasan "tidak tersedia" tidak pernah menyebut penyewa lain.
+- **Ajukan booking**: ringkasan seperti nota bersobekan, jam ambil dan janji balik mono, jaminan sebagai chip label. Galat tingkat booking (bentrok) tampil di kotak peringatan yang mendapat fokus.
+- **Detail sewa**: garis waktu (Booking diajukan, Diterima, Diambil, Kembali), komponen yang harus kembali, tagihan dengan denda berjalan, Tambah ke kalender, Chat toko.
+- **Booking di sisi toko**: kartu dan bar kalender "diajukan" bergaris titik `--tx-2`, supaya tidak tertukar dengan dipesan (putus-putus `--book`) dan tidak memakai oranye.
+
+## 15. Katalog 3D
 
 - Model dibangun prosedural di `src/lib/tiga/model.ts` (three.js, MIT): kamera mirrorless, kamera retro berdial, lensa prime (panjang mengikuti panjang fokus), gimbal saku, mic nirkabel pemancar dan penerima, case, tripod mini, baterai, charger, kartu SD, strap, tas, tutup lensa, hood, kabel. Tanpa merek atau logo.
 - Pemetaan barang dan komponen ke model ada di `src/lib/tiga/jenis.ts` (fungsi murni, diuji). Barang baru di luar kamera dan audio jatuh ke model umum.

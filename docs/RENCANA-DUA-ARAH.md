@@ -113,7 +113,7 @@ interface Tiket { /* ...seperti sekarang */ permintaanId?: ID; } // asal dari ap
 | Penyewa | Dimas | `0812 9876 5432` (nomor WA Dimas di data contoh) | SW-1207 telat 2 j 10 m, kartu merah dengan denda berjalan Rp 30.000 dan daftar komponen yang harus kembali |
 | Penyewa | Rara Anindita | `0813 9000 1234` | BK-0001 menunggu konfirmasi, 1 riwayat sewa yang sudah selesai |
 
-- Kata sandi akun penyewa ditulis di komentar `src/lib/data/seed.ts` seperti akun toko, dan dikirim ke juri lewat kanal resmi bersama akun toko (T37). Tidak ditulis di README.
+- Kata sandi akun penyewa tidak ditulis di repo (panduan lomba melarang kata sandi akun demo di repositori publik); seed hanya menyimpan hash SHA-256. Kata sandi dikirim ke juri lewat kanal resmi bersama akun toko (T37). Tes e2e yang memakainya membaca `SEWAIN_SANDI_PENYEWA`.
 - **Data contoh baru:** pelanggan Rara Anindita dan satu riwayat sewanya yang selesai, serta BK-0001 milik Rara untuk unit dan tanggal yang tidak dipakai alur juri (misalnya LNS-01 Sigma 30mm, akhir pekan berikutnya). Ringkasan Hari ini, pemakaian rak 68%, dan balik modal per unit tidak berubah; tes seed menjaga ini.
 - Jam demo 18.55 berlaku juga di sisi penyewa, jadi skenario telat Dimas selalu sama.
 

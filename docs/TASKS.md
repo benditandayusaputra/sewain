@@ -103,8 +103,9 @@ Rencana dan alasan: `docs/RENCANA-DUA-ARAH.md`.
 - [x] **P05 Sisi toko.** Seksi Permintaan booking di Hari ini (HP dan panel), `/permintaan/[kode]` dengan profil penyewa (pelanggan lama, riwayat telat), cek bentrok, Terima (tiket SW berikutnya, ditarik lagi kalau status booking gagal disimpan) dan Tolak dengan alasan cepat, bar kelima "diajukan" di kalender rak dan jadwal HP, lencana di navigasi bawah dan sidebar, label "Dari aplikasi penyewa" di detail tiket.
 - [x] **P06 Pengingat.** Kartu pengingat di Sewaku (telat dengan denda berjalan, 2 jam, 24 jam, siap diambil), toast antartab, berkas kalender dengan alarm 1 hari dan 2 jam, dan notifikasi browser saat tab di belakang (`src/lib/notifikasi.ts`, izin lewat tombol di Kabar).
 - [x] **P07 Halaman depan.** Bagian 03 Dua arah (empat kejadian dari sisi penyewa dan toko, dua HP dengan titik sinkron, gerak L9), salinan hero menyebut penyewa, tautan "Coba sebagai penyewa" di hero, menu "Untuk penyewa", tautan daftar penyewa di ajakan akhir.
-- [ ] **P08 Uji.** E2E dua tab untuk alur juri 8 dan 9, axe untuk rute baru di empat gaya x dua mode, dan penjaga spasi.
-- [ ] **P09 Dokumen dan luaran.** PRD bagian 3, 5, 6, 7, 8, dan 9, DESIGN, MOTION, README (fitur, alur, batas sinkron satu browser), PDF dan video ulang, serta akun penyewa dikirim ke juri bersama akun toko.
+- [x] **P08 Uji.** E2E dua tab untuk alur juri 8 dan 9 (`dua-arah.spec.ts`, 12 tes), axe untuk rute penyewa dan booking di empat gaya x dua mode, penjaga spasi untuk layar penyewa termasuk form booking. Tinjauan keamanan: pengalihan `?ke=` dicek sesudah diurai browser, booking rusak di penyimpanan dilewati, kata sandi akun penyewa contoh tidak ada di repo (hanya hash, kata sandi baru acak).
+- [x] **P09 Dokumen dan luaran.** PRD bagian 3, 4, 5, 6, 7, 8, 9, dan 13, DESIGN bagian 13 dan 14, MOTION L9, README (fitur 15 dan 16, teknologi dan batas sinkron satu browser, alur 8 dan 9, akun demo, tabel uji), PDF ringkasan 5 halaman dengan halaman dua arah, video demo 2 menit 16 detik dengan segmen dua arah, tangkapan layar diperbarui.
+  Sisa manual: isi identitas tim lalu jalankan ulang `node scripts/luaran.mjs` (T36), unggah video (T35), dan kirim akun toko serta akun penyewa ke juri lewat kanal resmi (T37).
 
 ## M8 · Halaman depan (21 Des)
 

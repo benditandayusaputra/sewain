@@ -47,10 +47,13 @@ Toko rental kamera kecil masih mencatat sewa di buku nota dan chat WhatsApp. Aki
 | 12 | Akun dan tema | Semua | Masuk, daftar toko 2 langkah, "Coba dengan data contoh", reset data contoh, mode Sistem / Terang / Gelap dan gaya Meja / Studio / Kaca (kaca cair ala macOS 26) / Kontras |
 | 13 | Katalog 3D | Petugas, pemilik | Sakelar Foto / 3D di katalog dan model 3D di detail barang. "Bentuk" untuk melihat barang dari semua sisi, "Isi tas" menjajarkan semua komponen di meja supaya jelas apa yang harus kembali. Bisa diputar dengan seret, cubit, atau keyboard; label gantung berkode unit ikut tampil |
 | 14 | Halaman depan | Calon pengguna, juri | Cerita bergulir dengan GSAP ScrollTrigger: pertanyaan pembuka, catatan berserakan yang dirapikan jadi satu tiket, alur menyewakan 4 langkah (disematkan di desktop), pembeda Sewain, lalu ajakan daftar atau coba data contoh. Tata letak tetap utuh tanpa animasi saat reduced motion |
+| 15 | Aplikasi penyewa | Penyewa | Daftar dengan nomor WA atau "Coba sebagai penyewa". Sewaku berisi pengingat (siap diambil, 24 jam dan 2 jam sebelum balik, telat dengan denda berjalan), sewa aktif, booking, riwayat. Cari barang per toko, ajukan booking (barang ditahan sampai toko menjawab), batalkan, detail sewa dengan garis waktu, komponen yang harus kembali, tagihan, Tambah ke kalender (berkas .ics dengan alarm), dan Kabar |
+| 16 | Booking dua arah | Petugas, pemilik, penyewa | Permintaan booking di Hari ini dengan lencana, tinjau profil penyewa (pelanggan lama, riwayat telat), terima jadi tiket atau tolak dengan alasan, bar "diajukan" di kalender rak. Tab toko dan tab penyewa di satu browser langsung saling memberi kabar tanpa dimuat ulang |
 
 ## 4. Teknologi yang Digunakan
 
 - Teknologi frontend: SvelteKit 2, Svelte 5 (runes), TypeScript strict, Tailwind CSS v4 dengan token desain sendiri, `adapter-static` (SPA), GSAP 3 + Flip untuk animasi (dibungkus di `src/lib/motion/`, dimuat saat browser senggang), Lucide untuk ikon, Instrument Sans, Bricolage Grotesque, dan Geist Mono (self-host), three.js untuk katalog 3D (model prosedural, dimuat hanya saat tampilan 3D dibuka). Empat gaya tampilan (Meja, Studio, Kaca, Kontras) x terang/gelap lewat token CSS `light-dark()`, kontrasnya diuji otomatis.
+- Dua arah tanpa server: toko dan penyewa membaca data yang sama di `localStorage`; event `storage` membuat tab lain memuat ulang dan menampilkan kabar baru, semua penulisan memakai pola baca-ubah-simpan supaya tab tidak saling menimpa. Pengingat memakai berkas kalender (.ics, RFC 5545) dan Notification API saat tab terbuka. **Batasnya:** sinkron langsung hanya antartab di satu browser; antarperangkat lewat tautan WhatsApp dan berkas kalender, karena sinkron sungguhan butuh server (di luar lingkup lomba frontend).
 - Sumber data: data simulasi di `localStorage` per toko, dengan versi skema dan migrasi. Data contoh dibuat relatif terhadap hari ini dengan jam demo 18.55, jadi skenario telat selalu sama kapan pun dibuka.
 - Pengujian: Vitest (aturan bisnis, format, penyimpanan, data contoh, lapisan animasi), Playwright (alur juri di HP dan desktop), axe-core (aksesibilitas semua rute di dua tema).
 - Hosting: VPS sendiri (Docker: build pnpm lalu nginx, di belakang Caddy dengan HTTPS), deploy otomatis per push ke `main`.
@@ -67,6 +70,8 @@ Alur yang didemokan (semuanya bisa dengan keyboard saja, di HP maupun desktop):
 5. **Buat tiket.** Isi penyewa, jaminan KTM, janji balik, DP. Nomor WA yang salah ditolak dengan pesan cara memperbaikinya.
 6. **Serahkan.** Checklist komponen dan foto kondisi keluar, lalu tiket berpindah ke "di luar".
 7. **Desktop.** Kalender rak memperlihatkan perubahan tadi: CAM-02 kembali kosong, CAM-04 dan AUD-01 terisi 10 sampai 12 Des. Buka Balik modal untuk melihat persentase per unit.
+8. **Saling tahu saat barang kembali.** Buka tab kedua di `/masuk?ganti=1` (atau menu akun toko, "Buka tab untuk penyewa"), tekan "Coba sebagai penyewa". Dimas melihat kartu merah telat 2 j 10 m dengan denda Rp 30.000. Saat tab toko menerima barang Dimas, tab penyewa langsung menampilkan "SW-1207 selesai".
+9. **Booking dari penyewa.** Di tab penyewa: Cari barang, Rana Kamera, DJI Osmo Pocket 3, Ajukan booking dengan jaminan KTP. Tab toko langsung menampilkan "Booking baru dari Dimas (BK-0002)". Buka, Terima. Tab penyewa mendapat kabar diterima dan tiketnya bisa ditambahkan ke kalender HP.
 
 ## 6. Menjalankan Karya
 
@@ -88,7 +93,7 @@ Catatan keamanan: akun dan kata sandi hanya simulasi di browser untuk keperluan 
 
 ## 7. Pengujian Fungsional
 
-Hasil dari `pnpm test` (67 unit test) dan `pnpm test:e2e` (20 tes Playwright, viewport HP 390 px dan desktop 1440 px, reduced motion).
+Hasil dari `pnpm test` (127 unit test) dan `pnpm test:e2e` (60 tes Playwright, viewport HP 390 px dan desktop 1440 px, reduced motion). Tes masuk dengan akun penyewa contoh membaca `SEWAIN_SANDI_PENYEWA` karena kata sandinya tidak disimpan di repo.
 
 | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
 | --- | --- | --- | --- |
@@ -102,12 +107,20 @@ Hasil dari `pnpm test` (67 unit test) dan `pnpm test:e2e` (20 tes Playwright, vi
 | Rute butuh login | Diarahkan ke Masuk lalu kembali ke rute asal; kata sandi salah ditolak | Sesuai | Lulus |
 | Daftar toko 2 langkah | Ringkasan galat saat kosong, toko baru terbuka setelah langkah 2 | Sesuai | Lulus |
 | Navigasi papan ketik | Fokus dapat diikuti, "Lewati ke konten" di tab pertama | Alur masuk sampai Terima barang selesai dengan keyboard | Lulus |
-| Aksesibilitas (axe) | Tanpa pelanggaran serius di semua rute | 22 rute × 2 tema × 2 viewport bersih | Lulus |
+| Aksesibilitas (axe) | Tanpa pelanggaran serius di semua rute | 32 rute toko dan penyewa × 4 gaya × 2 tema × 2 viewport bersih | Lulus |
+| Masuk sebagai penyewa | "Coba sebagai penyewa" membuka Sewaku Dimas dengan kartu telat dan denda Rp 30.000; rute toko dialihkan | Sesuai | Lulus |
+| Daftar sebagai penyewa | Galat saat kosong, nomor yang sudah dipakai ditolak, lalu masuk lagi dengan nomor WA format +62 | Sesuai | Lulus |
+| Booking dari penyewa | Galat jaminan dan jam tutup, booking BK-0002 menunggu, bisa dibatalkan | Sesuai | Lulus |
+| Dua tab: barang Dimas diterima | Tab penyewa langsung menampilkan SW-1207 selesai tanpa dimuat ulang; sesi tiap tab tetap | Sesuai | Lulus |
+| Dua tab: booking diterima | Tab toko mendapat kabar BK-0002, Terima jadi SW-1218 berlabel "Dari aplikasi penyewa", tab penyewa mendapat kabar diterima | Sesuai | Lulus |
+| Tolak booking | Alasan wajib, alasan cepat, booking hilang dari Hari ini | Sesuai | Lulus |
+| Privasi penyewa | Tiket dan booking orang lain tidak bisa dibuka; alasan tidak tersedia tanpa nama penyewa lain | Sesuai | Lulus |
+| Pengingat | Detail sewa: denda berjalan, komponen yang harus kembali, berkas kalender .ics dengan alarm 2 jam; Kabar dengan tanda baru | Sesuai | Lulus |
 | Tampilan mobile | Antarmuka responsif 360 sampai 1440 px | Dicek di 360, 390, 768, 1024, 1440 dalam dua tema | Lulus |
 | Tema | Pilihan tersimpan, tidak berkedip saat dimuat ulang | Sesuai | Lulus |
 | Penyimpanan penuh | Pesan jelas, data lama tetap terbaca | Sesuai | Lulus |
 | Toko tanpa barang, rute tidak ada | State kosong dan halaman 404 dengan jalan keluar | Sesuai | Lulus |
-| Aturan bisnis | Denda (toleransi 15 menit, lebih dari 12 jam = 1 hari), paket bentrok, batas `[mulai, selesai)`, balik modal | 67 unit test | Lulus |
+| Aturan bisnis | Denda (toleransi 15 menit, lebih dari 12 jam = 1 hari), paket bentrok, batas `[mulai, selesai)`, balik modal, booking (tahan unit, kedaluwarsa, terima, tolak, batal), pengingat, kabar, berkas kalender | 127 unit test | Lulus |
 | Performa | Lighthouse mobile ≥ 90, CLS < 0,05 | Performance 94, Accessibility 100, Best Practices 100, CLS 0 (halaman Masuk, produksi VPS) | Lulus |
 
 ## 8. Tautan Karya
@@ -121,7 +134,7 @@ Pastikan seluruh tautan dapat diakses oleh dewan juri selama penjurian.
 
 ## 9. Akun Demonstrasi untuk Juri
 
-Juri bisa langsung menekan **"Coba dengan data contoh"** di halaman Masuk tanpa akun. Kredensial akun demo dikirim lewat kanal pengumpulan resmi, bukan di README ini.
+Juri bisa langsung menekan **"Coba dengan data contoh"** (toko) atau **"Coba sebagai penyewa"** (Dimas) di halaman Masuk tanpa akun. Ada juga dua akun penyewa contoh (Dimas dan Rara Anindita, masuk dengan nomor WA). Kredensial akun demo dikirim lewat kanal pengumpulan resmi, bukan di README ini.
 
 ## 10. Tim Pengembang
 
